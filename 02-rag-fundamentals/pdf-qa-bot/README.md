@@ -18,7 +18,7 @@ It puts the three Stage 2 notebooks together:
 ![How the PDF Q&A bot works](assets/how_it_works.svg)
 
 1. **Upload.** The app computes a hash of the file. If the same PDF was indexed before, it
-   reuses that index; otherwise it loads one Document per page, splits the pages into chunks
+   reuses that index. Otherwise it loads one Document per page, splits the pages into chunks
    of 500 characters, embeds them, and stores them.
 2. **Ask.** For a follow-up question, the model first rewrites it into a standalone question
    (Notebook 3). The first question of a chat is searched as it is.
@@ -99,6 +99,9 @@ pdf-qa-bot/
 uv run pytest 02-rag-fundamentals/pdf-qa-bot
 ```
 
-The tests check that each PDF is embedded only once, that scanned (text-free) PDFs are
-rejected, that follow-ups are rewritten and first questions are not, and that the chat shows
-the streamed answer followed by the sources.
+The tests run without Ollama. They check that:
+
+- each PDF is embedded only once,
+- scanned PDFs without text are rejected,
+- follow-up questions are rewritten, and first questions are not,
+- the chat shows the streamed answer, followed by the sources.

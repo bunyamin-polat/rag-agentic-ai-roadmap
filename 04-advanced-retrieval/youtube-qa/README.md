@@ -19,15 +19,15 @@ like [03:12], and on YouTube that time is a link that starts the video at that m
    the chunk before it. The chunks go into a vector index and a BM25 index, once per video.
 3. **Summary.** The model reads the transcript with a time at the start of every chunk. A short
    transcript is summarized in one call. A long one does not fit into the model's context
-   window, so it is cut into parts of up to 12,000 characters: the model writes notes on each
+   window. So it is cut into parts of up to 12,000 characters. The model writes notes on each
    part, then combines the notes into one summary. This is called **map-reduce**: map (notes
    per part), then reduce (one summary from all notes).
 4. **Chat.** For every question, **hybrid search** (vector + BM25, merged with reciprocal rank
-   fusion) finds the 4 best chunks. A follow-up question ("Why is it needed?") is first
-   rewritten into a standalone one ("Why is DNS needed?"), and the previous question is searched
-   too (2 more chunks), so the chunks behind the last answer stay in the prompt. The model gets
-   the summary and the chunks with their times, and the answer streams into the chat, followed
-   by a closed **🎬 Parts of the video used** box.
+   fusion) takes the top 10 of each list and keeps the 4 best chunks. A follow-up question
+   ("Why is it needed?") is first rewritten into a standalone one ("Why is DNS needed?"). The
+   previous question is searched too (2 more chunks), so the chunks behind the last answer stay
+   in the prompt. The model gets the summary and the chunks with their times. The answer streams
+   into the chat, followed by a closed **🎬 Parts of the video used** box.
 
 ## How it does
 
@@ -108,10 +108,15 @@ youtube-qa/
 uv run pytest 04-advanced-retrieval/youtube-qa
 ```
 
-The tests check every form of YouTube link, reading `.srt`, `.vtt` (also YouTube's rolling
-captions), and `.txt` files with and without times, the choice of captions, error messages,
-chunks and their times, the one-call and the part-by-part summary, hybrid search with a
-rewritten follow-up, the answer prompt, the time links, and the Gradio handlers.
+The tests run without Ollama or the internet. They check:
+
+- every form of YouTube link, and the choice of captions,
+- reading `.srt`, `.vtt` (also YouTube's rolling captions), and `.txt` files, with and without
+  times,
+- error messages, chunks, and their times,
+- the one-call and the part-by-part summary,
+- hybrid search with more candidates than it keeps, and a rewritten follow-up,
+- the answer prompt, the time links, and the Gradio handlers.
 
 ## Credits
 

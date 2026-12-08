@@ -14,7 +14,8 @@ dishes in a chat. The menu is made up.
 | **Ask** | chat | rewrites follow-up questions and recommends dishes from the matching ones only |
 
 The filters on the left apply to all three tabs; the k slider sets how many results Search and
-Similar dishes show (Ask always uses the 5 closest). With a calorie limit, the kcal column also
+Similar dishes show. Ask uses the 5 closest dishes; a follow-up question searches twice
+(the rewritten question and your previous message), so it can use up to 10. With a calorie limit, the kcal column also
 shows how much of the limit is left, so "420 (80 left)" fits a 500 kcal budget. Here the vegan
 filter and a 500 kcal limit are on, so "a warm soup" only finds vegan soups, and the follow-up
 keeps that context:
@@ -27,8 +28,8 @@ keeps that context:
 
 1. **Two views of every dish.** `dish_text()` writes what a dish *means* (name, description,
    ingredients, spice, diet), and only that is embedded. `dish_metadata()` keeps the facts a
-   filter needs: cuisine, course, calories, diet flags, spice level, and one true/false field
-   per allergen (`has_nuts`, `has_milk`, ...), because Chroma metadata only takes simple
+   filter needs: cuisine, course, calories, diet flags, and spice level. Each allergen gets its
+   own true/false field (`has_nuts`, `has_milk`, ...), because Chroma metadata only takes simple
    values. Numbers stay out of the embedding: a search cannot tell 380 from 830 calories, a
    filter can.
 2. **Embedded once.** The dishes go into a Chroma collection saved in `chroma_db/`. The
@@ -57,8 +58,8 @@ keeps that context:
 | The same follow-up | The model once answered "20 g protein" for a soup with 18 g: that dish was not in the prompt, so it answered from memory. | A follow-up also searches the user's previous message, so the dishes from the last answer stay in the prompt with their real numbers. |
 | Hard rules over a long chat | A rewrite can still drop a wish. | Rules that must always hold (vegan, allergens) belong in the filters, which apply to every search. |
 
-One more thing to know about searching by meaning: without filters, "something warm and
-comforting for a cold day" puts the mango lassi, a cold drink, at the top, tied with a warm
+One more thing to know about searching by meaning. Without filters, "something warm and
+comforting for a cold day" puts the mango lassi, a cold drink, at the top. It ties with a warm
 lentil soup. The embedding matched the word "cold". Embeddings capture meaning, but single
 words still pull, so look at the results, not just the scores.
 
@@ -99,9 +100,13 @@ food-recommender/
 uv run pytest 03-vector-databases/food-recommender
 ```
 
-The tests check that the menu data is consistent (a vegan dish is also vegetarian, "gluten-free"
-matches the allergens), that filters turn into the right `where`, that searches only return
-dishes that pass the filters, that the menu is embedded once and again after a change (also a
-new allergen), that a calorie limit shows the calories left, that a search with no matching dish
-skips the model, that follow-ups search the rewrite and the previous message, and that a missing
-Ollama model gets a clear message.
+The tests run without Ollama. They check that:
+
+- the menu data is consistent: a vegan dish is also vegetarian, and "gluten-free" matches the
+  allergens,
+- filters turn into the right `where`, and searches only return dishes that pass them,
+- the menu is embedded once, and again after a change (also a new allergen),
+- a calorie limit shows the calories left,
+- a search with no matching dish skips the model,
+- follow-ups search both the rewritten question and the previous message,
+- a missing Ollama model gets a clear message.

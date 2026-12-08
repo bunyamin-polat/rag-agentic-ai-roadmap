@@ -152,6 +152,7 @@ class VideoChat:
         embed_model=None,
         chunk_size: int = 500,
         top_k: int = 4,
+        candidates: int = 10,
         max_history: int = 6,
         part_chars: int = PART_CHARS,
     ):
@@ -159,6 +160,7 @@ class VideoChat:
         self._embed_model = embed_model
         self.chunk_size = chunk_size
         self.top_k = top_k
+        self.candidates = candidates
         self.max_history = max_history
         self.part_chars = part_chars
         self._videos: dict[str, Video] = {}
@@ -198,17 +200,19 @@ class VideoChat:
             )
             for i, chunk in enumerate(chunks)
         ]
-        k = min(self.top_k, len(nodes))
+        # Each retriever hands over more candidates than we keep, so a chunk that both rank
+        # just below the top still gets a fused score (Notebook 2).
+        candidates = min(max(self.candidates, self.top_k), len(nodes))
         vector = VectorStoreIndex(nodes, embed_model=self.embed_model).as_retriever(
-            similarity_top_k=k
+            similarity_top_k=candidates
         )
-        bm25 = BM25Retriever.from_defaults(nodes=nodes, similarity_top_k=k)
+        bm25 = BM25Retriever.from_defaults(nodes=nodes, similarity_top_k=candidates)
         retriever = QueryFusionRetriever(
             [vector, bm25],
             llm=self.llm,  # required, but not used with num_queries=1
             mode="reciprocal_rerank",
             num_queries=1,
-            similarity_top_k=k,
+            similarity_top_k=min(self.top_k, len(nodes)),
             use_async=False,
         )
         self._videos[transcript.video_id] = Video(transcript, chunks, retriever)

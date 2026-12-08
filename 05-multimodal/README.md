@@ -1,10 +1,17 @@
 # Stage 5 — Multimodal
 
 Stages 1 to 4 worked with text only. This stage adds the other ways people share
-information: speech and images. A model listens to a recording and writes down what was said,
-another one reads text aloud, a vision model answers questions about a photo, an image model
-draws from a description, and one embedding model puts texts and images into the same vector
-space, so a photo can be searched with words. Everything runs on your computer with Ollama.
+information: speech and images.
+
+- A model listens to a recording and writes down what was said.
+- Another model reads text aloud.
+- A vision model answers questions about a photo.
+- An image model draws from a description.
+- One embedding model puts texts and images into the same vector space, so a photo can be
+  searched with words.
+
+Everything runs on your computer: with Ollama, and image generation with Hugging Face
+`diffusers` (Notebook 3 explains why).
 
 ![Stage 5 path](assets/stage_map.svg)
 
@@ -53,7 +60,7 @@ Ollama endpoints directly over HTTP.
 [`data/brightleaf_meeting.txt`](data/brightleaf_meeting.txt) is a made-up planning meeting at
 Brightleaf, the company from the earlier stages. Notebook 1 lets `phonon` speak it, so we have a
 recording whose words we know. [`data/images/`](data/images/) holds photos that an image model
-drew from a description (Notebook 3 shows how), so we know what is in them. There are no
+drew from a description, so we know what is in them. Notebook 3 shows how. There are no
 recordings or photos of real people in this stage.
 
 ## Key terms

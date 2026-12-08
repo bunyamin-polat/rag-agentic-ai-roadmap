@@ -38,7 +38,9 @@ class Paragraph:
 @dataclass(frozen=True)
 class Hit:
     paragraph: Paragraph
-    score: float  # cosine similarity, because the vectors have length 1
+    # Cosine similarity: Ollama's /api/embed returns vectors of length 1 for every model,
+    # so the inner product of two vectors is their cosine similarity.
+    score: float
     position: int
 
 

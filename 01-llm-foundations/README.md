@@ -1,8 +1,8 @@
 # Stage 1 — LLM Foundations
 
-Learn how to work with a large language model (LLM) from code: how it reads text, how to
-write prompts that work, how to build chains and agents with LangChain, and how to turn the
-model's answer into data that an app can use.
+Learn how to work with a large language model (LLM) from code. You will see how it reads text
+and how to write prompts that work. Then you build chains and agents with LangChain, and turn
+the model's answers into data that an app can use.
 
 ![Stage 1 path](assets/stage_map.svg)
 
@@ -26,8 +26,8 @@ model's answer into data that an app can use.
 | 3 | Notebook | [Memory, tools, and agents](03_memory_tools_agents.ipynb): chat history, tool calling, your first agent | ✅ Ready |
 | – | Project | [Message Analyzer](message-analyzer/): a Flask app with structured output | ✅ Ready |
 
-Work through the notebooks in order. You can build the project after Notebook 1: its README
-explains structured output, which Notebook 2 covers in more depth.
+Work through the notebooks in order. Build the project after Notebook 2, which covers the
+structured output the app uses.
 
 ## Before you start
 
@@ -37,8 +37,9 @@ ollama pull qwen3:1.7b    # small model for some examples
 uv sync                   # run in the repo root
 ```
 
-Open a notebook and select the `.venv` Python kernel. See the [main README](../README.md) for
-the full setup.
+Notebook 1 also downloads the `gpt-oss` tokenizer (about 28 MB) from Hugging Face the first time it
+runs; no account is needed. Open a notebook and select the `.venv` Python kernel. See the
+[main README](../README.md) for the full setup.
 
 ## The core idea in one picture
 
@@ -46,6 +47,14 @@ An LLM writes **one token at a time**. It scores all possible next tokens, picks
 to the text, and repeats. Every prompting technique in this stage is a way to steer that loop.
 
 ![Text is generated one token at a time](assets/next_token_loop.svg)
+
+## What the notebooks show
+
+![Temperature changes how the next word is picked](assets/temperature.png)
+
+Notebook 1 turns the model's scores for the next word into probabilities. At temperature 0.3,
+"mat" gets 96% of the probability. At 2.0 it gets only 34%, and even "moon" gets 3%: higher
+temperatures give unlikely words a chance.
 
 ## Key terms
 
@@ -62,7 +71,9 @@ The notebook in brackets is where each term is explained in detail.
 | **Context window** | The most tokens (prompt + answer) a model can handle at once. (NB 1) |
 | **Max tokens** | The most tokens the model may write in one answer. For reasoning models, the thinking counts too. (NB 1) |
 | **Sampling** | Picking the next token at random, where likely tokens have a better chance. This is how models usually write. (NB 1) |
-| **Temperature** | How random the next-token pick is. Low = stable answers, high = varied answers. (NB 1) |
+| **Logit** | The raw score a model gives each possible next token. It can be any number, also below zero. (NB 1) |
+| **Softmax** | Turns scores into probabilities that add up to 1; a higher score always gets a higher probability. (NB 1) |
+| **Temperature** | How random the next-token pick is. Low = stable answers, high = varied answers. It divides the scores before softmax. (NB 1) |
 | **Top-k** | Only the `k` most likely tokens can be picked, for example the top 40. (NB 1) In RAG, "top-k" has a second meaning: how many document pieces a search returns (Stage 2). |
 | **Top-p** | Only the most likely tokens, up to a total probability `p`, can be picked. (NB 1) |
 | **Greedy decoding** | Always taking the single most likely token, with no randomness. Temperature 0 or `top_k=1` does this. (NB 1) |
