@@ -14,6 +14,7 @@ measures whether each change really helps.
   threshold**, **multi-query**, **self-query**, and **parent document**.
 - Keyword search with **BM25**, **hybrid search**, and **reranking**.
 - How to measure retrieval with **hit@k** and **MRR**, and weigh quality against time.
+- How to summarize a text that is too long for the model, part by part (**map-reduce**).
 
 ## Contents
 
@@ -22,7 +23,7 @@ measures whether each change really helps.
 | 1 | Notebook | [Better retrievers](01_better_retrievers.ipynb): MMR, score threshold, multi-query, self-query, parent document | ✅ Ready |
 | 2 | Notebook | [Keyword search, hybrid search, and reranking](02_llamaindex_retrievers.ipynb): BM25, hybrid search, auto-merging, two rerankers | ✅ Ready |
 | 3 | Notebook | [Measuring retrieval](03_retrieval_evaluation.ipynb): a test set, hit@k, MRR, and time for six methods on two datasets | ✅ Ready |
-| – | Project | YouTube Q&A: summarize a video and chat about it (Gradio) | 🔜 Coming soon |
+| – | Project | [YouTube Q&A](youtube-qa/): summarize a video and chat about it, with times that link into the video (Gradio) | ✅ Ready |
 
 Start with [Stage 2](../02-rag-fundamentals/) and [Stage 3](../03-vector-databases/) if
 retrievers and Chroma are new to you.
@@ -89,6 +90,13 @@ The notebook in brackets is where each term is explained in detail.
 | **hit@k** | The share of questions whose right chunk is somewhere in the top k results. hit@3 matters most when the top 3 chunks go into the prompt. (NB 3) |
 | **MRR** | Mean reciprocal rank: the average of 1 / rank of the right chunk, with 0 when it is missing. Rewards a high place. (NB 3) |
 | **SQuAD** | An open dataset of questions that people wrote about Wikipedia paragraphs. Here the second test set: each question's paragraph is its right chunk. (NB 3) |
+
+### YouTube Q&A project
+
+| Term | Meaning |
+| --- | --- |
+| **Captions** | The words spoken in a video, line by line, each with the second it starts. Written by people or made automatically; YouTube shows them as subtitles. (Project) |
+| **Map-reduce summary** | A way to summarize a text that does not fit into the context window: write notes on each part (map), then one summary from all the notes (reduce). (Project) |
 
 ## Next
 
