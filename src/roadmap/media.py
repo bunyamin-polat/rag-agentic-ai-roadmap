@@ -6,7 +6,9 @@ endpoints of the Ollama server, so these helpers call them with `httpx`, which c
 `ollama` package:
 
 * `speak()`: text to speech, through `/v1/audio/speech`. Returns a WAV file.
-* `transcribe()`: speech to text, through `/v1/audio/transcriptions`. Takes a WAV file.
+* `transcribe()`: speech to text. Takes a WAV file. Without hints it uses
+  `/v1/audio/transcriptions`; with a list of names it asks the model through chat, where the
+  names can go into the instructions.
 * `embed_media()`: texts, images, and sounds in one vector space, through `/api/embed`.
 
 Errors are raised like the `ollama` client raises them (`ConnectionError` and
@@ -19,12 +21,14 @@ import base64
 import io
 import re
 import wave
+from array import array
 from collections.abc import Sequence
 
 import httpx
 import ollama
 
 from roadmap.config import get_settings
+from roadmap.llm import get_client, supports_thinking
 
 SPEECH_LIMIT = 4096  # characters per request to /v1/audio/speech
 
@@ -83,6 +87,34 @@ def wav_seconds(data: bytes) -> float:
     return len(pcm) / (rate * channels * width)
 
 
+def split_wav(data: bytes, seconds: float = 60, search: float = 10) -> list[bytes]:
+    """Cut a 16-bit WAV recording into pieces of at most `seconds`.
+
+    Each cut goes into the quietest tenth of a second within the last `search` seconds of a
+    piece, so a cut falls between words, not in the middle of one.
+    """
+    pcm, rate, channels, width = read_wav(data)
+    if width != 2:
+        raise ValueError("Only 16-bit WAV files can be split.")
+    samples = array("h")
+    samples.frombytes(pcm[: len(pcm) - len(pcm) % (2 * channels)])
+    frames, step = len(samples) // channels, int(rate * 0.1)
+    pieces, start = [], 0
+    while frames - start > rate * seconds:
+        latest = start + int(rate * seconds) - step
+        quietest = min(
+            range(latest - int(rate * search), latest + 1, step),
+            key=lambda cut: sum(v * v for v in samples[cut * channels : (cut + step) * channels]),
+        )
+        end = quietest + step // 2
+        pieces.append(
+            write_wav(samples[start * channels : end * channels].tobytes(), rate, channels)
+        )
+        start = end
+    pieces.append(write_wav(samples[start * channels :].tobytes(), rate, channels))
+    return pieces
+
+
 # ---------------------------------------------------------------- speech
 
 
@@ -122,9 +154,40 @@ def speak(text: str, *, model: str | None = None, voice: str | None = None) -> b
     return write_wav(pcm, rate, channels, width)
 
 
-def transcribe(audio: bytes, *, model: str | None = None, language: str | None = "en") -> str:
-    """Turn speech into text. `audio` is a WAV file as bytes."""
+TRANSCRIBE_PROMPT = "Transcribe the audio exactly as spoken. Output only the spoken words."
+
+
+def transcribe(
+    audio: bytes,
+    *,
+    model: str | None = None,
+    language: str | None = "en",
+    names: Sequence[str] = (),
+) -> str:
+    """Turn speech into text. `audio` is a WAV file as bytes.
+
+    `names` lists people, products, or other words the model may not know. The transcription
+    endpoint has no place for them, so with names the model is asked through chat instead.
+    Chat cuts long audio off without an error, so the recording goes in pieces of a minute.
+    """
     model = model or get_settings().audio_model
+    if names:
+        system = f"{TRANSCRIBE_PROMPT} These names occur in it: {', '.join(names)}."
+        think = False if supports_thinking(model) else None
+        texts = []
+        for piece in split_wav(audio):
+            response = get_client().chat(
+                model=model,
+                think=think,
+                options={"temperature": 0},
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": "Transcribe this audio.", "images": [piece]},
+                ],
+            )
+            texts.append((response.message.content or "").strip())
+        return " ".join(text for text in texts if text)
+
     data = {"model": model, "response_format": "json"}
     if language:
         data["language"] = language

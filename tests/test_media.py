@@ -2,6 +2,8 @@
 
 import base64
 import json
+from array import array
+from types import SimpleNamespace
 
 import httpx
 import ollama
@@ -122,3 +124,50 @@ def test_no_server_is_a_connection_error(monkeypatch):
 
     with pytest.raises(ConnectionError):
         media.transcribe(b"RIFF")
+
+
+def tone_with_gaps(seconds: float, gaps: list[float], rate: int = 1000) -> bytes:
+    """A loud 16-bit WAV with a short silence (0.2 s) at each time in `gaps`."""
+    samples = array("h", [8000 if (i // 5) % 2 else -8000 for i in range(int(seconds * rate))])
+    for gap in gaps:
+        for i in range(int(gap * rate), int((gap + 0.2) * rate)):
+            samples[i] = 0
+    return media.write_wav(samples.tobytes(), rate)
+
+
+def test_split_wav_cuts_in_the_silence():
+    wav = tone_with_gaps(150, gaps=[55.0, 112.0])
+
+    pieces = media.split_wav(wav, seconds=60, search=10)
+
+    lengths = [media.wav_seconds(piece) for piece in pieces]
+    first_cut, second_cut = lengths[0], lengths[0] + lengths[1]
+    assert len(pieces) == 3
+    assert 55.0 <= first_cut <= 55.2  # inside the first silence
+    assert 112.0 <= second_cut <= 112.2  # inside the second silence
+    assert sum(lengths) == pytest.approx(150)
+
+
+def test_a_short_recording_is_not_split():
+    assert len(media.split_wav(tone_with_gaps(30, gaps=[]), seconds=60)) == 1
+
+
+def test_transcribe_with_names_asks_through_chat_in_pieces(monkeypatch):
+    calls = []
+
+    class FakeClient:
+        def chat(self, **kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(message=SimpleNamespace(content=f" part {len(calls)} "))
+
+    monkeypatch.setattr(media, "get_client", lambda: FakeClient())
+    monkeypatch.setattr(media, "supports_thinking", lambda model: True)
+    wav = tone_with_gaps(130, gaps=[55.0, 112.0])
+
+    text = media.transcribe(wav, model="gemma4:e4b", names=["LeafSync", "Priya"])
+
+    assert text == "part 1 part 2 part 3"
+    system = calls[0]["messages"][0]["content"]
+    assert system.endswith("These names occur in it: LeafSync, Priya.")
+    assert calls[0]["think"] is False
+    assert all(call["messages"][1]["images"][0][:4] == b"RIFF" for call in calls)
