@@ -1,8 +1,8 @@
 # Stage 2 — RAG Fundamentals
 
 A model only knows what it learned during training. It has never seen your own documents, so
-when you ask about them, it guesses. **RAG (Retrieval-Augmented Generation)** fixes this: find
-the parts of your documents that match the question, and let the model answer from them.
+when you ask about them, it guesses. **RAG (Retrieval-Augmented Generation)** fixes this. It
+finds the parts of your documents that match the question, and lets the model answer from them.
 
 ![Stage 2 path](assets/stage_map.svg)
 
@@ -25,6 +25,11 @@ the parts of your documents that match the question, and let the model answer fr
 | 3 | Notebook | [Conversational RAG](03_conversational_rag.ipynb): follow-up questions, RAG as an agent tool | ✅ Ready |
 | – | Project | [PDF Q&A bot](pdf-qa-bot/): upload a PDF and chat about it, with sources (Gradio) | ✅ Ready |
 | – | Project | [Profile chat](profile-chat/): icebreakers and questions about a made-up profile (LlamaIndex) | ✅ Ready |
+
+The projects bring two new tools. [Gradio](https://www.gradio.app) builds the web page around
+the Python code, and the project READMEs explain the few lines it needs. **LlamaIndex** is a
+second framework for RAG. The profile chat README puts its names next to the LangChain names
+from the notebooks.
 
 Start with Stage 1 if LangChain chains (`prompt | llm | parser`) are new to you.
 
@@ -58,6 +63,15 @@ The loaders that read these files are in [`src/roadmap/loaders.py`](../src/roadm
 
 Indexing runs once. Then every question goes through retrieval (find the closest chunks) and
 generation (answer from those chunks only).
+
+## What the notebooks show
+
+![Chunk size: search quality against prompt size](assets/chunk_size_tradeoff.png)
+
+Notebook 2 asks 19 questions at seven chunk sizes. The right chunk comes first for about 68% of
+the questions with 100-character chunks, for 95% at 500 and 800 characters, and for only 63% at
+2,000. The text sent to the model keeps growing with the chunk size. A middle size wins, so the
+rest of the roadmap uses 500 characters.
 
 ## Key terms
 

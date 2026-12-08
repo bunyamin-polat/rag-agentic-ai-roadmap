@@ -14,8 +14,8 @@ The notebooks build RAG with LangChain. This app builds the same idea with a sec
 ![How the profile chat works](assets/how_it_works.svg)
 
 1. **Profile to documents.** Each profile is a JSON file. `profile_to_documents()` turns it into
-   small documents, one per fact group: a summary, the career timeline, one per job, education,
-   projects, skills, languages, interests, volunteering. Every text repeats the person's name,
+   small documents, one per fact group. The groups are a summary, the career timeline, one per
+   job, education, projects, skills, languages, interests, and volunteering. Every text repeats the person's name,
    so each one still makes sense when it is found alone.
 2. **Index once.** `VectorStoreIndex` embeds the documents with `nomic-embed-text` and keeps
    them in memory. The app builds the index once per profile and reuses it.
@@ -88,8 +88,8 @@ several documents (which job is the newest?) is invisible to it. Write extra doc
 questions people will ask.
 
 The chat prompt also uses the clear grounding wording from
-[Notebook 2](../02_loaders_and_chunking.ipynb): the answer may be a yes or a no or need a small
-step of reasoning, and only if the profile does not cover the question does the model say "The
+[Notebook 2](../02_loaders_and_chunking.ipynb). The answer may be a yes or a no, or need a small
+step of reasoning. Only if the profile does not cover the question does the model say "The
 profile does not say."
 
 ## Run it
@@ -121,7 +121,10 @@ profile-chat/
 uv run pytest 02-rag-fundamentals/profile-chat
 ```
 
-The tests check that every part of a profile becomes a document, that the summary names the
-current job, that the timeline lists jobs newest first, that the chat engine gets today's date,
-that answers come with their source sections, and that the chat shows the streamed answer
-followed by the sections box.
+The tests run without Ollama. They check that:
+
+- every part of a profile becomes a document,
+- the summary names the current job, and the timeline lists jobs newest first,
+- the chat engine gets today's date,
+- answers come with their source sections,
+- the chat shows the streamed answer, followed by the sections box.
