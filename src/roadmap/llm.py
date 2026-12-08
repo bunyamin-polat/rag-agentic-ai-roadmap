@@ -124,7 +124,8 @@ OLLAMA_ERRORS = (ConnectionError, ollama.ResponseError)
 def explain_ollama_error(error: Exception) -> str:
     """A short message that tells the user what to do, for an error from OLLAMA_ERRORS."""
     if isinstance(error, ollama.ResponseError):
-        missing = re.search(r"model '([^']+)' not found", error.error)
+        # /api/... endpoints say model 'x' not found, the OpenAI-style /v1/... ones model "x".
+        missing = re.search(r"""model ['"]([^'"]+)['"] not found""", error.error)
         if missing:
             model = missing.group(1)
             return f"⚠️ The model {model} is not downloaded. Try: `ollama pull {model}`"
