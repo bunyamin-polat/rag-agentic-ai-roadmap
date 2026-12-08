@@ -117,6 +117,31 @@ def test_rolling_automatic_captions_are_not_repeated():
     assert [s.start for s in segments] == [0.5, 2.01, 4.0]
 
 
+# The real format of a caption file downloaded from YouTube: some cues start with a line that
+# holds only a space, and every cue repeats the line before it.
+VTT_YOUTUBE = (
+    "WEBVTT\nKind: captions\nLanguage: en\n\n"
+    "00:00:00.240 --> 00:00:02.470 align:start position:0%\n \n"
+    "Welcome.<00:00:00.960><c> Today</c><00:00:01.439><c> we're</c><00:00:01.680><c> diving</c>\n\n"
+    "00:00:02.470 --> 00:00:02.480 align:start position:0%\nWelcome. Today we're diving\n \n\n"
+    "00:00:02.480 --> 00:00:04.870 align:start position:0%\nWelcome. Today we're diving\n"
+    "into<00:00:03.040><c> the</c><00:00:03.520><c> internet.</c>\n\n"
+    "00:00:04.870 --> 00:00:04.880 align:start position:0%\ninto the internet.\n \n\n"
+    "00:00:04.880 --> 00:00:06.630 align:start position:0%\ninto the internet.\n"
+    "From<00:00:05.040><c> the</c><00:00:05.440><c> Wi-Fi</c><00:00:05.839><c> signals</c>\n"
+)
+
+
+def test_youtube_caption_files_keep_the_right_start_times():
+    segments = parse_subtitles(VTT_YOUTUBE)
+
+    assert segments == [
+        Segment(0.24, "Welcome. Today we're diving"),
+        Segment(2.48, "into the internet."),
+        Segment(4.88, "From the Wi-Fi signals"),
+    ]
+
+
 def test_plain_text_with_times_in_both_styles():
     text = "0:00\nWelcome to the talk.\n0:42\nWhat is DNS?\n[01:30] DNS turns names into numbers.\n"
 

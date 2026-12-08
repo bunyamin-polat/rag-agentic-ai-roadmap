@@ -217,19 +217,35 @@ def new_words(previous: list[str], words: list[str]) -> list[str]:
 
 
 def parse_subtitles(text: str) -> list[Segment]:
-    """Read .srt or .vtt subtitles: a time line ("00:01:02,500 --> ...") above each cue's text."""
+    """Read .srt or .vtt subtitles: a time line ("00:01:02,500 --> ...") above each cue's text.
+
+    A cue ends at the first blank line after its text. (YouTube starts some cues with a line
+    that holds only a space, so a blank line right after the time line does not end the cue.)
+    """
     segments: list[Segment] = []
     previous: list[str] = []
-    for block in re.split(r"\n\s*\n", text.replace("\r\n", "\n").strip()):
-        lines = block.strip().splitlines()
-        for i, line in enumerate(lines):
-            if _CUE_TIME.match(line.strip()):
-                words = clean(" ".join(lines[i + 1 :])).split()
-                fresh = new_words(previous, words)
-                if fresh:
-                    segments.append(Segment(parse_time(line.split("-->")[0]), " ".join(fresh)))
-                previous = words or previous
-                break
+    start: float | None = None
+    lines: list[str] = []
+
+    def end_cue() -> None:
+        nonlocal previous
+        words = clean(" ".join(lines)).split()
+        fresh = new_words(previous, words)
+        if start is not None and fresh:
+            segments.append(Segment(start, " ".join(fresh)))
+        previous = words or previous
+
+    for line in text.replace("\r\n", "\n").split("\n"):
+        if _CUE_TIME.match(line.strip()):
+            end_cue()
+            start, lines = parse_time(line.split("-->")[0]), []
+        elif start is not None:
+            if line.strip():
+                lines.append(line)
+            elif lines:
+                end_cue()
+                start, lines = None, []
+    end_cue()
     return segments
 
 
