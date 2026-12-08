@@ -168,7 +168,7 @@ def build_app() -> gr.Blocks:
                 gr.Markdown("#### Summary")
                 summary = gr.Markdown(EMPTY_SUMMARY)
             with gr.Column(scale=2):
-                chatbot = gr.Chatbot(label="Chat", height=520)
+                chatbot = gr.Chatbot(label="Chat", height=640)
                 question = gr.Textbox(
                     placeholder="Ask about the video ...", show_label=False, submit_btn=True
                 )
