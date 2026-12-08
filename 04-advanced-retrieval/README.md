@@ -104,5 +104,5 @@ The notebook in brackets is where each term is explained in detail.
 
 ## Next
 
-➡️ Stage 5 — Multimodal (coming soon): speech to text, text to speech, image generation, and
-vision models.
+➡️ [Stage 5 — Multimodal](../05-multimodal/): speech to text, text to speech, vision models,
+image generation, and multimodal embeddings.
