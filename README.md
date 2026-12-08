@@ -83,6 +83,6 @@ uv run pytest                # tests for the shared helpers
 uv run pytest 01-llm-foundations/message-analyzer   # tests for one project
 ```
 
-Run each project's tests with its own command, like the last line: the projects share file
+Run each project's tests with its own command, like the last line. The projects share file
 names such as `app.py`, so one pytest run cannot load two of them at once. CI does the same
 for every folder that has a `conftest.py`.
