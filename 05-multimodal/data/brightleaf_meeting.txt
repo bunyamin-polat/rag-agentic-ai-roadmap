@@ -1,0 +1,12 @@
+Okay, let's start. This is the planning meeting for the launch of Brightleaf Go, our new mobile app. I'm Mia, and with me are Jonas, Priya, and Tom.
+Jonas, where are we with the app?
+Thanks, Mia. The app is almost ready. The last open bug is in LeafSync, the feature that syncs your notes between your phone and your laptop. I can fix it by Wednesday.
+Good. Priya, what about the launch?
+We planned the launch for Monday, the ninth of March. I will write the release notes and the blog post by the fourth of March. For that I need the final screenshots from Jonas.
+Jonas here. I'll send you the screenshots on Thursday.
+Great. Tom, is support ready?
+Not yet. We need a help page for LeafSync, and the help desk team needs a short training. I can give the training on the sixth of March, but I need someone to write the help page.
+Priya, can you take the help page too?
+Yes, if Tom sends me the ten most common questions by Friday.
+Tom here. Deal, you'll have them on Friday.
+Then we decide: the launch stays on Monday, the ninth of March. One question is still open: do we launch on Android and iPhone on the same day? I'll ask the store team and tell you by Tuesday. Thanks, everyone.
