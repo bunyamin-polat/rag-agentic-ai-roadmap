@@ -1,20 +1,27 @@
 # Stage 4 — Advanced Retrieval
 
 Stages 2 and 3 searched the same way every time: embed the question, keep the k closest
-chunks. That works often, but not always. Copies fill the top k, unrelated chunks come back
-when nothing fits, questions use other words than the documents, filters hide inside the
-question, and exact terms get blurred by embeddings. This stage makes the search smarter, and
-measures whether each change really helps.
+chunks. That works often, but not always:
+
+- copies fill the top k,
+- unrelated chunks come back when nothing fits,
+- questions use other words than the documents,
+- filters hide inside the question,
+- exact terms get blurred by embeddings.
+
+This stage makes the search smarter, and measures whether each change really helps.
 
 ![Stage 4 path](assets/stage_map.svg)
 
 ## What you will learn
 
-- Five smarter retrievers, each built in a few lines with LCEL: **MMR**, a **score
-  threshold**, **multi-query**, **self-query**, and **parent document**.
+- Five smarter retrievers: **MMR** and a **score threshold**, which the vector store has built
+  in, and **multi-query**, **self-query**, and **parent document**, each a few lines of Python
+  around a chain.
 - Keyword search with **BM25**, **hybrid search**, and **reranking**.
 - How to measure retrieval with **hit@k** and **MRR**, and weigh quality against time.
-- How to summarize a text that is too long for the model, part by part (**map-reduce**).
+- How to summarize a text that is too long for the model, part by part (**map-reduce**, in the
+  project).
 
 ## Contents
 
@@ -53,6 +60,17 @@ once into `.cache/`.
 The YouTube Q&A project comes with a made-up talk as a caption file
 ([`youtube-qa/data/`](youtube-qa/data/)), so you can try it without YouTube.
 
+## What the notebooks show
+
+![Retrieval quality of six methods](assets/retrieval_quality.png)
+
+![Quality against time](assets/quality_vs_time.png)
+
+Notebook 3 measures six retrievers on 32 test questions. Hybrid search puts the right chunk
+first for 94% of them, in about the time of a vector search. The LLM reranker scores best (97%
+to 100% in our runs), but it takes about 5 seconds per question instead of about 20 ms. On a
+second dataset, SQuAD, the order changes, so measure on your own data.
+
 ## Key terms
 
 The notebook in brackets is where each term is explained in detail.
@@ -82,6 +100,7 @@ The notebook in brackets is where each term is explained in detail.
 | **Auto-merging** | Searches only the leaves; when enough leaves of one parent come back, it returns the parent instead. An automatic parent document retriever. (NB 2) |
 | **Candidate set** | The short list from the first, fast search. A reranker only reorders this list. (NB 2) |
 | **Reranking** | A second pass that reads the question and each candidate **together** and reorders the candidate set. (NB 2) |
+| **Bi-encoder** | A model that turns the question and each chunk into vectors **separately**, like the embedding models of vector search. Fast, because the chunk vectors are made before anyone asks. (NB 2) |
 | **Cross-encoder** | A small model trained to score how well a passage answers a question. Fast, but can be fooled by shared words. (NB 2) |
 | **LLM reranker** | A chat model scores the candidates. Slower, but it understands other wordings better. (NB 2) |
 

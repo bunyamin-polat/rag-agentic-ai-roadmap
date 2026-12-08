@@ -138,3 +138,16 @@ def test_times_become_links_only_for_youtube_videos():
     assert "[1:02:05](https://www.youtube.com/watch?v=abcdefghijk&t=3725s)" in linked
     assert "[00:10](already a link)" in linked
     assert with_links(text, make_transcript(youtube=False)) == text
+
+
+def test_hybrid_search_fuses_more_candidates_than_it_keeps(llm):
+    chat = VideoChat(
+        llm=llm, embed_model=MockEmbedding(embed_dim=8), chunk_size=40, top_k=2, candidates=5
+    )
+
+    retriever = chat.add(make_transcript()).retriever
+    vector, bm25 = retriever._retrievers
+
+    assert vector._similarity_top_k == 5  # each list hands over 5 candidates
+    assert bm25.similarity_top_k == 5
+    assert retriever.similarity_top_k == 2  # the fused list keeps the best 2
