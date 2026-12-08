@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Stage 5 path: four notebooks on speech, vision, image generation, and multimodal embeddings, and three projects: a meeting assistant, image Q&amp;A, and a style finder">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="20" y="32" class="title">Stage 5 path</text>
+
+  <!-- notebooks -->
+  <rect x="20" y="62" width="190" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="36" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 1</text>
+  <text x="36" y="110" class="bold">Speech</text>
+  <text x="36" y="134" class="small">text to speech and</text>
+  <text x="36" y="152" class="small">speech to text</text>
+
+  <line x1="213" y1="118" x2="238" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="243" y="62" width="190" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="259" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 2</text>
+  <text x="259" y="110" class="bold">Vision</text>
+  <text x="259" y="134" class="small">a model that reads</text>
+  <text x="259" y="152" class="small">images and answers</text>
+
+  <line x1="436" y1="118" x2="461" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="466" y="62" width="190" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="482" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 3</text>
+  <text x="482" y="110" class="bold">Image generation</text>
+  <text x="482" y="134" class="small">text to image: prompt,</text>
+  <text x="482" y="152" class="small">seed, steps, size</text>
+
+  <line x1="659" y1="118" x2="684" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="689" y="62" width="190" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="705" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 4</text>
+  <text x="705" y="110" class="bold">Multimodal vectors</text>
+  <text x="705" y="134" class="small">texts and images in</text>
+  <text x="705" y="152" class="small">one vector space</text>
+
+  <!-- projects -->
+  <g stroke="#57606a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)">
+    <line x1="115" y1="178" x2="115" y2="208"/>
+    <line x1="338" y1="178" x2="338" y2="208"/>
+    <line x1="784" y1="178" x2="784" y2="208"/>
+    <path d="M561,178 L561,192 L740,192 L740,208"/>
+  </g>
+
+  <rect x="20" y="212" width="190" height="96" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="36" y="236" class="tag" style="fill:#2F7A45">PROJECT</text>
+  <text x="36" y="260" class="bold">Meeting assistant</text>
+  <text x="36" y="284" class="small">recording → minutes</text>
+  <text x="36" y="300" class="small">and a task list</text>
+
+  <rect x="243" y="212" width="190" height="96" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="259" y="236" class="tag" style="fill:#2F7A45">PROJECT</text>
+  <text x="259" y="260" class="bold">Image Q&amp;A</text>
+  <text x="259" y="284" class="small">upload an image,</text>
+  <text x="259" y="300" class="small">chat about it</text>
+
+  <rect x="689" y="212" width="190" height="96" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="705" y="236" class="tag" style="fill:#2F7A45">PROJECT</text>
+  <text x="705" y="260" class="bold">Style finder</text>
+  <text x="705" y="284" class="small">find similar clothes</text>
+  <text x="705" y="300" class="small">by photo (multimodal RAG)</text>
+
+  <text x="20" y="344" class="small">Stages 1–4 worked with text only. This stage adds sound and images, all with local models in Ollama.</text>
+</svg>

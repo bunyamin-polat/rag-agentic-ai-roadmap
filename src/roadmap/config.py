@@ -17,6 +17,13 @@ DEFAULT_CHAT_MODEL = "gpt-oss:20b"
 DEFAULT_EMBED_MODEL = "nomic-embed-text"
 DEFAULT_OLLAMA_HOST = "http://localhost:11434"
 
+# Stage 5: models for images and sound.
+DEFAULT_VISION_MODEL = "gemma4:e4b"  # reads images
+DEFAULT_AUDIO_MODEL = "gemma4:e4b"  # listens: speech to text
+DEFAULT_SPEECH_MODEL = "phonon:en"  # speaks: text to speech
+DEFAULT_IMAGE_MODEL = "x/flux2-klein"  # draws: text to image
+DEFAULT_MEDIA_EMBED_MODEL = "embeddinggemma-2:740m"  # texts, images, and sounds as vectors
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -25,6 +32,11 @@ class Settings:
     chat_model: str
     embed_model: str
     ollama_host: str
+    vision_model: str = DEFAULT_VISION_MODEL
+    audio_model: str = DEFAULT_AUDIO_MODEL
+    speech_model: str = DEFAULT_SPEECH_MODEL
+    image_model: str = DEFAULT_IMAGE_MODEL
+    media_embed_model: str = DEFAULT_MEDIA_EMBED_MODEL
 
 
 def get_settings() -> Settings:
@@ -33,4 +45,9 @@ def get_settings() -> Settings:
         chat_model=os.getenv("CHAT_MODEL", DEFAULT_CHAT_MODEL),
         embed_model=os.getenv("EMBED_MODEL", DEFAULT_EMBED_MODEL),
         ollama_host=os.getenv("OLLAMA_HOST", DEFAULT_OLLAMA_HOST),
+        vision_model=os.getenv("VISION_MODEL", DEFAULT_VISION_MODEL),
+        audio_model=os.getenv("AUDIO_MODEL", DEFAULT_AUDIO_MODEL),
+        speech_model=os.getenv("SPEECH_MODEL", DEFAULT_SPEECH_MODEL),
+        image_model=os.getenv("IMAGE_MODEL", DEFAULT_IMAGE_MODEL),
+        media_embed_model=os.getenv("MEDIA_EMBED_MODEL", DEFAULT_MEDIA_EMBED_MODEL),
     )
