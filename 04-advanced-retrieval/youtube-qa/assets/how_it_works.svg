@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="456" viewBox="0 0 900 456" role="img" aria-label="Loading a video reads its transcript, cuts it into timed chunks, and indexes them; the summary is made once, part by part for long videos; each question is rewritten if needed, searched with hybrid search, and answered with times that link into the video">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .phase { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; fill: #57606a; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; fill: #57606a; }
+    .bold { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8172B3"/>
+    </marker>
+  </defs>
+  <rect width="900" height="456" fill="#ffffff"/>
+  <text x="20" y="32" class="title">How the YouTube Q&amp;A app works</text>
+
+  <!-- load -->
+  <text x="20" y="64" class="phase">ON LOAD (ONCE PER VIDEO)</text>
+  <rect x="20" y="76" width="180" height="70" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
+  <text x="36" y="98" class="tag">LOAD</text>
+  <text x="36" y="118" class="bold">YouTube link</text>
+  <text x="36" y="136" class="small">or .srt / .vtt / .txt file</text>
+  <line x1="204" y1="111" x2="226" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="230" y="76" width="190" height="70" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="246" y="98" class="tag">TRANSCRIPT</text>
+  <text x="246" y="118" class="small">caption lines, each with</text>
+  <text x="246" y="136" class="small">the second it starts</text>
+  <line x1="424" y1="111" x2="446" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="450" y="76" width="200" height="70" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="466" y="98" class="tag">CHUNKS</text>
+  <text x="466" y="118" class="small">about 500 characters,</text>
+  <text x="466" y="136" class="small">each keeps its first time</text>
+  <line x1="654" y1="111" x2="676" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="680" y="76" width="200" height="70" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="2"/>
+  <text x="696" y="98" class="tag">INDEX</text>
+  <text x="696" y="118" class="small">vectors + BM25 words,</text>
+  <text x="696" y="136" class="small">kept in memory per video</text>
+
+  <!-- summary -->
+  <text x="20" y="188" class="phase">SUMMARY (ONCE PER VIDEO)</text>
+  <rect x="20" y="200" width="160" height="70" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="36" y="222" class="tag">SPLIT THE CHUNKS</text>
+  <text x="36" y="242" class="small">into parts of up to</text>
+  <text x="36" y="260" class="small">12,000 characters</text>
+  <line x1="184" y1="235" x2="206" y2="235" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="210" y="200" width="230" height="70" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="226" y="222" class="tag">NOTES PER PART</text>
+  <text x="226" y="242" class="small">long videos: one model call</text>
+  <text x="226" y="260" class="small">per part, key points + times</text>
+  <line x1="444" y1="235" x2="466" y2="235" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="470" y="200" width="200" height="70" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="486" y="222" class="tag">COMBINE</text>
+  <text x="486" y="242" class="small">notes → one summary;</text>
+  <text x="486" y="260" class="small">a short video in one call</text>
+  <line x1="674" y1="235" x2="696" y2="235" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="700" y="200" width="180" height="70" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="716" y="222" class="tag">SUMMARY</text>
+  <text x="716" y="242" class="small">overview + key points</text>
+  <text x="716" y="260" class="small">with [03:12] times</text>
+
+  <path d="M790,274 L790,312" fill="none" stroke="#8172B3" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-purple)"/>
+  <text x="780" y="297" class="small" text-anchor="end" style="fill:#5E5194">in every answer prompt</text>
+
+  <!-- ask -->
+  <text x="20" y="304" class="phase">ON EVERY QUESTION</text>
+  <rect x="20" y="316" width="160" height="70" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
+  <text x="36" y="338" class="tag">ASK</text>
+  <text x="36" y="360" class="bold">question + chat</text>
+  <line x1="184" y1="351" x2="206" y2="351" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="210" y="316" width="190" height="70" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="226" y="338" class="tag">REWRITE (FOLLOW-UPS)</text>
+  <text x="226" y="358" class="small">"Why is it needed?" →</text>
+  <text x="226" y="376" class="small">"Why is DNS needed?"</text>
+  <line x1="404" y1="351" x2="426" y2="351" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="430" y="316" width="220" height="70" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="446" y="338" class="tag">HYBRID SEARCH</text>
+  <text x="446" y="358" class="small">vector + BM25, merged (RRF)</text>
+  <text x="446" y="376" class="small">top 4, +2 for a follow-up</text>
+  <line x1="654" y1="351" x2="676" y2="351" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="680" y="316" width="200" height="70" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="696" y="338" class="tag">ANSWER</text>
+  <text x="696" y="358" class="small">summary + parts → model</text>
+  <text x="696" y="376" class="small">times become video links</text>
+
+  <text x="20" y="420" class="small">transcript.py reads and cuts the transcript, video_chat.py summarizes and answers, app.py is the Gradio page.</text>
+  <text x="20" y="438" class="small">Every time comes from the transcript: the model is told to copy times, never to make one up.</text>
+</svg>

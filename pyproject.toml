@@ -47,6 +47,7 @@ stage-04 = [
     "llama-index-retrievers-bm25>=0.9.0",
     "sentence-transformers>=6.3.0",
     "torch>=2.15.0",
+    "youtube-transcript-api>=1.2.5",
 ]
 
 [build-system]
