@@ -50,6 +50,9 @@ Notebook 3 also tests on the development set of **SQuAD v1.1** (license: CC BY-S
 questions that people wrote about Wikipedia paragraphs. It downloads the file (about 5 MB)
 once into `.cache/`.
 
+The YouTube Q&A project comes with a made-up talk as a caption file
+([`youtube-qa/data/`](youtube-qa/data/)), so you can try it without YouTube.
+
 ## Key terms
 
 The notebook in brackets is where each term is explained in detail.
@@ -70,8 +73,8 @@ The notebook in brackets is where each term is explained in detail.
 
 | Term | Meaning |
 | --- | --- |
-| **Dense retrieval** | Search with embeddings: every chunk is a vector, and closeness means similar meaning. Finds other wordings, but blurs exact numbers, codes, and names. (NB 2) |
-| **Sparse retrieval** | Search with the words themselves, no embeddings. **BM25** is the common method. (NB 2) |
+| **Dense retrieval** | Search with embeddings (also called **vector search**): every chunk is a vector, and closeness means similar meaning. Finds other wordings, but blurs exact numbers, codes, and names. (NB 2) |
+| **Sparse retrieval** | Search with the words themselves, no embeddings (also called **keyword search**). **BM25** is the common method. (NB 2) |
 | **BM25** | Scores a chunk by the question's words it contains: rare words count more than common ones, each extra repeat adds less, and shorter chunks get a small bonus. Strong for exact terms like "4400". (NB 2) |
 | **Hybrid search** | Runs a dense and a sparse retriever and merges their lists, so both kinds of questions are covered. (NB 2) |
 | **Reciprocal rank fusion (RRF)** | Merges ranked lists by position, not by score: each list gives a chunk `1 / (60 + rank)`, and the parts are added up. (NB 2) |
@@ -86,7 +89,7 @@ The notebook in brackets is where each term is explained in detail.
 
 | Term | Meaning |
 | --- | --- |
-| **Test set** | Questions whose right chunk you know. Here each question comes with a short phrase that only the right chunk contains. (NB 3) |
+| **Test set** | Questions whose right chunk you know. Here each question comes with a short phrase that only the right chunk contains, and the questions come in three groups: the Stage 2 questions (mostly the handbook's own words), **exact terms** (numbers, names, codes), and **other words** (everyday words for the same facts). (NB 3) |
 | **hit@k** | The share of questions whose right chunk is somewhere in the top k results. hit@3 matters most when the top 3 chunks go into the prompt. (NB 3) |
 | **MRR** | Mean reciprocal rank: the average of 1 / rank of the right chunk, with 0 when it is missing. Rewards a high place. (NB 3) |
 | **SQuAD** | An open dataset of questions that people wrote about Wikipedia paragraphs. Here the second test set: each question's paragraph is its right chunk. (NB 3) |
@@ -96,7 +99,8 @@ The notebook in brackets is where each term is explained in detail.
 | Term | Meaning |
 | --- | --- |
 | **Captions** | The words spoken in a video, line by line, each with the second it starts. Written by people or made automatically; YouTube shows them as subtitles. (Project) |
-| **Map-reduce summary** | A way to summarize a text that does not fit into the context window: write notes on each part (map), then one summary from all the notes (reduce). (Project) |
+| **Map-reduce summary** | A way to summarize a text that does not fit into the [context window](../01-llm-foundations/README.md#models-and-tokens): write notes on each part (map), then one summary from all the notes (reduce). (Project) |
+| **Rolling captions** | Automatic captions where every cue repeats the line before it and adds a new one. The app keeps only the new words, so no line is read twice. (Project) |
 
 ## Next
 
