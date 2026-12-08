@@ -26,7 +26,7 @@
   <circle cx="80" cy="330" r="3" fill="#57606a"/>
 
   <!-- a = (3, 3) -->
-  <line x1="80" y1="330" x2="288" y2="122" stroke="#DD8452" stroke-width="3" marker-end="url(#arrow-a)"/>
+  <line x1="84" y1="334" x2="292" y2="126" stroke="#DD8452" stroke-width="3" marker-end="url(#arrow-a)"/>
   <text x="270" y="108" class="label" style="fill:#DD8452">a = (3, 3)</text>
   <!-- q = (1, 1), drawn on top -->
   <line x1="80" y1="330" x2="148" y2="262" stroke="#4C72B0" stroke-width="4" marker-end="url(#arrow-q)"/>

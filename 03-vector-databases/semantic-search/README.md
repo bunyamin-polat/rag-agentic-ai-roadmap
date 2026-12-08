@@ -13,7 +13,7 @@ loses.
 
 1. **Build once.** `build_index.py` downloads SQuAD v1.1 (the same files as Notebook 3, kept
    in `../.cache/`) and embeds all 20,963 paragraphs. It works in parts of 1,024 paragraphs
-   and saves each part in a folder named after the embedding model, so a stopped run
+   and saves each part in a folder named after the embedding model. So a stopped run
    continues where it stopped, and never mixes vectors from two models. Then it builds an HNSW
    index (`M=32`, `efSearch=64`) and saves the vectors, the index, the paragraphs, and the
    name of the embedding model in `.cache/`. On our machine this takes about 4 minutes; the
@@ -29,8 +29,8 @@ loses.
 
 ## How good is the search?
 
-SQuAD says which paragraph answers each of its development questions, so they make a test set
-(the idea from [Stage 2, Notebook 2](../../02-rag-fundamentals/02_loaders_and_chunking.ipynb)).
+SQuAD says which paragraph answers each of its development questions. So they make a test set,
+the idea from [Stage 2, Notebook 2](../../02-rag-fundamentals/02_loaders_and_chunking.ipynb).
 `build_index.py` measures the search on 500 of them:
 
 | Measure | Result | Meaning |
@@ -106,7 +106,11 @@ semantic-search/
 uv run pytest 03-vector-databases/semantic-search
 ```
 
-The tests check that SQuAD files are read with their titles and test questions, that texts are
-embedded in small batches, that a paragraph finds itself first, that the evaluation counts hits
-correctly, that a saved index loads with the same results, and that an index built with another
-embedding model is refused.
+The tests run without Ollama. They check that:
+
+- SQuAD files are read with their titles and test questions,
+- texts are embedded in small batches,
+- a paragraph finds itself first,
+- the evaluation counts hits correctly,
+- a saved index loads with the same results,
+- an index built with another embedding model is refused.

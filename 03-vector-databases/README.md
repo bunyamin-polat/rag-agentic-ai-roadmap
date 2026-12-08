@@ -54,6 +54,14 @@ The notebooks save what they build, and you can delete it any time: Notebook 2 w
 and an index). Both folders are in `.gitignore`. After deleting `.cache/`, Notebook 3 downloads
 and embeds again (about 3 minutes).
 
+## What the notebooks show
+
+![Speed against recall for four kinds of index](assets/ann_tradeoff.png)
+
+Notebook 3 compares four kinds of index on 20,000 real embeddings. HNSW finds 95% of the true
+top 10 in about 0.14 ms per query, more than five times faster than the exact search (the star,
+at about 0.8 ms). LSH stays far below the others.
+
 ## Key terms
 
 The notebook in brackets is where each term is explained in detail.
