@@ -21,7 +21,7 @@ space, so a photo can be searched with words. Everything runs on your computer w
 | # | Type | Topic | Status |
 | --- | --- | --- | --- |
 | 1 | Notebook | [Speech](01_speech.ipynb): text to speech, speech to text, word error rate | ✅ Ready |
-| 2 | Notebook | Vision: images as input, image Q&A, structured output from images | 🔜 Coming soon |
+| 2 | Notebook | [Vision](02_vision.ipynb): photos, image size, documents to data, chart values, counting, a bigger model | ✅ Ready |
 | 3 | Notebook | Image generation: text to image | 🔜 Coming soon |
 | 4 | Notebook | Multimodal embeddings: texts and images in one vector space | 🔜 Coming soon |
 | – | Project | Meeting assistant: a recording becomes minutes and a task list (Gradio) | 🔜 Coming soon |
@@ -35,6 +35,7 @@ Start with [Stage 1](../01-llm-foundations/) if chat models and prompts are new 
 ```bash
 ollama pull gemma4:e4b       # listens and sees: speech to text, image questions
 ollama pull phonon:en        # speaks: text to speech (about 100 MB)
+ollama pull qwen3.8:27b      # optional (18 GB): the bigger vision model in Notebook 2
 ollama pull gpt-oss:20b      # chat model from the earlier stages
 uv sync                      # run in the repo root
 ```
@@ -51,7 +52,9 @@ Ollama endpoints directly over HTTP.
 
 [`data/brightleaf_meeting.txt`](data/brightleaf_meeting.txt) is a made-up planning meeting at
 Brightleaf, the company from the earlier stages. Notebook 1 lets `phonon` speak it, so we have a
-recording whose words we know. There are no recordings or photos of real people in this stage.
+recording whose words we know. [`data/images/`](data/images/) holds photos that an image model
+drew from a description (Notebook 3 shows how), so we know what is in them. There are no
+recordings or photos of real people in this stage.
 
 ## Key terms
 
@@ -69,6 +72,15 @@ The notebook in brackets is where each term is explained in detail.
 | **Word error rate (WER)** | How many words must be changed, added, or removed to turn a transcript into the right text, divided by the number of right words. 0 is perfect. (NB 1) |
 | **Normalizing** | Writing both texts the same way before comparing them: case, punctuation, and numbers ("ninth" and "9th"). (NB 1) |
 | **Signal-to-noise ratio (SNR)** | How much louder the speech is than the noise, in decibels (dB). 0 dB means equally loud. (NB 1) |
+
+
+### Vision
+
+| Term | Meaning |
+| --- | --- |
+| **Vision model** | A model that reads images together with text and answers in text. (NB 2) |
+| **Patch** | A small square of an image. The model turns patches into tokens, so a bigger image costs more tokens and time. (NB 2) |
+| **Document to data** | Reading a scan or photo of a document into fields with structured output (`format=` and a JSON schema), then checking the fields in code. (NB 2) |
 
 ## Next
 
