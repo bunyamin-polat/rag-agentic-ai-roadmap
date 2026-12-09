@@ -33,7 +33,7 @@ Everything runs on your computer: with Ollama, and image generation with Hugging
 | 4 | Notebook | [Multimodal embeddings](04_multimodal_embeddings.ipynb): search photos with words and with photos, score ranges, filters, captions | ✅ Ready |
 | – | Project | [Meeting assistant](meeting-assistant/): a recording becomes minutes and a task list (Gradio) | ✅ Ready |
 | – | Project | [Image Q&A](image-qa/): add an image and chat about it (Gradio) | ✅ Ready |
-| – | Project | Style finder: find similar clothes by photo (multimodal RAG) | 🔜 Coming soon |
+| – | Project | [Style finder](style-finder/): find clothes by photo, by words, or both (multimodal RAG, Gradio) | ✅ Ready |
 
 Start with [Stage 1](../01-llm-foundations/) if chat models and prompts are new to you.
 
