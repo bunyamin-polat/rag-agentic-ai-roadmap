@@ -47,9 +47,9 @@ a few employees and their vacation days in a small Python table.
 
 [`data/canteen_sales.csv`](data/canteen_sales.csv) holds the sales of Brightleaf's canteen: every
 weekday from January to June 2026, eight dishes, their price, and the portions sold (1,032
-rows). The numbers come from a random generator with a fixed seed and a few built-in patterns:
-the soup sells best in winter, vegan dishes grow month by month, and salmon sells best on
-Fridays. All names and numbers are made up.
+rows). The numbers come from a random generator with a fixed seed. It has a few built-in
+patterns: the soup sells best in winter, vegan dishes grow month by month, and salmon sells
+best on Fridays. All names and numbers are made up.
 
 ## Key terms
 
