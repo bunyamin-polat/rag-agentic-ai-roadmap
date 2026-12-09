@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="How the meeting assistant works: a WAV recording goes to gemma4, which writes down the words, with the names in its instructions and long recordings in pieces of a minute. You check the transcript. gpt-oss fills a fixed form with the summary, decisions, open questions, and tasks. You download minutes.md and tasks.csv.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text x="20" y="32" class="title">How the meeting assistant works</text>
+
+  <!-- 1 recording -->
+  <rect x="20" y="62" width="152" height="168" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="34" y="86" class="tag" style="fill:#57606a">1 · RECORDING</text>
+  <text x="34" y="110" class="bold">A WAV file</text>
+  <text x="34" y="134" class="small">Upload it, or record</text>
+  <text x="34" y="152" class="small">in the browser.</text>
+  <text x="34" y="176" class="small">Add the names of</text>
+  <text x="34" y="194" class="small">people and products.</text>
+
+  <line x1="175" y1="146" x2="195" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2 listen -->
+  <rect x="200" y="62" width="152" height="168" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="214" y="86" class="tag" style="fill:#655A96">2 · LISTEN</text>
+  <text x="214" y="110" class="bold">gemma4:e4b</text>
+  <text x="214" y="134" class="small">Writes down the words.</text>
+  <text x="214" y="152" class="small">The names go into its</text>
+  <text x="214" y="170" class="small">instructions, and the</text>
+  <text x="214" y="188" class="small">recording goes in</text>
+  <text x="214" y="206" class="small">pieces of a minute.</text>
+
+  <line x1="355" y1="146" x2="375" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3 check -->
+  <rect x="380" y="62" width="152" height="168" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="394" y="86" class="tag" style="fill:#3D7F4C">3 · TRANSCRIPT</text>
+  <text x="394" y="110" class="bold">You check it</text>
+  <text x="394" y="134" class="small">Fix a misheard name</text>
+  <text x="394" y="152" class="small">before the minutes.</text>
+  <text x="394" y="176" class="small">You can also paste</text>
+  <text x="394" y="194" class="small">a transcript here.</text>
+
+  <line x1="535" y1="146" x2="555" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4 minutes -->
+  <rect x="560" y="62" width="152" height="168" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="574" y="86" class="tag" style="fill:#655A96">4 · MINUTES</text>
+  <text x="574" y="110" class="bold">gpt-oss:20b</text>
+  <text x="574" y="134" class="small">Fills a fixed form:</text>
+  <text x="574" y="152" class="small">summary, decisions,</text>
+  <text x="574" y="170" class="small">open questions, and</text>
+  <text x="574" y="188" class="small">tasks (who, what,</text>
+  <text x="574" y="206" class="small">and by when).</text>
+
+  <line x1="715" y1="146" x2="735" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 5 files -->
+  <rect x="740" y="62" width="140" height="168" rx="12" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
+  <text x="754" y="86" class="tag" style="fill:#B0643A">5 · DOWNLOAD</text>
+  <text x="754" y="110" class="bold">Two files</text>
+  <text x="754" y="134" class="small">minutes.md</text>
+  <text x="754" y="152" class="small">tasks.csv, for a</text>
+  <text x="754" y="170" class="small">spreadsheet or a</text>
+  <text x="754" y="188" class="small">task tracker</text>
+
+  <text x="20" y="268" class="small">The rules in the minutes prompt say who speaks after a question, what counts as a promise, and to write each</text>
+  <text x="20" y="286" class="small">deadline exactly as said. Everything runs on your computer with Ollama.</text>
+</svg>
