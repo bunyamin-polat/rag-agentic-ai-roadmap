@@ -24,7 +24,7 @@ Everything runs on your computer with Ollama.
 | --- | --- | --- | --- |
 | 1 | Notebook | [Tool calling](01_tool_calling.ipynb): schemas, tool calls, the agent loop by hand, errors, LangChain tools | ✅ Ready |
 | 2 | Notebook | [Agents with LangChain](02_langchain_agents.ipynb): `create_agent`, typed arguments, a tool that changes data, crashes, limits, structured answers | ✅ Ready |
-| 3 | Notebook | Data agents: questions about tables, charts from fixed tools or model-written code | 🔜 Coming soon |
+| 3 | Notebook | [Data agents](03_data_agents.ipynb): fixed tools and a code tool on the same six questions, charts both ways, a restricted runner and its limits | ✅ Ready |
 | – | Project | SQL agent: questions in plain English about a made-up company database (Gradio) | 🔜 Coming soon |
 | – | Project | Chart agent: ask for a chart of a CSV file (Gradio) | 🔜 Coming soon |
 
@@ -42,8 +42,14 @@ Open a notebook and select the `.venv` Python kernel.
 
 ## Sample data
 
-The examples use Brightleaf, the made-up company from the earlier stages. Notebook 1 keeps a few
-employees and their vacation days in a small Python table. All names and numbers are made up.
+The examples use Brightleaf, the made-up company from the earlier stages. Notebooks 1 and 2 keep
+a few employees and their vacation days in a small Python table.
+
+[`data/canteen_sales.csv`](data/canteen_sales.csv) holds the sales of Brightleaf's canteen: every
+weekday from January to June 2026, eight dishes, their price, and the portions sold (1,032
+rows). The numbers come from a random generator with a fixed seed and a few built-in patterns:
+the soup sells best in winter, vegan dishes grow month by month, and salmon sells best on
+Fridays. All names and numbers are made up.
 
 ## Key terms
 
@@ -63,6 +69,15 @@ The notebook in brackets is where each term is explained in detail.
 | **Enum** | A fixed list of allowed values in a schema. A `Literal` type in Python becomes one, and the arguments are checked against it before the tool runs. (NB 2) |
 | **Middleware** | Code that runs around each model call or tool call of an agent: it can catch errors, change requests, or stop the run. (NB 2) |
 | **Structured response** | The agent's answer as a filled Pydantic model instead of text (`response_format`). (NB 2) |
+
+### Data agents
+
+| Term | Meaning |
+| --- | --- |
+| **Data agent** | An agent that answers questions about a table with tools that compute the answer, instead of reading the table in its prompt. (NB 3) |
+| **Fixed tool** | A tool that does one known thing, such as "total per month"; the model only picks its parameters from fixed lists. (NB 3) |
+| **Code tool** | A tool that runs code the model writes. Flexible, but the code can be wrong without an error, and it can do harm. (NB 3) |
+| **Sandbox** | A closed place to run untrusted code, without access to your files, network, or secrets, such as a separate container. A restricted `exec()` is not one. (NB 3) |
 
 ## Next
 
