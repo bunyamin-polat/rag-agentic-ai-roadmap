@@ -145,6 +145,14 @@ The notebook in brackets is where each term is explained in detail.
 | **Metadata filter** | A rule on the data fields, such as a category or a price, applied together with the vector search (Stage 3). (NB 4) |
 | **Caption** | A short text that describes an image, here written by a vision model. (NB 4) |
 
+### Projects
+
+| Term | Meaning |
+| --- | --- |
+| **Multimodal RAG** | Retrieval-augmented generation with images: a search finds products by photo or text, and a vision model answers from the photo and the data it found. (style finder) |
+| **Z-score** | How many standard deviations a score lies above the average of its list. It puts scores of different kinds on one scale before they are added. (style finder) |
+| **Structured output** | The model fills a fixed form (a Pydantic model) instead of free text (Stage 1). (NB 1, meeting assistant) |
+
 ## Next
 
 ➡️ Stage 6 — AI Agents (coming soon): tool calling, the agent loop, and agents that query data
