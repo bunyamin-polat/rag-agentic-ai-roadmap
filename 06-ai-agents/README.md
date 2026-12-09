@@ -25,7 +25,7 @@ Everything runs on your computer with Ollama.
 | 1 | Notebook | [Tool calling](01_tool_calling.ipynb): schemas, tool calls, the agent loop by hand, errors, LangChain tools | ✅ Ready |
 | 2 | Notebook | [Agents with LangChain](02_langchain_agents.ipynb): `create_agent`, typed arguments, a tool that changes data, crashes, limits, structured answers | ✅ Ready |
 | 3 | Notebook | [Data agents](03_data_agents.ipynb): fixed tools and a code tool on the same six questions, charts both ways, a restricted runner and its limits | ✅ Ready |
-| – | Project | SQL agent: questions in plain English about a made-up company database (Gradio) | 🔜 Coming soon |
+| – | Project | [SQL agent](sql-agent/): questions in plain English about a made-up company database (Gradio) | ✅ Ready |
 | – | Project | Chart agent: ask for a chart of a CSV file (Gradio) | 🔜 Coming soon |
 
 Start with [Stage 1](../01-llm-foundations/) if chat models and prompts are new to you.
@@ -49,7 +49,11 @@ a few employees and their vacation days in a small Python table.
 weekday from January to June 2026, eight dishes, their price, and the portions sold (1,032
 rows). The numbers come from a random generator with a fixed seed. It has a few built-in
 patterns: the soup sells best in winter, vegan dishes grow month by month, and salmon sells
-best on Fridays. All names and numbers are made up.
+best on Fridays.
+
+[`data/brightleaf.sql`](data/brightleaf.sql) creates the database of the SQL agent project: five
+teams, 15 employees, 7 projects, who works on which project, and the vacations of 2026. All
+names and numbers are made up.
 
 ## Key terms
 
