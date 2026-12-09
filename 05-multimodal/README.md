@@ -29,7 +29,7 @@ Everything runs on your computer: with Ollama, and image generation with Hugging
 | --- | --- | --- | --- |
 | 1 | Notebook | [Speech](01_speech.ipynb): text to speech, speech to text, word error rate | ✅ Ready |
 | 2 | Notebook | [Vision](02_vision.ipynb): photos, image size, documents to data, chart values, counting, a bigger model | ✅ Ready |
-| 3 | Notebook | Image generation: text to image | 🔜 Coming soon |
+| 3 | Notebook | [Image generation](03_image_generation.ipynb): seed, steps, size, prompts, editing, checking with a vision model | ✅ Ready |
 | 4 | Notebook | Multimodal embeddings: texts and images in one vector space | 🔜 Coming soon |
 | – | Project | Meeting assistant: a recording becomes minutes and a task list (Gradio) | 🔜 Coming soon |
 | – | Project | Image Q&A: upload an image and chat about it | 🔜 Coming soon |
@@ -47,9 +47,14 @@ ollama pull gpt-oss:20b      # chat model from the earlier stages
 uv sync                      # run in the repo root
 ```
 
-Speech and transcription need Ollama 0.40.8 or newer (`ollama --version`). Later notebooks
-add `x/flux2-klein` (image generation) and `embeddinggemma-2:740m` (multimodal embeddings).
-Open a notebook and select the `.venv` Python kernel.
+Speech and transcription need Ollama 0.40.8 or newer (`ollama --version`). Notebook 4 adds
+`embeddinggemma-2:740m` (multimodal embeddings). Open a notebook and select the `.venv` Python
+kernel.
+
+Notebook 3 draws images with Hugging Face `diffusers`, because Ollama does not run image models
+at the moment. Its model, FLUX.2 klein 4B, downloads on first use (about 16 GB, no account
+needed). It needs about 16 GB of free memory: GPU memory on a PC, or the shared memory of a Mac
+with Apple silicon.
 
 The `ollama` Python package covers chat with images, but not yet speech, transcription, or
 image embeddings. The small helper [`roadmap.media`](../src/roadmap/media.py) calls those
@@ -62,6 +67,15 @@ Brightleaf, the company from the earlier stages. Notebook 1 lets `phonon` speak 
 recording whose words we know. [`data/images/`](data/images/) holds photos that an image model
 drew from a description, so we know what is in them. Notebook 3 shows how. There are no
 recordings or photos of real people in this stage.
+
+## What the notebooks show
+
+![The same prompt and seed with 1, 2, 4, and 8 steps](assets/diffusion_steps.jpg)
+
+Notebook 3 draws one prompt with the same seed and 1, 2, 4, and 8 steps. One step gives a
+blurry image, and 4 steps (the setting from the model card) a sharp one. 8 steps change only
+small details, for about twice the time. The same seed repeats an image pixel for pixel, so you
+can change one setting at a time and see its effect.
 
 ## Key terms
 
@@ -80,7 +94,6 @@ The notebook in brackets is where each term is explained in detail.
 | **Normalizing** | Writing both texts the same way before comparing them: case, punctuation, and numbers ("ninth" and "9th"). (NB 1) |
 | **Signal-to-noise ratio (SNR)** | How much louder the speech is than the noise, in decibels (dB). 0 dB means equally loud. (NB 1) |
 
-
 ### Vision
 
 | Term | Meaning |
@@ -88,6 +101,23 @@ The notebook in brackets is where each term is explained in detail.
 | **Vision model** | A model that reads images together with text and answers in text. (NB 2) |
 | **Patch** | A small square of an image. The model turns patches into tokens, so a bigger image costs more tokens and time. (NB 2) |
 | **Document to data** | Reading a scan or photo of a document into fields with structured output (`format=` and a JSON schema), then checking the fields in code. (NB 2) |
+
+### Image generation
+
+| Term | Meaning |
+| --- | --- |
+| **Image generation model** | A model that draws a new image from a text description, the prompt. (NB 3) |
+| **Pipeline** | In `diffusers`: a few models that work together, plus the code that connects them. (NB 3) |
+| **Diffusion model** | A model that learned to remove noise from images. It draws by starting from pure noise and removing it step by step, guided by the prompt. (NB 3) |
+| **Text encoder** | The language model that turns the prompt into vectors for the drawing model. (NB 3) |
+| **Latent** | A small, compressed version of an image. The drawing happens on the latent, not on the pixels. (NB 3) |
+| **VAE** | Variational autoencoder: its encoder turns an image into a latent, its decoder turns a latent into an image. (NB 3) |
+| **Step** | One pass through the transformer that removes some of the noise. More steps cost more time. (NB 3) |
+| **Seed** | The number that starts the random number generator. It picks the starting noise, so the same seed and settings repeat an image. (NB 3) |
+| **Fingerprint** | A hash of all pixel values. It changes if even one pixel changes. (NB 3) |
+| **Distilled model** | A model trained to copy a bigger, slower model in fewer steps. FLUX.2 klein needs 4. (NB 3) |
+| **Guidance scale** | How strongly the prompt steers each step. A distilled model has it built in, so it stays at 1.0. (NB 3) |
+| **Image editing** | Changing an existing image with a prompt: the prompt says what to change, and the model keeps the rest. (NB 3) |
 
 ## Next
 
