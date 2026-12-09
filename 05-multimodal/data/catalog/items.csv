@@ -1,0 +1,31 @@
+id,name,category,color,material,price,image,prompt,seed
+D01,Linen summer dress,dress,red,linen,59,images/D01.jpg,"A product photo of a sleeveless red linen summer dress, on a plain light grey background, centered, soft studio light, no people, no text.",1
+D02,Wrap dress,dress,navy blue,jersey,79,images/D02.jpg,"A product photo of a navy blue wrap dress with long sleeves, on a plain light grey background, centered, soft studio light, no people, no text.",1
+D03,Floral midi dress,dress,white,cotton,69,images/D03.jpg,"A product photo of a white cotton midi dress with a small blue flower print, on a plain light grey background, centered, soft studio light, no people, no text.",1
+D04,Satin evening dress,dress,black,satin,149,images/D04.jpg,"A product photo of a long black satin evening dress, on a plain light grey background, centered, soft studio light, no people, no text.",1
+D05,Knitted sweater dress,dress,green,wool,89,images/D05.jpg,"A product photo of a green knitted wool sweater dress with long sleeves, on a plain light grey background, centered, soft studio light, no people, no text.",1
+T01,Cotton T-shirt,top,white,cotton,15,images/T01.jpg,"A product photo of a plain white cotton T-shirt, on a plain light grey background, centered, soft studio light, no people, no text.",1
+T02,Striped shirt,top,white and blue,cotton,45,images/T02.jpg,"A product photo of a white button-down shirt with thin blue stripes, on a plain light grey background, centered, soft studio light, no people, no text.",1
+T03,Chunky wool sweater,top,grey,wool,75,images/T03.jpg,"A product photo of a chunky grey wool sweater, on a plain light grey background, centered, soft studio light, no people, no text.",1
+T04,Hoodie,top,yellow,cotton,49,images/T04.jpg,"A product photo of a yellow cotton hoodie, on a plain light grey background, centered, soft studio light, no people, no text.",1
+T05,Silk blouse,top,black,silk,95,images/T05.jpg,"A product photo of a black silk blouse with long sleeves, on a plain light grey background, centered, soft studio light, no people, no text.",1
+J01,Hooded raincoat,jacket,yellow,nylon,89,images/J01.jpg,"A product photo of a bright yellow hooded raincoat, on a plain light grey background, centered, soft studio light, no people, no text.",1
+J02,Leather jacket,jacket,black,leather,199,images/J02.jpg,"A product photo of a black leather biker jacket, on a plain light grey background, centered, soft studio light, no people, no text.",1
+J03,Long wool coat,jacket,camel,wool,229,images/J03.jpg,"A product photo of a long camel-colored wool coat, on a plain light grey background, centered, soft studio light, no people, no text.",1
+J04,Denim jacket,jacket,blue,denim,69,images/J04.jpg,"A product photo of a classic blue denim jacket, on a plain light grey background, centered, soft studio light, no people, no text.",1
+J05,Puffer jacket,jacket,dark green,nylon,139,images/J05.jpg,"A product photo of a dark green quilted puffer jacket, on a plain light grey background, centered, soft studio light, no people, no text.",1
+P01,Straight jeans,trousers,blue,denim,59,images/P01.jpg,"A product photo of a pair of straight blue jeans, on a plain light grey background, centered, soft studio light, no people, no text.",1
+P02,Chinos,trousers,beige,cotton,55,images/P02.jpg,"A product photo of a pair of beige cotton chinos, on a plain light grey background, centered, soft studio light, no people, no text.",1
+P03,Tailored trousers,trousers,black,wool,89,images/P03.jpg,"A product photo of a pair of black tailored suit trousers, on a plain light grey background, centered, soft studio light, no people, no text.",1
+P04,Pleated midi skirt,skirt,burgundy,polyester,49,images/P04.jpg,"A product photo of a pleated burgundy midi skirt, on a plain light grey background, centered, soft studio light, no people, no text.",1
+P05,Jogging pants,trousers,grey,cotton,35,images/P05.jpg,"A product photo of a pair of grey cotton jogging pants, on a plain light grey background, centered, soft studio light, no people, no text.",1
+S01,Leather sneakers,shoes,white,leather,89,images/S01.jpg,"A product photo of a pair of white leather sneakers, on a plain light grey background, centered, soft studio light, no people, no text.",1
+S02,Running shoes,shoes,blue and orange,mesh,119,images/S02.jpg,"A product photo of a pair of blue and orange running shoes, on a plain light grey background, centered, soft studio light, no people, no text.",1
+S03,Ankle boots,shoes,brown,leather,139,images/S03.jpg,"A product photo of a pair of brown leather ankle boots, on a plain light grey background, centered, soft studio light, no people, no text.",1
+S04,Oxford shoes,shoes,black,leather,149,images/S04.jpg,"A product photo of a pair of polished black leather oxford shoes, on a plain light grey background, centered, soft studio light, no people, no text.",1
+S05,Sandals,shoes,tan,leather,45,images/S05.jpg,"A product photo of a pair of tan leather sandals, on a plain light grey background, centered, soft studio light, no people, no text.",1
+B01,Straw beach tote,bag,natural,straw,39,images/B01.jpg,"A product photo of a large woven straw beach tote bag, on a plain light grey background, centered, soft studio light, no people, no text.",1
+B02,Leather backpack,bag,brown,leather,129,images/B02.jpg,"A product photo of a brown leather backpack, on a plain light grey background, centered, soft studio light, no people, no text.",1
+B03,Leather handbag,bag,black,leather,159,images/B03.jpg,"A product photo of a small black leather handbag, on a plain light grey background, centered, soft studio light, no people, no text.",1
+B04,Knitted scarf,accessory,red,wool,29,images/B04.jpg,"A product photo of a red knitted wool scarf, on a plain light grey background, centered, soft studio light, no people, no text.",1
+B05,Baseball cap,accessory,navy blue,cotton,25,images/B05.jpg,"A product photo of a navy blue baseball cap, on a plain light grey background, centered, soft studio light, no people, no text.",1
