@@ -21,7 +21,8 @@ DEFAULT_OLLAMA_HOST = "http://localhost:11434"
 DEFAULT_VISION_MODEL = "gemma4:e4b"  # reads images
 DEFAULT_AUDIO_MODEL = "gemma4:e4b"  # listens: speech to text
 DEFAULT_SPEECH_MODEL = "phonon:en"  # speaks: text to speech
-DEFAULT_IMAGE_MODEL = "x/flux2-klein"  # draws: text to image
+# draws: text to image. A Hugging Face model for `diffusers`, not an Ollama model (Notebook 3).
+DEFAULT_IMAGE_MODEL = "black-forest-labs/FLUX.2-klein-4B"
 DEFAULT_MEDIA_EMBED_MODEL = "embeddinggemma-2:740m"  # texts, images, and sounds as vectors
 
 
