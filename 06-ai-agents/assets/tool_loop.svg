@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-label="The tool-calling loop: your code sends the question and the tool schemas to the model. The model answers in text, or asks for tool calls with a name and arguments. Your code runs the tool and sends the result back as a tool message. This repeats until the model asks for no more tools, or until a maximum number of steps.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="320" fill="#ffffff"/>
+  <text x="20" y="32" class="title">The tool-calling loop</text>
+
+  <!-- answer path above -->
+  <path d="M355,96 L355,70 L810,70 L810,92" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="470" y="62" class="small">no tool calls: the reply is the final answer</text>
+
+  <rect x="20" y="96" width="190" height="124" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="36" y="120" class="tag" style="fill:#57606a">1 · YOUR CODE</text>
+  <text x="36" y="144" class="bold">Question + tools</text>
+  <text x="36" y="168" class="small">For each tool: a name, a</text>
+  <text x="36" y="186" class="small">description, and the</text>
+  <text x="36" y="204" class="small">parameters (JSON schema).</text>
+
+  <line x1="213" y1="158" x2="255" y2="158" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="260" y="96" width="190" height="124" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="276" y="120" class="tag" style="fill:#655A96">2 · MODEL</text>
+  <text x="276" y="144" class="bold">Text or tool calls</text>
+  <text x="276" y="168" class="small">A tool call is only a</text>
+  <text x="276" y="186" class="small">request: a tool name and</text>
+  <text x="276" y="204" class="small">its arguments.</text>
+
+  <line x1="453" y1="158" x2="495" y2="158" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="474" y="148" class="small" text-anchor="middle">calls</text>
+
+  <rect x="500" y="96" width="190" height="124" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="516" y="120" class="tag" style="fill:#3B5E96">3 · YOUR CODE</text>
+  <text x="516" y="144" class="bold">Runs the tools</text>
+  <text x="516" y="168" class="small">Calls the Python function,</text>
+  <text x="516" y="186" class="small">then sends the result back</text>
+  <text x="516" y="204" class="small">as a "tool" message.</text>
+
+  <!-- loop back -->
+  <path d="M595,224 L595,262 L355,262 L355,228" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="376" y="284" class="small">repeat: the model sees the results and decides again (stop after a maximum of steps)</text>
+
+  <rect x="740" y="96" width="140" height="124" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="756" y="120" class="tag" style="fill:#3D7F4C">4 · ANSWER</text>
+  <text x="756" y="144" class="bold">Final text</text>
+  <text x="756" y="168" class="small">Built from the</text>
+  <text x="756" y="186" class="small">tool results.</text>
+</svg>
