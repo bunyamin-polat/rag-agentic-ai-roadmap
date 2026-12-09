@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="One vector space: an embedding model turns a text and an image into vectors of the same kind. A text and a photo with the same meaning land close together, so a text can find photos.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="20" y="32" class="title">One vector space for texts and images</text>
+
+  <!-- inputs -->
+  <rect x="20" y="70" width="190" height="84" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="36" y="94" class="tag" style="fill:#57606a">TEXT</text>
+  <text x="36" y="120" class="small">"a red summer dress"</text>
+
+  <rect x="20" y="184" width="190" height="104" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="36" y="208" class="tag" style="fill:#57606a">IMAGE</text>
+  <path d="M98,228 L122,228 L119,244 L134,278 L86,278 L101,244 Z" fill="#C44E52"/>
+  <path d="M101,228 L103,216 M119,228 L117,216" stroke="#C44E52" stroke-width="2.5"/>
+  <text x="146" y="252" class="small">a photo</text>
+
+  <line x1="213" y1="112" x2="263" y2="160" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="213" y1="236" x2="263" y2="196" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- model -->
+  <rect x="268" y="112" width="190" height="124" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="284" y="136" class="tag" style="fill:#655A96">EMBEDDING MODEL</text>
+  <text x="284" y="160" class="bold">embeddinggemma-2</text>
+  <text x="284" y="184" class="small">One model reads texts</text>
+  <text x="284" y="202" class="small">and images. Each becomes</text>
+  <text x="284" y="220" class="small">768 numbers.</text>
+
+  <line x1="461" y1="174" x2="486" y2="174" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- space -->
+  <rect x="491" y="62" width="389" height="250" rx="12" fill="#ffffff" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="507" y="86" class="tag" style="fill:#57606a">VECTOR SPACE (2 OF 768 DIMENSIONS)</text>
+  <circle cx="515" cy="125" r="6" fill="#C44E52"/><text x="525" y="129" class="small" text-anchor="start">"a red summer dress"</text>
+  <rect x="534" y="144" width="12" height="12" fill="#C44E52"/><text x="550" y="154" class="small" text-anchor="start">photo of the red dress</text>
+  <circle cx="858" cy="178" r="6" fill="#55A868"/><text x="848" y="182" class="small" text-anchor="end">"a warm coat"</text>
+  <rect x="829" y="197" width="12" height="12" fill="#55A868"/><text x="825" y="207" class="small" text-anchor="end">photo of a wool coat</text>
+  <circle cx="600" cy="245" r="6" fill="#4C72B0"/><text x="610" y="249" class="small" text-anchor="start">"shoes for running"</text>
+  <rect x="619" y="262" width="12" height="12" fill="#4C72B0"/><text x="635" y="272" class="small" text-anchor="start">photo of running shoes</text>
+  <circle cx="515" cy="292" r="5" fill="#8C959F"/>
+  <text x="526" y="296" class="small">text</text>
+  <rect x="566" y="287" width="10" height="10" fill="#8C959F"/>
+  <text x="582" y="296" class="small">image</text>
+
+  <text x="20" y="342" class="small">A text and a photo with the same meaning land close together. So a text query can find photos, and a photo can find other photos.</text>
+</svg>

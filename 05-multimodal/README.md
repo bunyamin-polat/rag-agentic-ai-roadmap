@@ -30,7 +30,7 @@ Everything runs on your computer: with Ollama, and image generation with Hugging
 | 1 | Notebook | [Speech](01_speech.ipynb): text to speech, speech to text, word error rate | ✅ Ready |
 | 2 | Notebook | [Vision](02_vision.ipynb): photos, image size, documents to data, chart values, counting, a bigger model | ✅ Ready |
 | 3 | Notebook | [Image generation](03_image_generation.ipynb): seed, steps, size, prompts, editing, checking with a vision model | ✅ Ready |
-| 4 | Notebook | Multimodal embeddings: texts and images in one vector space | 🔜 Coming soon |
+| 4 | Notebook | [Multimodal embeddings](04_multimodal_embeddings.ipynb): search photos with words and with photos, score ranges, filters, captions | ✅ Ready |
 | – | Project | Meeting assistant: a recording becomes minutes and a task list (Gradio) | 🔜 Coming soon |
 | – | Project | Image Q&A: upload an image and chat about it | 🔜 Coming soon |
 | – | Project | Style finder: find similar clothes by photo (multimodal RAG) | 🔜 Coming soon |
@@ -43,13 +43,13 @@ Start with [Stage 1](../01-llm-foundations/) if chat models and prompts are new 
 ollama pull gemma4:e4b       # listens and sees: speech to text, image questions
 ollama pull phonon:en        # speaks: text to speech (about 100 MB)
 ollama pull qwen3.8:27b      # optional (18 GB): the bigger vision model in Notebook 2
+ollama pull embeddinggemma-2:740m   # texts and images to vectors (Notebook 4)
 ollama pull gpt-oss:20b      # chat model from the earlier stages
 uv sync                      # run in the repo root
 ```
 
-Speech and transcription need Ollama 0.40.8 or newer (`ollama --version`). Notebook 4 adds
-`embeddinggemma-2:740m` (multimodal embeddings). Open a notebook and select the `.venv` Python
-kernel.
+Speech and transcription need Ollama 0.40.8 or newer (`ollama --version`). Open a notebook and
+select the `.venv` Python kernel.
 
 Notebook 3 draws images with Hugging Face `diffusers`, because Ollama does not run image models
 at the moment. Its model, FLUX.2 klein 4B, downloads on first use (about 16 GB, no account
@@ -65,8 +65,15 @@ Ollama endpoints directly over HTTP.
 [`data/brightleaf_meeting.txt`](data/brightleaf_meeting.txt) is a made-up planning meeting at
 Brightleaf, the company from the earlier stages. Notebook 1 lets `phonon` speak it, so we have a
 recording whose words we know. [`data/images/`](data/images/) holds photos that an image model
-drew from a description, so we know what is in them. Notebook 3 shows how. There are no
-recordings or photos of real people in this stage.
+drew from a description, so we know what is in them. Notebook 3 shows how.
+
+[`data/catalog/`](data/catalog/) is a made-up clothing shop: 30 products in six groups, each
+with a photo drawn by FLUX.2 klein. `items.csv` lists the name, category, color, material, and
+price of each product, and also the prompt and the seed that drew its photo. Notebook 4 searches
+it with words and with the `query_*.jpg` photos in `data/images/`, which show the same products
+in other places.
+
+There are no recordings or photos of real people in this stage.
 
 ## What the notebooks show
 
@@ -76,6 +83,14 @@ Notebook 3 draws one prompt with the same seed and 1, 2, 4, and 8 steps. One ste
 blurry image, and 4 steps (the setting from the model card) a sharp one. 8 steps change only
 small details, for about twice the time. The same seed repeats an image pixel for pixel, so you
 can change one setting at a time and see its effect.
+
+![Cosine similarity of four kinds of pairs](assets/score_ranges.png)
+
+Notebook 4 searches 30 product photos with 18 text questions: the right product comes first for
+17 of them, although the catalog has no text. The chart shows why one score threshold does not
+work for every query. A text question and its right product score about 0.68. Two unrelated
+product photos score about as much, 0.67 on average, because a text and an image always score
+lower than two images (the modality gap).
 
 ## Key terms
 
@@ -118,6 +133,17 @@ The notebook in brackets is where each term is explained in detail.
 | **Distilled model** | A model trained to copy a bigger, slower model in fewer steps. FLUX.2 klein needs 4. (NB 3) |
 | **Guidance scale** | How strongly the prompt steers each step. A distilled model has it built in, so it stays at 1.0. (NB 3) |
 | **Image editing** | Changing an existing image with a prompt: the prompt says what to change, and the model keeps the rest. (NB 3) |
+
+### Multimodal embeddings
+
+| Term | Meaning |
+| --- | --- |
+| **Multimodal embedding model** | An embedding model that reads more than one kind of input, such as texts and images, and puts all of them into one vector space. (NB 4) |
+| **Modality gap** | Texts and images sit in two separate areas of the vector space, so a text and an image score lower than two texts or two images, even when they match. (NB 4) |
+| **hit@k** | How many test questions have a right result among the top k results (Stage 4). (NB 4) |
+| **Score threshold** | A minimum score: results below it are not shown (Stage 4). One threshold does not fit text and photo queries alike. (NB 4) |
+| **Metadata filter** | A rule on the data fields, such as a category or a price, applied together with the vector search (Stage 3). (NB 4) |
+| **Caption** | A short text that describes an image, here written by a vision model. (NB 4) |
 
 ## Next
 
