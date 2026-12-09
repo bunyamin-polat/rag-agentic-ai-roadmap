@@ -23,7 +23,7 @@ Everything runs on your computer with Ollama.
 | # | Type | Topic | Status |
 | --- | --- | --- | --- |
 | 1 | Notebook | [Tool calling](01_tool_calling.ipynb): schemas, tool calls, the agent loop by hand, errors, LangChain tools | ✅ Ready |
-| 2 | Notebook | Agents with LangChain: `create_agent`, tool schemas, limits, errors | 🔜 Coming soon |
+| 2 | Notebook | [Agents with LangChain](02_langchain_agents.ipynb): `create_agent`, typed arguments, a tool that changes data, crashes, limits, structured answers | ✅ Ready |
 | 3 | Notebook | Data agents: questions about tables, charts from fixed tools or model-written code | 🔜 Coming soon |
 | – | Project | SQL agent: questions in plain English about a made-up company database (Gradio) | 🔜 Coming soon |
 | – | Project | Chart agent: ask for a chart of a CSV file (Gradio) | 🔜 Coming soon |
@@ -59,6 +59,10 @@ The notebook in brackets is where each term is explained in detail.
 | **Agent** | A model that runs in a loop: it calls tools, reads their results, and decides again, until it can answer. (NB 1) |
 | **Agent loop** | The code around the model that runs the tool calls and sends the results back, until the model answers in text. (NB 1) |
 | **Step limit** | The largest number of rounds the loop may run, so a model that keeps calling tools cannot loop forever. (NB 1) |
+| **System prompt** | The first message of a run, with rules for the whole run, such as "use the tools; never guess a number". (NB 2) |
+| **Enum** | A fixed list of allowed values in a schema. A `Literal` type in Python becomes one, and the arguments are checked against it before the tool runs. (NB 2) |
+| **Middleware** | Code that runs around each model call or tool call of an agent: it can catch errors, change requests, or stop the run. (NB 2) |
+| **Structured response** | The agent's answer as a filled Pydantic model instead of text (`response_format`). (NB 2) |
 
 ## Next
 
