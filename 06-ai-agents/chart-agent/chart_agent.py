@@ -63,6 +63,10 @@ def load_table(path: str | Path) -> pd.DataFrame:
                     table["month"] = dates.dt.month_name()
                 if "weekday" not in table.columns:
                     table["weekday"] = dates.dt.day_name()
+    if not group_columns(table):
+        raise ChartError(
+            f"The table needs a text column with at most {MAX_VALUES} values to group by."
+        )
     return table
 
 
@@ -186,6 +190,8 @@ class ChartSession:
                 numbers = chart_numbers(table, x, y, how, filter_column, filter_value)
             except ChartError as error:
                 return f"Error: {error}"
+            if kind == "pie" and (numbers < 0).any():
+                return "Error: a pie chart needs numbers of zero or more. Try a bar chart."
             measure = "rows" if how == "count" else f"{how} of {y}"
             where = f", {filter_column} = {filter_value}" if filter_column and filter_value else ""
             title = f"{measure} per {x}{where}"
