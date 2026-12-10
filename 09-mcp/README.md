@@ -26,7 +26,7 @@ Everything runs on your computer with Ollama.
 | 1 | Notebook | [MCP basics](01_mcp_basics.ipynb): a handbook server, the messages on the wire, the Python client, and a model that calls an MCP tool | ✅ Ready |
 | 2 | Notebook | [MCP and agents](02_mcp_agents.ipynb): one agent with tools from two servers (stdio and HTTP), sessions, resources and prompts | ✅ Ready |
 | 3 | Notebook | [MCP security](03_mcp_security.ipynb): a note that injects instructions, a server that poisons a tool description, and the defenses that hold | ✅ Ready |
-| – | Project | Brightleaf MCP server: handbook and canteen tools, and a chat agent that asks before it writes (Gradio) | 🔜 Coming soon |
+| – | Project | [Brightleaf MCP server and assistant](brightleaf-mcp/): handbook and canteen tools, pinned tool descriptions, and a chat agent that asks before it writes (Gradio) | ✅ Ready |
 
 Start with [Stage 6](../06-ai-agents/) if tool calling is new to you.
 
@@ -91,6 +91,12 @@ The notebook in brackets is where each term is explained in detail.
 | **Rug pull** | A server that changes its tool descriptions after you approved them. (NB 3) |
 | **Pinning** | Keeping a fingerprint of each approved tool and refusing tools whose fingerprint changed. (NB 3) |
 | **Approval (human in the loop)** | A pause before a tool runs, so a person can approve or reject the call with its arguments. (NB 3) |
+
+### Project
+
+| Term | Meaning |
+| --- | --- |
+| **Tool annotation** | A hint from the server about a tool, such as `readOnlyHint` for a tool that only reads. It comes from the server, so treat it as a claim, not a guarantee. (project) |
 
 ## Next
 
