@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Stage 8 path: three notebooks on workflow patterns, CrewAI, and BeeAI, and one project: a canteen menu planner crew">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="20" y="32" class="title">Stage 8 path</text>
+
+  <!-- notebooks -->
+  <rect x="20" y="62" width="262" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="36" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 1</text>
+  <text x="36" y="110" class="bold">Workflow patterns</text>
+  <text x="36" y="134" class="small">chains, routes, parallel branches,</text>
+  <text x="36" y="152" class="small">orchestrator and workers</text>
+
+  <line x1="285" y1="118" x2="310" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="315" y="62" width="262" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="331" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 2</text>
+  <text x="331" y="110" class="bold">CrewAI</text>
+  <text x="331" y="134" class="small">agents with roles, tasks, and a</text>
+  <text x="331" y="152" class="small">crew that runs them in order</text>
+
+  <line x1="580" y1="118" x2="605" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="610" y="62" width="270" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="626" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 3</text>
+  <text x="626" y="110" class="bold">BeeAI</text>
+  <text x="626" y="134" class="small">agents, tools, memory, workflows;</text>
+  <text x="626" y="152" class="small">the three ways compared</text>
+
+  <!-- project -->
+  <g stroke="#57606a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)">
+    <line x1="745" y1="178" x2="745" y2="208"/>
+    <path d="M446,178 L446,192 L700,192 L700,208"/>
+  </g>
+
+  <rect x="610" y="212" width="270" height="96" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="626" y="236" class="tag" style="fill:#2F7A45">PROJECT</text>
+  <text x="626" y="260" class="bold">Canteen menu planner</text>
+  <text x="626" y="284" class="small">a crew plans a week of menus,</text>
+  <text x="626" y="300" class="small">checks them, and lists the shopping</text>
+
+  <text x="20" y="344" class="small">One agent is often enough. This stage shows simple patterns first, then teams of agents with two frameworks.</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Four workflow patterns: a chain with a gate (extract, gate, write, where the gate can stop the chain), routing (a router sends each request to one of three handlers), parallel branches (three reviewers start together and their findings are merged), and orchestrator-worker (an orchestrator plans subtasks, Send starts one worker each, and a join step puts the parts together).">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .head { font-size: 13px; font-weight: 600; }
+    .node { font-size: 12px; }
+    .small { font-size: 11px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="20" y="32" class="title">Four workflow patterns</text>
+
+  <!-- 1 chain with a gate -->
+  <rect x="20" y="52" width="420" height="140" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="34" y="74" class="head">1 · Chain with a gate</text>
+  <g class="node">
+    <rect x="40" y="100" width="80" height="34" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="80" y="122" text-anchor="middle">extract</text>
+    <rect x="160" y="100" width="70" height="34" rx="8" fill="#E8EEF8" stroke="#4C72B0"/><text x="195" y="122" text-anchor="middle">gate</text>
+    <rect x="270" y="100" width="70" height="34" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="305" y="122" text-anchor="middle">write</text>
+  </g>
+  <line x1="122" y1="117" x2="156" y2="117" stroke="#57606a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="232" y1="117" x2="266" y2="117" stroke="#57606a" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M195,136 L195,166 L360,166" stroke="#57606a" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="206" y="182" class="small">facts missing: stop, write nothing</text>
+  <text x="352" y="121" class="small">→ done</text>
+
+  <!-- 2 routing -->
+  <rect x="460" y="52" width="420" height="140" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="474" y="74" class="head">2 · Routing</text>
+  <g class="node">
+    <rect x="480" y="106" width="80" height="34" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="520" y="128" text-anchor="middle">route</text>
+    <rect x="640" y="84" width="96" height="28" rx="8" fill="#E9F5EC" stroke="#55A868"/><text x="688" y="103" text-anchor="middle">IT</text>
+    <rect x="640" y="118" width="96" height="28" rx="8" fill="#E9F5EC" stroke="#55A868"/><text x="688" y="137" text-anchor="middle">HR</text>
+    <rect x="640" y="152" width="96" height="28" rx="8" fill="#E9F5EC" stroke="#55A868"/><text x="688" y="171" text-anchor="middle">Facilities</text>
+  </g>
+  <g stroke="#57606a" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)">
+    <path d="M562,118 L636,98"/><path d="M562,123 L636,132"/><path d="M562,128 L636,166"/>
+  </g>
+  <text x="750" y="128" class="small">one handler</text>
+  <text x="750" y="142" class="small">per kind</text>
+
+  <!-- 3 parallel branches -->
+  <rect x="20" y="206" width="420" height="140" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="34" y="228" class="head">3 · Parallel branches</text>
+  <g class="node">
+    <rect x="40" y="262" width="60" height="34" rx="17" fill="#FFFFFF" stroke="#8C959F"/><text x="70" y="284" text-anchor="middle">start</text>
+    <rect x="150" y="238" width="90" height="26" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="195" y="256" text-anchor="middle">tone</text>
+    <rect x="150" y="268" width="90" height="26" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="195" y="286" text-anchor="middle">facts</text>
+    <rect x="150" y="298" width="90" height="26" rx="8" fill="#E8EEF8" stroke="#4C72B0"/><text x="195" y="316" text-anchor="middle">length</text>
+    <rect x="300" y="262" width="110" height="34" rx="8" fill="#E9F5EC" stroke="#55A868"/><text x="355" y="284" text-anchor="middle">findings (list)</text>
+  </g>
+  <g stroke="#57606a" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+    <path d="M102,274 L146,251"/><path d="M102,279 L146,281"/><path d="M102,284 L146,311"/>
+    <path d="M242,251 L296,274"/><path d="M242,281 L296,279"/><path d="M242,311 L296,284"/>
+  </g>
+  <text x="34" y="338" class="small">With Ollama answering one request at a time: structure, not speed.</text>
+
+  <!-- 4 orchestrator-worker -->
+  <rect x="460" y="206" width="420" height="140" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="474" y="228" class="head">4 · Orchestrator and workers</text>
+  <g class="node">
+    <rect x="474" y="262" width="96" height="34" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="522" y="284" text-anchor="middle">orchestrate</text>
+    <rect x="620" y="240" width="80" height="24" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="660" y="257" text-anchor="middle">worker</text>
+    <rect x="620" y="268" width="80" height="24" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="660" y="285" text-anchor="middle">worker</text>
+    <rect x="620" y="296" width="80" height="24" rx="8" fill="#EFEDF7" stroke="#8172B3"/><text x="660" y="313" text-anchor="middle">worker</text>
+    <rect x="760" y="262" width="96" height="34" rx="8" fill="#E9F5EC" stroke="#55A868"/><text x="808" y="284" text-anchor="middle">join</text>
+  </g>
+  <g stroke="#57606a" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+    <path d="M572,274 L616,252" stroke-dasharray="5 4"/><path d="M572,279 L616,280" stroke-dasharray="5 4"/><path d="M572,284 L616,308" stroke-dasharray="5 4"/>
+    <path d="M702,252 L756,274"/><path d="M702,280 L756,279"/><path d="M702,308 L756,284"/>
+  </g>
+  <text x="474" y="338" class="small">Send starts one worker per planned subtask; how many is decided at run time.</text>
+</svg>
