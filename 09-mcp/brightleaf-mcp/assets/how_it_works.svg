@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="How the Brightleaf assistant works: at the start, a pin check reads the tool lists of two MCP servers and keeps only the tools whose fingerprint was approved. You ask the agent, which picks the tools. Read-only tools on the Brightleaf server run at once. Tools that change a note on the notes server wait in an approval pause until you approve or reject them.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="380" fill="#ffffff"/>
+  <text x="20" y="32" class="title">How the Brightleaf assistant works</text>
+
+  <rect x="20" y="158" width="150" height="62" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="95" y="184" class="bold" text-anchor="middle">you</text>
+  <text x="95" y="204" class="small" text-anchor="middle">ask, approve, reject</text>
+
+  <rect x="200" y="50" width="420" height="282" rx="12" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="214" y="70" class="tag" style="fill:#57606a">HOST: APP.PY AND ASSISTANT.PY</text>
+
+  <rect x="230" y="82" width="360" height="56" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="410" y="105" class="bold" text-anchor="middle">pin check (code), at the start</text>
+  <text x="410" y="125" class="small" text-anchor="middle">keeps the tools whose fingerprint you approved</text>
+  <line x1="410" y1="140" x2="410" y2="158" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="230" y="162" width="360" height="56" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="410" y="185" class="bold" text-anchor="middle">agent (model)</text>
+  <text x="410" y="205" class="small" text-anchor="middle">answers and picks the tools</text>
+  <line x1="410" y1="220" x2="410" y2="240" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="230" y="244" width="360" height="62" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="410" y="268" class="bold" text-anchor="middle">approval pause (code)</text>
+  <text x="410" y="288" class="small" text-anchor="middle">write_note and delete_note wait for you</text>
+
+  <line x1="172" y1="189" x2="226" y2="189" stroke="#57606a" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M95,222 L95,275 L226,275" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="22" y="298" class="small">Approve or Reject</text>
+
+  <rect x="660" y="82" width="220" height="92" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="770" y="106" class="bold" text-anchor="middle">brightleaf server</text>
+  <text x="770" y="126" class="small" text-anchor="middle">handbook, canteen, portions</text>
+  <text x="770" y="144" class="small" text-anchor="middle">every tool only reads</text>
+
+  <rect x="660" y="226" width="220" height="92" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="770" y="250" class="bold" text-anchor="middle">notes server</text>
+  <text x="770" y="270" class="small" text-anchor="middle">read, write, and delete notes</text>
+  <text x="770" y="288" class="small" text-anchor="middle">in one folder</text>
+
+
+  <path d="M594,190 L616,190 L616,160 L658,160" stroke="#57606a" stroke-width="2" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="770" y="196" class="small" text-anchor="middle">reads run at once (stdio)</text>
+  <line x1="594" y1="296" x2="656" y2="296" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="770" y="342" class="small" text-anchor="middle">a write runs after a yes</text>
+
+  <text x="20" y="366" class="small">Refused tools never reach the model. A tool that changes something always waits for a person.</text>
+</svg>
