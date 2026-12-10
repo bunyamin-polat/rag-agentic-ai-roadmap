@@ -24,10 +24,17 @@ sentences about it. The model never writes code.
 
 ## How it does
 
-Six requests on the canteen sales, each checked against the numbers computed directly with
-pandas: totals per dish, the lentil soup per month, the salmon per weekday, the share of each
-category, the best dish in June, and the vegan dishes per month. With the final tool schema,
-all six charts were right. A chart took 3 to 9 seconds on our machine.
+We sent six requests about the canteen sales and checked each chart against the numbers
+computed directly with pandas:
+
+- the total portions per dish,
+- the lentil soup per month,
+- the salmon per weekday,
+- the share of each category,
+- the best dish in June,
+- the vegan dishes per month.
+
+With the final tool schema, all six charts were right. A chart took 3 to 9 seconds on our machine.
 
 The agent sometimes picks the mean instead of the sum: the soup per month as the average
 portions per day, which is fair when months have different numbers of days. The chart title
