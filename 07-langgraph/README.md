@@ -87,5 +87,5 @@ The notebook in brackets is where each term is explained in detail.
 
 ## Next
 
-➡️ Stage 8 — Multi-agent systems (coming soon): prompt chaining, orchestrators and workers,
+➡️ [Stage 8 — Multi-Agent Systems](../08-multi-agent/): prompt chaining, orchestrators and workers,
 and frameworks for teams of agents.

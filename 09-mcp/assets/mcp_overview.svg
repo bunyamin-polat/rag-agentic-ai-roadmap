@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-label="MCP overview: a host app holds the model and one MCP client per server. Client 1 talks to the handbook server over stdio, with JSON-RPC messages. Client 2 talks to a canteen server over streamable HTTP. Each server offers tools, resources, and prompts. The model never talks to a server; the host passes the tool calls on.">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-label="MCP overview: a host app holds the model and one MCP client per server. Client 1 talks to the handbook server over stdio, with JSON-RPC messages. Client 2 talks to a canteen server over streamable HTTP. A server offers tools, resources, and prompts. The model never talks to a server; the host passes the tool calls on.">
   <style>
     text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
     .title { font-size: 18px; font-weight: 600; }
@@ -37,11 +37,11 @@
 
   <rect x="560" y="166" width="320" height="52" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
   <text x="720" y="187" class="bold" text-anchor="middle">handbook server</text>
-  <text x="720" y="206" class="small" text-anchor="middle">tools, resources, prompts</text>
+  <text x="720" y="206" class="small" text-anchor="middle">tools, resources, a prompt</text>
 
   <rect x="560" y="226" width="320" height="52" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
   <text x="720" y="247" class="bold" text-anchor="middle">canteen server</text>
-  <text x="720" y="266" class="small" text-anchor="middle">tools, resources, prompts</text>
+  <text x="720" y="266" class="small" text-anchor="middle">tools and a resource</text>
 
   <text x="560" y="80" class="tag" style="fill:#2F7A45">SERVERS: SEPARATE PROGRAMS</text>
   <text x="560" y="104" class="small">A server offers tools (the model calls them),</text>

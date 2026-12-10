@@ -92,4 +92,4 @@ The notebook in brackets is where each term is explained in detail.
 
 ## Next
 
-➡️ Stage 7 — LangGraph (coming soon): agents as graphs with state, reflection, and ReAct.
+➡️ [Stage 7 — LangGraph](../07-langgraph/): agents as graphs with state, reflection, and ReAct.

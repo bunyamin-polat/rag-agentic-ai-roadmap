@@ -67,6 +67,8 @@ The notebook in brackets is where each term is explained in detail.
 | **Transport** | How the messages travel: **stdio** (a subprocess) or **streamable HTTP** (a URL). (NB 1) |
 | **JSON-RPC** | A format for requests and replies in JSON, with a method, parameters, and an id. MCP uses it. (NB 1) |
 | **Notification** | A JSON-RPC message without an id. It gets no reply. (NB 1) |
+| **Roots** | The folders or URLs that a client tells a server to work in. A hint, not a lock: the server must still check paths. (NB 1) |
+| **Sampling** | A server asks the client's model to write text. The host decides whether to allow it. (NB 1) |
 | **FastMCP** | The part of the `mcp` package that turns Python functions into tools, resources, and prompts. (NB 1) |
 
 ### MCP and agents
