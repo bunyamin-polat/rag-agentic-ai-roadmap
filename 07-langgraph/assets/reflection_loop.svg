@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="The reflection loop: write a draft, then a critic checks it. If the critic finds no problems, or the round limit is reached, the run ends. Otherwise revise uses the critique, and the critic checks again. The critic can be a model or code. Reflexion adds a search for missing facts before the revision.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .bold { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text x="20" y="32" class="title">The reflection loop</text>
+
+  <rect x="20" y="110" width="70" height="40" rx="20" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="55" y="135" class="bold" text-anchor="middle">START</text>
+  <line x1="92" y1="130" x2="132" y2="130" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="136" y="98" width="150" height="64" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="211" y="124" class="bold" text-anchor="middle">write</text>
+  <text x="211" y="144" class="small" text-anchor="middle">model: first draft</text>
+  <line x1="288" y1="130" x2="338" y2="130" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="342" y="98" width="170" height="64" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="427" y="124" class="bold" text-anchor="middle">critic</text>
+  <text x="427" y="144" class="small" text-anchor="middle">a model, or code</text>
+
+  <path d="M514,122 L700,122" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="530" y="112" class="small">no problems, or round limit</text>
+  <rect x="704" y="102" width="76" height="40" rx="20" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="742" y="127" class="bold" text-anchor="middle">END</text>
+
+  <path d="M470,164 L470,206" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="480" y="190" class="small">problems found</text>
+  <rect x="342" y="210" width="256" height="56" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="470" y="234" class="bold" text-anchor="middle">revise</text>
+  <text x="470" y="252" class="small" text-anchor="middle">model: a new draft from the critique</text>
+  <path d="M376,208 L376,166" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="620" y="226" class="small">Reflexion adds a search before revise:</text>
+  <text x="620" y="244" class="small">the critic names missing facts, a search</text>
+  <text x="620" y="262" class="small">finds them, and revise cites them.</text>
+  <text x="20" y="292" class="small">Each round costs two model calls with a model critic, one with a code critic.</text>
+</svg>
