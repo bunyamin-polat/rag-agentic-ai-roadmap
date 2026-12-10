@@ -1,0 +1,66 @@
+# Stage 7 — LangGraph
+
+The agents of Stage 6 ran one fixed loop: model, tools, model. Real workflows have more shape:
+a request goes one of several ways, a draft is checked and improved, a step waits for a person,
+and a stopped run continues later. **LangGraph** describes such a workflow as a graph of steps
+that share a state.
+
+Everything runs on your computer with Ollama.
+
+![Stage 7 path](assets/stage_map.svg)
+
+## What you will learn
+
+- **Graphs**: state, nodes, edges, and conditional edges; reducers that merge updates.
+- **Memory and pauses**: a checkpointer that saves every step, and an interrupt that waits for
+  a person.
+- **Reflection**: a model that criticizes and improves its own draft, also with facts from a
+  search.
+- **ReAct as a graph**: the agent loop of Stage 6, built by hand from nodes and edges.
+
+## Contents
+
+| # | Type | Topic | Status |
+| --- | --- | --- | --- |
+| 1 | Notebook | [LangGraph basics](01_langgraph_basics.ipynb): a vacation request workflow with branches, a log, a checkpointer, and a manager's approval | ✅ Ready |
+| 2 | Notebook | Reflection: draft, critique, revise; reflexion with a local search | 🔜 Coming soon |
+| 3 | Notebook | ReAct as a graph: the agent loop by hand, compared with `create_agent` | 🔜 Coming soon |
+| – | Project | DocChat: questions about your documents, with relevance check, research, and verification (Gradio) | 🔜 Coming soon |
+
+Start with [Stage 6](../06-ai-agents/) if tools and agents are new to you.
+
+## Before you start
+
+```bash
+ollama pull gpt-oss:20b   # the model of this stage
+uv sync                   # run in the repo root
+```
+
+Open a notebook and select the `.venv` Python kernel.
+
+## Sample data
+
+The examples use Brightleaf, the made-up company from the earlier stages. Notebook 1 keeps the
+vacation days of six made-up employees in a small Python table.
+
+## Key terms
+
+The notebook in brackets is where each term is explained in detail.
+
+### Graphs
+
+| Term | Meaning |
+| --- | --- |
+| **Graph** | A workflow as steps (nodes) and the ways between them (edges). (NB 1) |
+| **State** | The data that travels through a graph; here a `TypedDict` that all nodes share. (NB 1) |
+| **Node** | One step: a function that gets the state and returns the fields it changes. (NB 1) |
+| **Edge** | The way from one node to the next. A **conditional edge** calls a function that picks the next node from the state. (NB 1) |
+| **Reducer** | The rule for merging a node's update into a field, such as adding to a list instead of replacing it. (NB 1) |
+| **Checkpointer** | A store that saves the state after every step, so a run can be looked at, paused, and continued. (NB 1) |
+| **Thread** | One run or conversation, with its own saved state, chosen with a `thread_id`. (NB 1) |
+| **Interrupt** | A pause inside a node that waits for input from outside, usually a person, and continues with `Command(resume=...)`. (NB 1) |
+
+## Next
+
+➡️ Stage 8 — Multi-agent systems (coming soon): prompt chaining, orchestrators and workers,
+and frameworks for teams of agents.

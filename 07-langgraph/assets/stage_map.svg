@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Stage 7 path: three notebooks on LangGraph basics, reflection, and a ReAct agent as a graph, and one project: DocChat">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="20" y="32" class="title">Stage 7 path</text>
+
+  <!-- notebooks -->
+  <rect x="20" y="62" width="262" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="36" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 1</text>
+  <text x="36" y="110" class="bold">LangGraph basics</text>
+  <text x="36" y="134" class="small">state, nodes, edges, a checkpointer,</text>
+  <text x="36" y="152" class="small">and a pause for a person</text>
+
+  <line x1="285" y1="118" x2="310" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="315" y="62" width="262" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="331" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 2</text>
+  <text x="331" y="110" class="bold">Reflection</text>
+  <text x="331" y="134" class="small">draft, critique, revise; and with</text>
+  <text x="331" y="152" class="small">facts from a search (reflexion)</text>
+
+  <line x1="580" y1="118" x2="605" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="610" y="62" width="270" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="626" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 3</text>
+  <text x="626" y="110" class="bold">ReAct as a graph</text>
+  <text x="626" y="134" class="small">the agent loop built by hand from</text>
+  <text x="626" y="152" class="small">nodes and a conditional edge</text>
+
+  <!-- project -->
+  <g stroke="#57606a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)">
+    <line x1="745" y1="178" x2="745" y2="208"/>
+    <path d="M446,178 L446,192 L700,192 L700,208"/>
+  </g>
+
+  <rect x="610" y="212" width="270" height="96" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="626" y="236" class="tag" style="fill:#2F7A45">PROJECT</text>
+  <text x="626" y="260" class="bold">DocChat</text>
+  <text x="626" y="284" class="small">questions about your documents:</text>
+  <text x="626" y="300" class="small">check, research, verify, answer</text>
+
+  <text x="20" y="344" class="small">Stage 6 ran one fixed loop. LangGraph gives a workflow any shape: branches, loops, pauses, and memory.</text>
+</svg>
