@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="How the menu planner works: a CrewAI crew runs three agents in order. The analyst reads the sales with a tool, the planner picks the dishes by the rules, and a code check sends problems back to the planner as feedback. The writer makes the menu card, and a code check sends missing dishes back to the writer. After the crew, code turns the menu into expected portions from weekday averages, and adds up the shopping list from the recipes.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .bold { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="380" fill="#ffffff"/>
+  <text x="20" y="32" class="title">How the menu planner works</text>
+
+  <rect x="150" y="58" width="736" height="156" rx="12" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="164" y="78" class="small">CrewAI crew: the tasks run in order</text>
+
+  <rect x="20" y="92" width="112" height="68" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="76" y="118" class="bold" text-anchor="middle">sales</text>
+  <text x="76" y="138" class="small" text-anchor="middle">data: Jan to Jun</text>
+  <line x1="134" y1="126" x2="162" y2="126" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="166" y="92" width="125" height="68" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="228" y="118" class="bold" text-anchor="middle">analyst</text>
+  <text x="228" y="138" class="small" text-anchor="middle">model + sales tool</text>
+  <line x1="293" y1="126" x2="309" y2="126" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="313" y="92" width="125" height="68" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="375" y="118" class="bold" text-anchor="middle">planner</text>
+  <text x="375" y="138" class="small" text-anchor="middle">model: the rules</text>
+  <line x1="440" y1="126" x2="456" y2="126" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="460" y="92" width="120" height="68" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="520" y="118" class="bold" text-anchor="middle">plan check</text>
+  <text x="520" y="138" class="small" text-anchor="middle">code: guardrail</text>
+  <line x1="582" y1="126" x2="598" y2="126" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="602" y="92" width="120" height="68" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="662" y="118" class="bold" text-anchor="middle">writer</text>
+  <text x="662" y="138" class="small" text-anchor="middle">model: menu card</text>
+  <line x1="724" y1="126" x2="740" y2="126" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="744" y="92" width="130" height="68" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="809" y="118" class="bold" text-anchor="middle">card check</text>
+  <text x="809" y="138" class="small" text-anchor="middle">code: guardrail</text>
+
+  <path d="M505,162 L505,182 L375,182 L375,164" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="440" y="200" class="small" text-anchor="middle">problems: feedback, try again</text>
+  <path d="M809,162 L809,182 L662,182 L662,164" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="735" y="200" class="small" text-anchor="middle">missing dishes: try again</text>
+
+  <line x1="545" y1="162" x2="545" y2="246" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="553" y="236" class="small">the menu</text>
+
+  <rect x="20" y="250" width="140" height="60" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="90" y="274" class="bold" text-anchor="middle">recipes</text>
+  <text x="90" y="293" class="small" text-anchor="middle">data: per portion</text>
+
+  <rect x="440" y="250" width="210" height="60" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="545" y="274" class="bold" text-anchor="middle">expected portions</text>
+  <text x="545" y="293" class="small" text-anchor="middle">code: weekday averages</text>
+  <line x1="652" y1="280" x2="686" y2="280" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="690" y="250" width="184" height="60" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="782" y="274" class="bold" text-anchor="middle">shopping list</text>
+  <text x="782" y="293" class="small" text-anchor="middle">code: kg, liters, pieces</text>
+
+  <path d="M90,312 L90,330 L782,330 L782,314" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="20" y="364" class="small">Purple: model steps. Blue: code. Gray: data. Every number in the menu and the shopping list comes from code.</text>
+</svg>
