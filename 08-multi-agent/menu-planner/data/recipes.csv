@@ -1,0 +1,39 @@
+dish,ingredient,amount,unit
+Beef burger,beef patties,1,piece
+Beef burger,burger buns,1,piece
+Beef burger,potatoes,200,g
+Beef burger,tomatoes,40,g
+Beef burger,lettuce,20,g
+Chicken wrap,chicken breast,120,g
+Chicken wrap,tortillas,1,piece
+Chicken wrap,tomatoes,40,g
+Chicken wrap,lettuce,30,g
+Chicken wrap,yogurt,40,g
+Chickpea curry,chickpeas,150,g
+Chickpea curry,coconut milk,100,ml
+Chickpea curry,onions,50,g
+Chickpea curry,rice,80,g
+Falafel bowl,chickpeas,100,g
+Falafel bowl,bulgur,80,g
+Falafel bowl,cucumbers,50,g
+Falafel bowl,tomatoes,40,g
+Falafel bowl,tahini,30,g
+Lentil soup,red lentils,80,g
+Lentil soup,carrots,60,g
+Lentil soup,onions,40,g
+Lentil soup,vegetable stock,300,ml
+Lentil soup,bread rolls,1,piece
+Mushroom risotto,risotto rice,90,g
+Mushroom risotto,mushrooms,120,g
+Mushroom risotto,onions,30,g
+Mushroom risotto,parmesan,20,g
+Mushroom risotto,butter,15,g
+Salmon with rice,salmon,140,g
+Salmon with rice,rice,90,g
+Salmon with rice,broccoli,100,g
+Salmon with rice,lemons,1,piece
+Vegetable lasagna,lasagna sheets,80,g
+Vegetable lasagna,tomato sauce,120,ml
+Vegetable lasagna,zucchini,80,g
+Vegetable lasagna,spinach,40,g
+Vegetable lasagna,mozzarella,50,g
