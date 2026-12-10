@@ -13,7 +13,7 @@ search. A vision model then recommends the best matches, with their prices. This
 
 1. **Catalog.** The made-up catalog from Notebook 4: 30 products, each with a photo drawn by
    FLUX.2 klein. `embeddinggemma-2` turns every photo into a vector once. The vectors are saved
-   in `.cache/`, keyed by the embedding model and the catalog file.
+   in `.cache/`, keyed by the embedding model and the catalog photos.
 2. **Score.** Your photo and your words are compared with all catalog photos. A text-image
    score and an image-image score are on different scales (Notebook 4). So with both, each list
    of scores becomes **z-scores** first: how many standard deviations a score lies above the
@@ -102,6 +102,6 @@ The tests run without Ollama. They check:
 - reading the catalog, and photos that are shrunk and turned upright,
 - z-scores, ranking with one or two queries, and the category and price filters,
 - the prompt: the product lines, the wish for a category, and the photo rule only with a photo,
-- the cache file, keyed by the model and the catalog,
+- the cache file, keyed by the model and the photos (a new price keeps it),
 - the Gradio handler: no input, words, a photo, filters that leave nothing, an unreadable photo,
   and a missing model.
