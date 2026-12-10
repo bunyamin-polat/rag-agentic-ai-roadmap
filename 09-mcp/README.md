@@ -24,7 +24,7 @@ Everything runs on your computer with Ollama.
 | # | Type | Topic | Status |
 | --- | --- | --- | --- |
 | 1 | Notebook | [MCP basics](01_mcp_basics.ipynb): a handbook server, the messages on the wire, the Python client, and a model that calls an MCP tool | ✅ Ready |
-| 2 | Notebook | MCP and agents: MCP tools in a LangGraph agent, several servers, streamable HTTP | 🔜 Coming soon |
+| 2 | Notebook | [MCP and agents](02_mcp_agents.ipynb): one agent with tools from two servers (stdio and HTTP), sessions, resources and prompts | ✅ Ready |
 | 3 | Notebook | MCP security: permissions, approval, prompt injection, least privilege | 🔜 Coming soon |
 | – | Project | Brightleaf MCP server: handbook and canteen tools, and a chat agent that asks before it writes (Gradio) | 🔜 Coming soon |
 
@@ -45,8 +45,8 @@ Open a notebook and select the `.venv` Python kernel.
 ## Sample data
 
 The servers use Brightleaf, the made-up company from the earlier stages: the employee handbook
-from [Stage 2](../02-rag-fundamentals/data/handbook.md). The servers live in
-[`servers/`](servers/).
+from [Stage 2](../02-rag-fundamentals/data/handbook.md) and the canteen sales from
+[Stage 6](../06-ai-agents/data/canteen_sales.csv). The servers live in [`servers/`](servers/).
 
 ## Key terms
 
@@ -68,6 +68,16 @@ The notebook in brackets is where each term is explained in detail.
 | **JSON-RPC** | A format for requests and replies in JSON, with a method, parameters, and an id. MCP uses it. (NB 1) |
 | **Notification** | A JSON-RPC message without an id. It gets no reply. (NB 1) |
 | **FastMCP** | The part of the `mcp` package that turns Python functions into tools, resources, and prompts. (NB 1) |
+
+### MCP and agents
+
+| Term | Meaning |
+| --- | --- |
+| **Streamable HTTP** | A transport where the server runs on its own at a URL, and many clients can connect. (NB 2) |
+| **langchain-mcp-adapters** | A library that turns MCP tools, resources, and prompts into LangChain objects. (NB 2) |
+| **MultiServerMCPClient** | The adapter's client: it holds the connections to several servers. (NB 2) |
+| **Session (MCP)** | One connection between a client and a server, from `initialize` to the end. Over stdio, a new session starts a new server process. (NB 2) |
+| **Tool name prefix** | The server's name in front of each tool name, so tools with the same name stay apart. (NB 2) |
 
 ## Next
 
