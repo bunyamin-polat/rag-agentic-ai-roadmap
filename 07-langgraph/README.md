@@ -24,7 +24,7 @@ Everything runs on your computer with Ollama.
 | --- | --- | --- | --- |
 | 1 | Notebook | [LangGraph basics](01_langgraph_basics.ipynb): a vacation request workflow with branches, a log, a checkpointer, and a manager's approval | ✅ Ready |
 | 2 | Notebook | [Reflection](02_reflection.ipynb): a model critic and a code critic on house-style rules; reflexion with a search over the handbook | ✅ Ready |
-| 3 | Notebook | ReAct as a graph: the agent loop by hand, compared with `create_agent` | 🔜 Coming soon |
+| 3 | Notebook | [ReAct as a graph](03_react.ipynb): the agent loop by hand, `create_agent`, the recursion limit, an approval step | ✅ Ready |
 | – | Project | DocChat: questions about your documents, with relevance check, research, and verification (Gradio) | 🔜 Coming soon |
 
 Start with [Stage 6](../06-ai-agents/) if tools and agents are new to you.
@@ -69,6 +69,14 @@ The notebook in brackets is where each term is explained in detail.
 | **Critic** | The step that checks a draft: a model with the rules in its prompt, or code that checks each rule exactly. (NB 2) |
 | **Round limit** | The largest number of revisions. Needed, because a revision can also make a draft worse. (NB 2) |
 | **Reflexion** | Reflection with outside knowledge: the critic names missing facts, a search finds them, and the revision cites them. (NB 2) |
+
+### ReAct
+
+| Term | Meaning |
+| --- | --- |
+| **ReAct** | Reason and act: the model reasons, calls a tool, observes the result, and repeats until it can answer. (NB 3) |
+| **Tool node** | A node that runs every tool call of the last model message and returns the tool messages (`ToolNode`). (NB 3) |
+| **Recursion limit** | The largest number of steps that one run of a graph may take; LangGraph counts the start as a step too. (NB 3) |
 
 ## Next
 
