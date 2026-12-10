@@ -51,6 +51,27 @@ def test_streamed_wav_gets_a_correct_header():
     assert int.from_bytes(fixed[40:44], "little") == len(pcm)  # the real length
 
 
+def chunk(name: bytes, body: bytes) -> bytes:
+    return name + len(body).to_bytes(4, "little") + body + b"\x00" * (len(body) % 2)
+
+
+def test_read_wav_walks_the_chunks():
+    """Recorders add chunks such as JUNK or LIST, and a LIST can contain the word "data"."""
+    pcm = b"\x02\x00" * 800
+    fmt = media.write_wav(b"", 16_000)[20:36]  # the 16 bytes of a mono 16-bit fmt chunk
+    body = (
+        b"WAVE"
+        + chunk(b"JUNK", b"\x00" * 28)
+        + chunk(b"fmt ", fmt)
+        + chunk(b"LIST", b"INFOICMT" + b"no data here")
+        + chunk(b"data", pcm)
+        + chunk(b"LIST", b"INFOISFT" + b"a recorder")
+    )
+    wav = b"RIFF" + len(body).to_bytes(4, "little") + body
+
+    assert media.read_wav(wav) == (pcm, 16_000, 1, 2)
+
+
 def test_read_wav_refuses_other_files():
     with pytest.raises(ValueError, match="Not a WAV"):
         media.read_wav(b"ID3\x03 an mp3 file")
@@ -146,6 +167,15 @@ def test_split_wav_cuts_in_the_silence():
     assert 55.0 <= first_cut <= 55.2  # inside the first silence
     assert 112.0 <= second_cut <= 112.2  # inside the second silence
     assert sum(lengths) == pytest.approx(150)
+
+
+def test_split_wav_with_short_pieces_still_moves_on():
+    """A search window longer than a piece must not cut before the start of the piece."""
+    pieces = media.split_wav(tone_with_gaps(30, gaps=[]), seconds=5, search=10)
+
+    lengths = [media.wav_seconds(piece) for piece in pieces]
+    assert all(0 < length <= 5 for length in lengths)
+    assert sum(lengths) == pytest.approx(30)
 
 
 def test_a_short_recording_is_not_split():
