@@ -20,7 +20,7 @@ small project.
 | [6. AI Agents](06-ai-agents/) | tool calling, the agent loop, agents that query data and draw charts | SQL agent, chart agent | ✅ Ready |
 | [7. LangGraph](07-langgraph/) | stateful workflows, reflection, ReAct agents | DocChat | ✅ Ready |
 | [8. Multi-Agent Systems](08-multi-agent/) | workflow patterns, CrewAI crews and guardrails, BeeAI agents with rules, handoffs | canteen menu planner | ✅ Ready |
-| 9. MCP | Model Context Protocol: servers, clients, transports, security | – | 🔜 Planned |
+| [9. MCP](09-mcp/) | Model Context Protocol: servers, clients, transports, security | Brightleaf MCP server | 🚧 In progress |
 | 10. Capstone | one app that combines structured output, multimodal RAG, agents, and MCP | – | 🔜 Planned |
 
 ## Setup
