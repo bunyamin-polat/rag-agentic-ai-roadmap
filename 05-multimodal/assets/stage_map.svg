@@ -71,5 +71,5 @@
   <text x="705" y="284" class="small">find similar clothes</text>
   <text x="705" y="300" class="small">by photo (multimodal RAG)</text>
 
-  <text x="20" y="344" class="small">Stages 1–4 worked with text only. This stage adds sound and images, all with local models in Ollama.</text>
+  <text x="20" y="344" class="small">Stages 1–4 worked with text only. This stage adds sound and images, all with local models on your computer.</text>
 </svg>
