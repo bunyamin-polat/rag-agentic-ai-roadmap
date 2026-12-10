@@ -23,7 +23,7 @@ Everything runs on your computer with Ollama.
 | # | Type | Topic | Status |
 | --- | --- | --- | --- |
 | 1 | Notebook | [LangGraph basics](01_langgraph_basics.ipynb): a vacation request workflow with branches, a log, a checkpointer, and a manager's approval | ✅ Ready |
-| 2 | Notebook | Reflection: draft, critique, revise; reflexion with a local search | 🔜 Coming soon |
+| 2 | Notebook | [Reflection](02_reflection.ipynb): a model critic and a code critic on house-style rules; reflexion with a search over the handbook | ✅ Ready |
 | 3 | Notebook | ReAct as a graph: the agent loop by hand, compared with `create_agent` | 🔜 Coming soon |
 | – | Project | DocChat: questions about your documents, with relevance check, research, and verification (Gradio) | 🔜 Coming soon |
 
@@ -41,7 +41,8 @@ Open a notebook and select the `.venv` Python kernel.
 ## Sample data
 
 The examples use Brightleaf, the made-up company from the earlier stages. Notebook 1 keeps the
-vacation days of six made-up employees in a small Python table.
+vacation days of six made-up employees in a small Python table. Notebook 2 searches the
+Brightleaf handbook from [Stage 2](../02-rag-fundamentals/data/handbook.md).
 
 ## Key terms
 
@@ -59,6 +60,15 @@ The notebook in brackets is where each term is explained in detail.
 | **Checkpointer** | A store that saves the state after every step, so a run can be looked at, paused, and continued. (NB 1) |
 | **Thread** | One run or conversation, with its own saved state, chosen with a `thread_id`. (NB 1) |
 | **Interrupt** | A pause inside a node that waits for input from outside, usually a person, and continues with `Command(resume=...)`. (NB 1) |
+
+### Reflection
+
+| Term | Meaning |
+| --- | --- |
+| **Reflection** | A loop in which a draft is criticized and revised, until no problems are left or a round limit is reached. (NB 2) |
+| **Critic** | The step that checks a draft: a model with the rules in its prompt, or code that checks each rule exactly. (NB 2) |
+| **Round limit** | The largest number of revisions. Needed, because a revision can also make a draft worse. (NB 2) |
+| **Reflexion** | Reflection with outside knowledge: the critic names missing facts, a search finds them, and the revision cites them. (NB 2) |
 
 ## Next
 
