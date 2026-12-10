@@ -130,6 +130,18 @@ def test_shopping_list_adds_up_and_converts_units():
     assert "mozzarella" not in shopping.index  # no lasagna this week
 
 
+def test_other_units_keep_their_name():
+    table = pd.DataFrame(
+        {"Main dish": ["Soup"], "Portions": [3], "Vegan dish": ["Salad"], "Vegan portions": [0]}
+    )
+    recipes = pd.DataFrame(
+        {"dish": ["Soup"], "ingredient": ["tomatoes"], "amount": [0.5], "unit": ["can"]}
+    )
+    assert shopping_list(table, recipes).to_dict("records") == [
+        {"Ingredient": "tomatoes", "Amount": "2", "Unit": "can"}
+    ]
+
+
 def test_the_crew_has_three_tasks_in_order():
     checks: list[list[str]] = []
     crew = build_crew(Options(), LLM(model="ollama/gpt-oss:20b"), load_sales(), checks)
