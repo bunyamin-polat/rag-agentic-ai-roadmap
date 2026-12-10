@@ -56,6 +56,10 @@ stage-05 = [
 stage-06 = [
     "pandas>=3.1",
 ]
+stage-08 = [
+    "beeai-framework>=0.1.86",
+    "crewai>=1.15.45",
+]
 
 [build-system]
 requires = ["uv_build>=0.11,<0.12"]
