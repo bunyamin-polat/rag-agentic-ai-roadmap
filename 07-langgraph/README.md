@@ -78,6 +78,13 @@ The notebook in brackets is where each term is explained in detail.
 | **Tool node** | A node that runs every tool call of the last model message and returns the tool messages (`ToolNode`). (NB 3) |
 | **Recursion limit** | The largest number of steps that one run of a graph may take; LangGraph counts the start as a step too. (NB 3) |
 
+### Projects
+
+| Term | Meaning |
+| --- | --- |
+| **Relevance check** | A step before the answer that asks whether the found chunks cover the question at all; if not, the workflow ends with one fixed sentence. (DocChat) |
+| **Verification step** | A step after the answer that checks every statement against the sources and sends problems back as feedback. (DocChat) |
+
 ## Next
 
 ➡️ Stage 8 — Multi-agent systems (coming soon): prompt chaining, orchestrators and workers,
