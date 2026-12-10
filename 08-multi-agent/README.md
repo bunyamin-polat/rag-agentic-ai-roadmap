@@ -14,7 +14,8 @@ Everything runs on your computer with Ollama.
 - **Workflow patterns**: chains with gates, routing, parallel branches, and orchestrator-worker,
   built with LangGraph.
 - **CrewAI**: agents with roles and goals, tasks, and a crew that runs them.
-- **BeeAI**: agents, tools, memory, and workflows, and how the three ways compare.
+- **BeeAI**: agents with tools and memory, rules for tools, approval by a person, and
+  handoffs between agents; and how the three ways compare.
 
 ## Contents
 
@@ -22,7 +23,7 @@ Everything runs on your computer with Ollama.
 | --- | --- | --- | --- |
 | 1 | Notebook | [Workflow patterns](01_workflow_patterns.ipynb): a chain with a gate, a router, parallel reviewers, an orchestrator with workers | ✅ Ready |
 | 2 | Notebook | [CrewAI](02_crewai.ipynb): an analyst and a planner plan a week of canteen menus; a code check, a guardrail, and the cost against one call | ✅ Ready |
-| 3 | Notebook | BeeAI: agents, tools, memory, workflows; the three ways compared | 🔜 Coming soon |
+| 3 | Notebook | [BeeAI](03_beeai.ipynb): an agent with tools and memory, rules for tools, a person's approval, handoffs; the three ways compared | ✅ Ready |
 | – | Project | Canteen menu planner: a crew plans a week of menus, checks them, and writes the shopping list (Gradio) | 🔜 Coming soon |
 
 Start with [Stage 7](../07-langgraph/) if LangGraph is new to you.
@@ -41,7 +42,7 @@ Open a notebook and select the `.venv` Python kernel.
 The examples use Brightleaf, the made-up company from the earlier stages. Notebook 1 uses its
 service desk requests, an event announcement, and the employee handbook from
 [Stage 2](../02-rag-fundamentals/data/handbook.md). Notebook 2 uses the canteen sales table
-from [Stage 6](../06-ai-agents/data/canteen_sales.csv).
+from [Stage 6](../06-ai-agents/data/canteen_sales.csv), and Notebook 3 uses both.
 
 ## Key terms
 
@@ -70,6 +71,18 @@ The notebook in brackets is where each term is explained in detail.
 | **Guardrail (CrewAI)** | A function that checks a task's result and sends feedback, so the agent tries again. (NB 2) |
 | **Event (CrewAI)** | A message that CrewAI sends while a crew runs, such as "a model call is done". (NB 2) |
 | **Telemetry** | Usage data that a library sends to its makers. CrewAI sends it by default; three environment variables turn it off. (NB 2) |
+
+### BeeAI
+
+| Term | Meaning |
+| --- | --- |
+| **RequirementAgent** | BeeAI's main agent. It runs the tool loop and follows the requirements you give it. (NB 3) |
+| **Final answer tool** | A built-in BeeAI tool. Every run ends with a call to it, so the answer is a tool call too. (NB 3) |
+| **Tool choice** | A request to the model to call one specific tool. Ollama cannot force it, so BeeAI is told with `tool_choice_support`. (NB 3) |
+| **Memory (BeeAI)** | The messages an agent keeps between runs. `UnconstrainedMemory` keeps them all. (NB 3) |
+| **Requirement (BeeAI)** | A rule that decides which tools the agent may use at each step, such as "order only after reading the sales". (NB 3) |
+| **AskPermissionRequirement** | A requirement that asks a person before a tool runs. A "no" stops the tool. (NB 3) |
+| **Handoff** | One agent passes a task to another agent and uses its answer. `HandoffTool` turns an agent into a tool. (NB 3) |
 
 ## Next
 
