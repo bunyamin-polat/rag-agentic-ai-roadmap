@@ -12,15 +12,18 @@ from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
 NOTES = Path(os.environ.get("NOTES_DIR", "notes")).resolve()
+NOTES.mkdir(parents=True, exist_ok=True)
 
 mcp = FastMCP("notes", log_level="WARNING")
 
 
 def note_path(name: str) -> Path:
-    """The path of a note inside the notes folder. Anything outside it is refused."""
+    """The path of a note: one .txt file right in the notes folder. Anything else is refused."""
     path = (NOTES / name).resolve()
     if not path.is_relative_to(NOTES):
         raise ValueError(f"Access denied: {name!r} is outside the notes folder.")
+    if Path(name).name != name or not name.endswith(".txt"):
+        raise ValueError(f"Access denied: {name!r} is not a note name, such as 'meeting.txt'.")
     return path
 
 
