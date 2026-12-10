@@ -155,5 +155,5 @@ The notebook in brackets is where each term is explained in detail.
 
 ## Next
 
-➡️ Stage 6 — AI Agents (coming soon): tool calling, the agent loop, and agents that query data
+➡️ [Stage 6 — AI Agents](../06-ai-agents/): tool calling, the agent loop, and agents that query data
 and draw charts.
