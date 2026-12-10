@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Stage 8 path: three notebooks on workflow patterns, CrewAI, and BeeAI, and one project: a canteen menu planner crew">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Stage 8 path: four notebooks on workflow patterns, CrewAI, BeeAI, and a LangGraph supervisor, and one project: a canteen menu planner crew">
   <style>
     text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
     .title { font-size: 18px; font-weight: 600; }
@@ -26,28 +26,33 @@
   <rect x="315" y="62" width="262" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
   <text x="331" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 2</text>
   <text x="331" y="110" class="bold">CrewAI</text>
-  <text x="331" y="134" class="small">agents with roles, tasks, and a</text>
-  <text x="331" y="152" class="small">crew that runs them in order</text>
+  <text x="331" y="134" class="small">agents with roles, tasks, a crew,</text>
+  <text x="331" y="152" class="small">and guardrails</text>
 
   <line x1="580" y1="118" x2="605" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
 
   <rect x="610" y="62" width="270" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
   <text x="626" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 3</text>
   <text x="626" y="110" class="bold">BeeAI</text>
-  <text x="626" y="134" class="small">agents, tools, memory, workflows;</text>
-  <text x="626" y="152" class="small">the three ways compared</text>
+  <text x="626" y="134" class="small">tools, memory, rules for tools,</text>
+  <text x="626" y="152" class="small">approval, and handoffs</text>
+
+  <path d="M745,178 L745,192 L151,192 L151,208" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="20" y="212" width="262" height="96" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="36" y="236" class="tag" style="fill:#3B5E96">NOTEBOOK 4</text>
+  <text x="36" y="260" class="bold">A supervisor in LangGraph</text>
+  <text x="36" y="284" class="small">experts as tools, a graph that plans</text>
+  <text x="36" y="300" class="small">first; the three ways compared</text>
 
   <!-- project -->
-  <g stroke="#57606a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)">
-    <line x1="745" y1="178" x2="745" y2="208"/>
-    <path d="M446,178 L446,192 L700,192 L700,208"/>
-  </g>
+  <line x1="285" y1="260" x2="605" y2="260" stroke="#57606a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
 
   <rect x="610" y="212" width="270" height="96" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
   <text x="626" y="236" class="tag" style="fill:#2F7A45">PROJECT</text>
   <text x="626" y="260" class="bold">Canteen menu planner</text>
-  <text x="626" y="284" class="small">a crew plans a week of menus,</text>
-  <text x="626" y="300" class="small">checks them, and lists the shopping</text>
+  <text x="626" y="284" class="small">a CrewAI crew plans the week;</text>
+  <text x="626" y="300" class="small">code checks it and lists the shopping</text>
 
-  <text x="20" y="344" class="small">One agent is often enough. This stage shows simple patterns first, then teams of agents with two frameworks.</text>
+  <text x="20" y="344" class="small">One agent is often enough. This stage shows simple patterns first, then teams of agents in three frameworks.</text>
 </svg>
