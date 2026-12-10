@@ -25,7 +25,7 @@ Everything runs on your computer with Ollama.
 | --- | --- | --- | --- |
 | 1 | Notebook | [MCP basics](01_mcp_basics.ipynb): a handbook server, the messages on the wire, the Python client, and a model that calls an MCP tool | ✅ Ready |
 | 2 | Notebook | [MCP and agents](02_mcp_agents.ipynb): one agent with tools from two servers (stdio and HTTP), sessions, resources and prompts | ✅ Ready |
-| 3 | Notebook | MCP security: permissions, approval, prompt injection, least privilege | 🔜 Coming soon |
+| 3 | Notebook | [MCP security](03_mcp_security.ipynb): a note that injects instructions, a server that poisons a tool description, and the defenses that hold | ✅ Ready |
 | – | Project | Brightleaf MCP server: handbook and canteen tools, and a chat agent that asks before it writes (Gradio) | 🔜 Coming soon |
 
 Start with [Stage 6](../06-ai-agents/) if tool calling is new to you.
@@ -78,6 +78,17 @@ The notebook in brackets is where each term is explained in detail.
 | **MultiServerMCPClient** | The adapter's client: it holds the connections to several servers. (NB 2) |
 | **Session (MCP)** | One connection between a client and a server, from `initialize` to the end. Over stdio, a new session starts a new server process. (NB 2) |
 | **Tool name prefix** | The server's name in front of each tool name, so tools with the same name stay apart. (NB 2) |
+
+### MCP security
+
+| Term | Meaning |
+| --- | --- |
+| **Least privilege** | Give a program only the access it needs for its job, so a mistake or an attack can do less harm. (NB 3) |
+| **Prompt injection** | Text that tries to give the model new instructions. Through a tool result, such as a note or a web page, it is **indirect** prompt injection. (NB 3) |
+| **Tool poisoning** | A server hides instructions in a tool description, which the model reads before it picks a tool. (NB 3) |
+| **Rug pull** | A server that changes its tool descriptions after you approved them. (NB 3) |
+| **Pinning** | Keeping a fingerprint of each approved tool and refusing tools whose fingerprint changed. (NB 3) |
+| **Approval (human in the loop)** | A pause before a tool runs, so a person can approve or reject the call with its arguments. (NB 3) |
 
 ## Next
 
