@@ -56,18 +56,30 @@ def _post(path: str, timeout: float = 600, **kwargs) -> httpx.Response:
 def read_wav(data: bytes) -> tuple[bytes, int, int, int]:
     """Split a WAV file into its samples and format: (pcm, rate, channels, sample width).
 
-    Streamed WAV files (such as the ones `/v1/audio/speech` returns) have no real length in
-    their header, so we look for the "data" chunk and take everything after it.
+    A WAV file is a list of chunks, each with a 4-byte name and a 4-byte size, so the code walks
+    from chunk to chunk. Recorders add chunks such as JUNK or LIST. Streamed WAV files (such as
+    the ones `/v1/audio/speech` returns) have no real size for the "data" chunk: then the
+    samples are everything after its header.
     """
     if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
         raise ValueError("Not a WAV file.")
-    channels = int.from_bytes(data[22:24], "little")
-    rate = int.from_bytes(data[24:28], "little")
-    width = int.from_bytes(data[34:36], "little") // 8
-    start = data.find(b"data", 12)
-    if start < 0:
-        raise ValueError("The WAV file has no data chunk.")
-    return data[start + 8 :], rate, channels, width
+    position, fmt = 12, b""
+    while position + 8 <= len(data):
+        name = data[position : position + 4]
+        size = int.from_bytes(data[position + 4 : position + 8], "little")
+        body = position + 8
+        if name == b"fmt ":
+            fmt = data[body : body + 16]
+        elif name == b"data":
+            if len(fmt) < 16:
+                raise ValueError("The WAV file has no format chunk before its samples.")
+            end = body + size if 0 < size <= len(data) - body else len(data)
+            channels = int.from_bytes(fmt[2:4], "little")
+            rate = int.from_bytes(fmt[4:8], "little")
+            width = int.from_bytes(fmt[14:16], "little") // 8
+            return data[body:end], rate, channels, width
+        position = body + size + size % 2  # chunks are padded to an even size
+    raise ValueError("The WAV file has no data chunk.")
 
 
 def write_wav(pcm: bytes, rate: int, channels: int = 1, width: int = 2) -> bytes:
@@ -102,8 +114,9 @@ def split_wav(data: bytes, seconds: float = 60, search: float = 10) -> list[byte
     pieces, start = [], 0
     while frames - start > rate * seconds:
         latest = start + int(rate * seconds) - step
+        earliest = max(start + step, latest - int(rate * search))  # never before the piece
         quietest = min(
-            range(latest - int(rate * search), latest + 1, step),
+            range(earliest, max(earliest, latest) + 1, step),
             key=lambda cut: sum(v * v for v in samples[cut * channels : (cut + step) * channels]),
         )
         end = quietest + step // 2
