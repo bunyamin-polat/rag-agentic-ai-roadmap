@@ -1,0 +1,1033 @@
+date,weekday,dish,category,price,portions
+2026-01-01,Thursday,Chickpea curry,vegan,7.5,37
+2026-01-01,Thursday,Lentil soup,vegan,5.0,59
+2026-01-01,Thursday,Falafel bowl,vegan,8.0,20
+2026-01-01,Thursday,Vegetable lasagna,vegetarian,8.5,56
+2026-01-01,Thursday,Mushroom risotto,vegetarian,9.0,26
+2026-01-01,Thursday,Chicken wrap,meat,8.0,53
+2026-01-01,Thursday,Beef burger,meat,9.5,36
+2026-01-01,Thursday,Salmon with rice,fish,11.0,26
+2026-01-02,Friday,Chickpea curry,vegan,7.5,43
+2026-01-02,Friday,Lentil soup,vegan,5.0,47
+2026-01-02,Friday,Falafel bowl,vegan,8.0,22
+2026-01-02,Friday,Vegetable lasagna,vegetarian,8.5,29
+2026-01-02,Friday,Mushroom risotto,vegetarian,9.0,29
+2026-01-02,Friday,Chicken wrap,meat,8.0,39
+2026-01-02,Friday,Beef burger,meat,9.5,34
+2026-01-02,Friday,Salmon with rice,fish,11.0,38
+2026-01-05,Monday,Chickpea curry,vegan,7.5,54
+2026-01-05,Monday,Lentil soup,vegan,5.0,51
+2026-01-05,Monday,Falafel bowl,vegan,8.0,37
+2026-01-05,Monday,Vegetable lasagna,vegetarian,8.5,37
+2026-01-05,Monday,Mushroom risotto,vegetarian,9.0,26
+2026-01-05,Monday,Chicken wrap,meat,8.0,33
+2026-01-05,Monday,Beef burger,meat,9.5,49
+2026-01-05,Monday,Salmon with rice,fish,11.0,20
+2026-01-06,Tuesday,Chickpea curry,vegan,7.5,35
+2026-01-06,Tuesday,Lentil soup,vegan,5.0,56
+2026-01-06,Tuesday,Falafel bowl,vegan,8.0,34
+2026-01-06,Tuesday,Vegetable lasagna,vegetarian,8.5,29
+2026-01-06,Tuesday,Mushroom risotto,vegetarian,9.0,36
+2026-01-06,Tuesday,Chicken wrap,meat,8.0,57
+2026-01-06,Tuesday,Beef burger,meat,9.5,33
+2026-01-06,Tuesday,Salmon with rice,fish,11.0,21
+2026-01-07,Wednesday,Chickpea curry,vegan,7.5,48
+2026-01-07,Wednesday,Lentil soup,vegan,5.0,53
+2026-01-07,Wednesday,Falafel bowl,vegan,8.0,43
+2026-01-07,Wednesday,Vegetable lasagna,vegetarian,8.5,43
+2026-01-07,Wednesday,Mushroom risotto,vegetarian,9.0,34
+2026-01-07,Wednesday,Chicken wrap,meat,8.0,39
+2026-01-07,Wednesday,Beef burger,meat,9.5,41
+2026-01-07,Wednesday,Salmon with rice,fish,11.0,29
+2026-01-08,Thursday,Chickpea curry,vegan,7.5,49
+2026-01-08,Thursday,Lentil soup,vegan,5.0,48
+2026-01-08,Thursday,Falafel bowl,vegan,8.0,23
+2026-01-08,Thursday,Vegetable lasagna,vegetarian,8.5,47
+2026-01-08,Thursday,Mushroom risotto,vegetarian,9.0,26
+2026-01-08,Thursday,Chicken wrap,meat,8.0,44
+2026-01-08,Thursday,Beef burger,meat,9.5,47
+2026-01-08,Thursday,Salmon with rice,fish,11.0,24
+2026-01-09,Friday,Chickpea curry,vegan,7.5,39
+2026-01-09,Friday,Lentil soup,vegan,5.0,28
+2026-01-09,Friday,Falafel bowl,vegan,8.0,25
+2026-01-09,Friday,Vegetable lasagna,vegetarian,8.5,30
+2026-01-09,Friday,Mushroom risotto,vegetarian,9.0,20
+2026-01-09,Friday,Chicken wrap,meat,8.0,36
+2026-01-09,Friday,Beef burger,meat,9.5,45
+2026-01-09,Friday,Salmon with rice,fish,11.0,25
+2026-01-12,Monday,Chickpea curry,vegan,7.5,48
+2026-01-12,Monday,Lentil soup,vegan,5.0,61
+2026-01-12,Monday,Falafel bowl,vegan,8.0,22
+2026-01-12,Monday,Vegetable lasagna,vegetarian,8.5,44
+2026-01-12,Monday,Mushroom risotto,vegetarian,9.0,31
+2026-01-12,Monday,Chicken wrap,meat,8.0,54
+2026-01-12,Monday,Beef burger,meat,9.5,34
+2026-01-12,Monday,Salmon with rice,fish,11.0,23
+2026-01-13,Tuesday,Chickpea curry,vegan,7.5,48
+2026-01-13,Tuesday,Lentil soup,vegan,5.0,51
+2026-01-13,Tuesday,Falafel bowl,vegan,8.0,28
+2026-01-13,Tuesday,Vegetable lasagna,vegetarian,8.5,38
+2026-01-13,Tuesday,Mushroom risotto,vegetarian,9.0,27
+2026-01-13,Tuesday,Chicken wrap,meat,8.0,54
+2026-01-13,Tuesday,Beef burger,meat,9.5,34
+2026-01-13,Tuesday,Salmon with rice,fish,11.0,25
+2026-01-14,Wednesday,Chickpea curry,vegan,7.5,40
+2026-01-14,Wednesday,Lentil soup,vegan,5.0,67
+2026-01-14,Wednesday,Falafel bowl,vegan,8.0,40
+2026-01-14,Wednesday,Vegetable lasagna,vegetarian,8.5,40
+2026-01-14,Wednesday,Mushroom risotto,vegetarian,9.0,27
+2026-01-14,Wednesday,Chicken wrap,meat,8.0,50
+2026-01-14,Wednesday,Beef burger,meat,9.5,55
+2026-01-14,Wednesday,Salmon with rice,fish,11.0,29
+2026-01-15,Thursday,Chickpea curry,vegan,7.5,52
+2026-01-15,Thursday,Lentil soup,vegan,5.0,58
+2026-01-15,Thursday,Falafel bowl,vegan,8.0,31
+2026-01-15,Thursday,Vegetable lasagna,vegetarian,8.5,46
+2026-01-15,Thursday,Mushroom risotto,vegetarian,9.0,28
+2026-01-15,Thursday,Chicken wrap,meat,8.0,40
+2026-01-15,Thursday,Beef burger,meat,9.5,41
+2026-01-15,Thursday,Salmon with rice,fish,11.0,26
+2026-01-16,Friday,Chickpea curry,vegan,7.5,35
+2026-01-16,Friday,Lentil soup,vegan,5.0,37
+2026-01-16,Friday,Falafel bowl,vegan,8.0,23
+2026-01-16,Friday,Vegetable lasagna,vegetarian,8.5,34
+2026-01-16,Friday,Mushroom risotto,vegetarian,9.0,22
+2026-01-16,Friday,Chicken wrap,meat,8.0,33
+2026-01-16,Friday,Beef burger,meat,9.5,24
+2026-01-16,Friday,Salmon with rice,fish,11.0,54
+2026-01-19,Monday,Chickpea curry,vegan,7.5,35
+2026-01-19,Monday,Lentil soup,vegan,5.0,47
+2026-01-19,Monday,Falafel bowl,vegan,8.0,29
+2026-01-19,Monday,Vegetable lasagna,vegetarian,8.5,35
+2026-01-19,Monday,Mushroom risotto,vegetarian,9.0,31
+2026-01-19,Monday,Chicken wrap,meat,8.0,46
+2026-01-19,Monday,Beef burger,meat,9.5,62
+2026-01-19,Monday,Salmon with rice,fish,11.0,17
+2026-01-20,Tuesday,Chickpea curry,vegan,7.5,46
+2026-01-20,Tuesday,Lentil soup,vegan,5.0,41
+2026-01-20,Tuesday,Falafel bowl,vegan,8.0,28
+2026-01-20,Tuesday,Vegetable lasagna,vegetarian,8.5,44
+2026-01-20,Tuesday,Mushroom risotto,vegetarian,9.0,26
+2026-01-20,Tuesday,Chicken wrap,meat,8.0,63
+2026-01-20,Tuesday,Beef burger,meat,9.5,49
+2026-01-20,Tuesday,Salmon with rice,fish,11.0,18
+2026-01-21,Wednesday,Chickpea curry,vegan,7.5,37
+2026-01-21,Wednesday,Lentil soup,vegan,5.0,59
+2026-01-21,Wednesday,Falafel bowl,vegan,8.0,34
+2026-01-21,Wednesday,Vegetable lasagna,vegetarian,8.5,37
+2026-01-21,Wednesday,Mushroom risotto,vegetarian,9.0,33
+2026-01-21,Wednesday,Chicken wrap,meat,8.0,57
+2026-01-21,Wednesday,Beef burger,meat,9.5,45
+2026-01-21,Wednesday,Salmon with rice,fish,11.0,19
+2026-01-22,Thursday,Chickpea curry,vegan,7.5,46
+2026-01-22,Thursday,Lentil soup,vegan,5.0,49
+2026-01-22,Thursday,Falafel bowl,vegan,8.0,28
+2026-01-22,Thursday,Vegetable lasagna,vegetarian,8.5,44
+2026-01-22,Thursday,Mushroom risotto,vegetarian,9.0,38
+2026-01-22,Thursday,Chicken wrap,meat,8.0,49
+2026-01-22,Thursday,Beef burger,meat,9.5,42
+2026-01-22,Thursday,Salmon with rice,fish,11.0,20
+2026-01-23,Friday,Chickpea curry,vegan,7.5,36
+2026-01-23,Friday,Lentil soup,vegan,5.0,44
+2026-01-23,Friday,Falafel bowl,vegan,8.0,26
+2026-01-23,Friday,Vegetable lasagna,vegetarian,8.5,34
+2026-01-23,Friday,Mushroom risotto,vegetarian,9.0,21
+2026-01-23,Friday,Chicken wrap,meat,8.0,42
+2026-01-23,Friday,Beef burger,meat,9.5,24
+2026-01-23,Friday,Salmon with rice,fish,11.0,32
+2026-01-26,Monday,Chickpea curry,vegan,7.5,45
+2026-01-26,Monday,Lentil soup,vegan,5.0,51
+2026-01-26,Monday,Falafel bowl,vegan,8.0,30
+2026-01-26,Monday,Vegetable lasagna,vegetarian,8.5,38
+2026-01-26,Monday,Mushroom risotto,vegetarian,9.0,25
+2026-01-26,Monday,Chicken wrap,meat,8.0,49
+2026-01-26,Monday,Beef burger,meat,9.5,39
+2026-01-26,Monday,Salmon with rice,fish,11.0,22
+2026-01-27,Tuesday,Chickpea curry,vegan,7.5,56
+2026-01-27,Tuesday,Lentil soup,vegan,5.0,70
+2026-01-27,Tuesday,Falafel bowl,vegan,8.0,28
+2026-01-27,Tuesday,Vegetable lasagna,vegetarian,8.5,41
+2026-01-27,Tuesday,Mushroom risotto,vegetarian,9.0,32
+2026-01-27,Tuesday,Chicken wrap,meat,8.0,54
+2026-01-27,Tuesday,Beef burger,meat,9.5,39
+2026-01-27,Tuesday,Salmon with rice,fish,11.0,27
+2026-01-28,Wednesday,Chickpea curry,vegan,7.5,44
+2026-01-28,Wednesday,Lentil soup,vegan,5.0,54
+2026-01-28,Wednesday,Falafel bowl,vegan,8.0,27
+2026-01-28,Wednesday,Vegetable lasagna,vegetarian,8.5,51
+2026-01-28,Wednesday,Mushroom risotto,vegetarian,9.0,47
+2026-01-28,Wednesday,Chicken wrap,meat,8.0,48
+2026-01-28,Wednesday,Beef burger,meat,9.5,42
+2026-01-28,Wednesday,Salmon with rice,fish,11.0,18
+2026-01-29,Thursday,Chickpea curry,vegan,7.5,57
+2026-01-29,Thursday,Lentil soup,vegan,5.0,52
+2026-01-29,Thursday,Falafel bowl,vegan,8.0,38
+2026-01-29,Thursday,Vegetable lasagna,vegetarian,8.5,40
+2026-01-29,Thursday,Mushroom risotto,vegetarian,9.0,33
+2026-01-29,Thursday,Chicken wrap,meat,8.0,42
+2026-01-29,Thursday,Beef burger,meat,9.5,49
+2026-01-29,Thursday,Salmon with rice,fish,11.0,31
+2026-01-30,Friday,Chickpea curry,vegan,7.5,35
+2026-01-30,Friday,Lentil soup,vegan,5.0,55
+2026-01-30,Friday,Falafel bowl,vegan,8.0,25
+2026-01-30,Friday,Vegetable lasagna,vegetarian,8.5,32
+2026-01-30,Friday,Mushroom risotto,vegetarian,9.0,23
+2026-01-30,Friday,Chicken wrap,meat,8.0,47
+2026-01-30,Friday,Beef burger,meat,9.5,33
+2026-01-30,Friday,Salmon with rice,fish,11.0,33
+2026-02-02,Monday,Chickpea curry,vegan,7.5,35
+2026-02-02,Monday,Lentil soup,vegan,5.0,54
+2026-02-02,Monday,Falafel bowl,vegan,8.0,38
+2026-02-02,Monday,Vegetable lasagna,vegetarian,8.5,42
+2026-02-02,Monday,Mushroom risotto,vegetarian,9.0,21
+2026-02-02,Monday,Chicken wrap,meat,8.0,44
+2026-02-02,Monday,Beef burger,meat,9.5,44
+2026-02-02,Monday,Salmon with rice,fish,11.0,20
+2026-02-03,Tuesday,Chickpea curry,vegan,7.5,46
+2026-02-03,Tuesday,Lentil soup,vegan,5.0,55
+2026-02-03,Tuesday,Falafel bowl,vegan,8.0,27
+2026-02-03,Tuesday,Vegetable lasagna,vegetarian,8.5,57
+2026-02-03,Tuesday,Mushroom risotto,vegetarian,9.0,35
+2026-02-03,Tuesday,Chicken wrap,meat,8.0,64
+2026-02-03,Tuesday,Beef burger,meat,9.5,45
+2026-02-03,Tuesday,Salmon with rice,fish,11.0,27
+2026-02-04,Wednesday,Chickpea curry,vegan,7.5,54
+2026-02-04,Wednesday,Lentil soup,vegan,5.0,59
+2026-02-04,Wednesday,Falafel bowl,vegan,8.0,29
+2026-02-04,Wednesday,Vegetable lasagna,vegetarian,8.5,62
+2026-02-04,Wednesday,Mushroom risotto,vegetarian,9.0,23
+2026-02-04,Wednesday,Chicken wrap,meat,8.0,49
+2026-02-04,Wednesday,Beef burger,meat,9.5,38
+2026-02-04,Wednesday,Salmon with rice,fish,11.0,35
+2026-02-05,Thursday,Chickpea curry,vegan,7.5,51
+2026-02-05,Thursday,Lentil soup,vegan,5.0,62
+2026-02-05,Thursday,Falafel bowl,vegan,8.0,30
+2026-02-05,Thursday,Vegetable lasagna,vegetarian,8.5,32
+2026-02-05,Thursday,Mushroom risotto,vegetarian,9.0,23
+2026-02-05,Thursday,Chicken wrap,meat,8.0,46
+2026-02-05,Thursday,Beef burger,meat,9.5,41
+2026-02-05,Thursday,Salmon with rice,fish,11.0,29
+2026-02-06,Friday,Chickpea curry,vegan,7.5,47
+2026-02-06,Friday,Lentil soup,vegan,5.0,40
+2026-02-06,Friday,Falafel bowl,vegan,8.0,28
+2026-02-06,Friday,Vegetable lasagna,vegetarian,8.5,29
+2026-02-06,Friday,Mushroom risotto,vegetarian,9.0,11
+2026-02-06,Friday,Chicken wrap,meat,8.0,41
+2026-02-06,Friday,Beef burger,meat,9.5,44
+2026-02-06,Friday,Salmon with rice,fish,11.0,28
+2026-02-09,Monday,Chickpea curry,vegan,7.5,48
+2026-02-09,Monday,Lentil soup,vegan,5.0,57
+2026-02-09,Monday,Falafel bowl,vegan,8.0,32
+2026-02-09,Monday,Vegetable lasagna,vegetarian,8.5,40
+2026-02-09,Monday,Mushroom risotto,vegetarian,9.0,26
+2026-02-09,Monday,Chicken wrap,meat,8.0,44
+2026-02-09,Monday,Beef burger,meat,9.5,49
+2026-02-09,Monday,Salmon with rice,fish,11.0,15
+2026-02-10,Tuesday,Chickpea curry,vegan,7.5,53
+2026-02-10,Tuesday,Lentil soup,vegan,5.0,45
+2026-02-10,Tuesday,Falafel bowl,vegan,8.0,31
+2026-02-10,Tuesday,Vegetable lasagna,vegetarian,8.5,44
+2026-02-10,Tuesday,Mushroom risotto,vegetarian,9.0,35
+2026-02-10,Tuesday,Chicken wrap,meat,8.0,40
+2026-02-10,Tuesday,Beef burger,meat,9.5,57
+2026-02-10,Tuesday,Salmon with rice,fish,11.0,21
+2026-02-11,Wednesday,Chickpea curry,vegan,7.5,48
+2026-02-11,Wednesday,Lentil soup,vegan,5.0,53
+2026-02-11,Wednesday,Falafel bowl,vegan,8.0,34
+2026-02-11,Wednesday,Vegetable lasagna,vegetarian,8.5,52
+2026-02-11,Wednesday,Mushroom risotto,vegetarian,9.0,26
+2026-02-11,Wednesday,Chicken wrap,meat,8.0,32
+2026-02-11,Wednesday,Beef burger,meat,9.5,41
+2026-02-11,Wednesday,Salmon with rice,fish,11.0,27
+2026-02-12,Thursday,Chickpea curry,vegan,7.5,50
+2026-02-12,Thursday,Lentil soup,vegan,5.0,49
+2026-02-12,Thursday,Falafel bowl,vegan,8.0,31
+2026-02-12,Thursday,Vegetable lasagna,vegetarian,8.5,43
+2026-02-12,Thursday,Mushroom risotto,vegetarian,9.0,18
+2026-02-12,Thursday,Chicken wrap,meat,8.0,46
+2026-02-12,Thursday,Beef burger,meat,9.5,48
+2026-02-12,Thursday,Salmon with rice,fish,11.0,23
+2026-02-13,Friday,Chickpea curry,vegan,7.5,52
+2026-02-13,Friday,Lentil soup,vegan,5.0,33
+2026-02-13,Friday,Falafel bowl,vegan,8.0,21
+2026-02-13,Friday,Vegetable lasagna,vegetarian,8.5,23
+2026-02-13,Friday,Mushroom risotto,vegetarian,9.0,18
+2026-02-13,Friday,Chicken wrap,meat,8.0,43
+2026-02-13,Friday,Beef burger,meat,9.5,29
+2026-02-13,Friday,Salmon with rice,fish,11.0,30
+2026-02-16,Monday,Chickpea curry,vegan,7.5,46
+2026-02-16,Monday,Lentil soup,vegan,5.0,58
+2026-02-16,Monday,Falafel bowl,vegan,8.0,15
+2026-02-16,Monday,Vegetable lasagna,vegetarian,8.5,39
+2026-02-16,Monday,Mushroom risotto,vegetarian,9.0,29
+2026-02-16,Monday,Chicken wrap,meat,8.0,42
+2026-02-16,Monday,Beef burger,meat,9.5,43
+2026-02-16,Monday,Salmon with rice,fish,11.0,30
+2026-02-17,Tuesday,Chickpea curry,vegan,7.5,42
+2026-02-17,Tuesday,Lentil soup,vegan,5.0,62
+2026-02-17,Tuesday,Falafel bowl,vegan,8.0,24
+2026-02-17,Tuesday,Vegetable lasagna,vegetarian,8.5,38
+2026-02-17,Tuesday,Mushroom risotto,vegetarian,9.0,22
+2026-02-17,Tuesday,Chicken wrap,meat,8.0,59
+2026-02-17,Tuesday,Beef burger,meat,9.5,49
+2026-02-17,Tuesday,Salmon with rice,fish,11.0,23
+2026-02-18,Wednesday,Chickpea curry,vegan,7.5,53
+2026-02-18,Wednesday,Lentil soup,vegan,5.0,53
+2026-02-18,Wednesday,Falafel bowl,vegan,8.0,26
+2026-02-18,Wednesday,Vegetable lasagna,vegetarian,8.5,34
+2026-02-18,Wednesday,Mushroom risotto,vegetarian,9.0,30
+2026-02-18,Wednesday,Chicken wrap,meat,8.0,49
+2026-02-18,Wednesday,Beef burger,meat,9.5,46
+2026-02-18,Wednesday,Salmon with rice,fish,11.0,18
+2026-02-19,Thursday,Chickpea curry,vegan,7.5,46
+2026-02-19,Thursday,Lentil soup,vegan,5.0,66
+2026-02-19,Thursday,Falafel bowl,vegan,8.0,28
+2026-02-19,Thursday,Vegetable lasagna,vegetarian,8.5,39
+2026-02-19,Thursday,Mushroom risotto,vegetarian,9.0,31
+2026-02-19,Thursday,Chicken wrap,meat,8.0,59
+2026-02-19,Thursday,Beef burger,meat,9.5,34
+2026-02-19,Thursday,Salmon with rice,fish,11.0,23
+2026-02-20,Friday,Chickpea curry,vegan,7.5,35
+2026-02-20,Friday,Lentil soup,vegan,5.0,40
+2026-02-20,Friday,Falafel bowl,vegan,8.0,20
+2026-02-20,Friday,Vegetable lasagna,vegetarian,8.5,31
+2026-02-20,Friday,Mushroom risotto,vegetarian,9.0,28
+2026-02-20,Friday,Chicken wrap,meat,8.0,42
+2026-02-20,Friday,Beef burger,meat,9.5,41
+2026-02-20,Friday,Salmon with rice,fish,11.0,36
+2026-02-23,Monday,Chickpea curry,vegan,7.5,52
+2026-02-23,Monday,Lentil soup,vegan,5.0,47
+2026-02-23,Monday,Falafel bowl,vegan,8.0,38
+2026-02-23,Monday,Vegetable lasagna,vegetarian,8.5,46
+2026-02-23,Monday,Mushroom risotto,vegetarian,9.0,22
+2026-02-23,Monday,Chicken wrap,meat,8.0,35
+2026-02-23,Monday,Beef burger,meat,9.5,46
+2026-02-23,Monday,Salmon with rice,fish,11.0,20
+2026-02-24,Tuesday,Chickpea curry,vegan,7.5,42
+2026-02-24,Tuesday,Lentil soup,vegan,5.0,64
+2026-02-24,Tuesday,Falafel bowl,vegan,8.0,36
+2026-02-24,Tuesday,Vegetable lasagna,vegetarian,8.5,39
+2026-02-24,Tuesday,Mushroom risotto,vegetarian,9.0,26
+2026-02-24,Tuesday,Chicken wrap,meat,8.0,40
+2026-02-24,Tuesday,Beef burger,meat,9.5,37
+2026-02-24,Tuesday,Salmon with rice,fish,11.0,26
+2026-02-25,Wednesday,Chickpea curry,vegan,7.5,53
+2026-02-25,Wednesday,Lentil soup,vegan,5.0,47
+2026-02-25,Wednesday,Falafel bowl,vegan,8.0,23
+2026-02-25,Wednesday,Vegetable lasagna,vegetarian,8.5,32
+2026-02-25,Wednesday,Mushroom risotto,vegetarian,9.0,21
+2026-02-25,Wednesday,Chicken wrap,meat,8.0,58
+2026-02-25,Wednesday,Beef burger,meat,9.5,51
+2026-02-25,Wednesday,Salmon with rice,fish,11.0,22
+2026-02-26,Thursday,Chickpea curry,vegan,7.5,36
+2026-02-26,Thursday,Lentil soup,vegan,5.0,58
+2026-02-26,Thursday,Falafel bowl,vegan,8.0,33
+2026-02-26,Thursday,Vegetable lasagna,vegetarian,8.5,37
+2026-02-26,Thursday,Mushroom risotto,vegetarian,9.0,29
+2026-02-26,Thursday,Chicken wrap,meat,8.0,44
+2026-02-26,Thursday,Beef burger,meat,9.5,45
+2026-02-26,Thursday,Salmon with rice,fish,11.0,26
+2026-02-27,Friday,Chickpea curry,vegan,7.5,36
+2026-02-27,Friday,Lentil soup,vegan,5.0,34
+2026-02-27,Friday,Falafel bowl,vegan,8.0,25
+2026-02-27,Friday,Vegetable lasagna,vegetarian,8.5,35
+2026-02-27,Friday,Mushroom risotto,vegetarian,9.0,16
+2026-02-27,Friday,Chicken wrap,meat,8.0,27
+2026-02-27,Friday,Beef burger,meat,9.5,25
+2026-02-27,Friday,Salmon with rice,fish,11.0,34
+2026-03-02,Monday,Chickpea curry,vegan,7.5,43
+2026-03-02,Monday,Lentil soup,vegan,5.0,39
+2026-03-02,Monday,Falafel bowl,vegan,8.0,29
+2026-03-02,Monday,Vegetable lasagna,vegetarian,8.5,39
+2026-03-02,Monday,Mushroom risotto,vegetarian,9.0,28
+2026-03-02,Monday,Chicken wrap,meat,8.0,42
+2026-03-02,Monday,Beef burger,meat,9.5,37
+2026-03-02,Monday,Salmon with rice,fish,11.0,24
+2026-03-03,Tuesday,Chickpea curry,vegan,7.5,47
+2026-03-03,Tuesday,Lentil soup,vegan,5.0,49
+2026-03-03,Tuesday,Falafel bowl,vegan,8.0,34
+2026-03-03,Tuesday,Vegetable lasagna,vegetarian,8.5,44
+2026-03-03,Tuesday,Mushroom risotto,vegetarian,9.0,26
+2026-03-03,Tuesday,Chicken wrap,meat,8.0,39
+2026-03-03,Tuesday,Beef burger,meat,9.5,43
+2026-03-03,Tuesday,Salmon with rice,fish,11.0,22
+2026-03-04,Wednesday,Chickpea curry,vegan,7.5,55
+2026-03-04,Wednesday,Lentil soup,vegan,5.0,58
+2026-03-04,Wednesday,Falafel bowl,vegan,8.0,33
+2026-03-04,Wednesday,Vegetable lasagna,vegetarian,8.5,28
+2026-03-04,Wednesday,Mushroom risotto,vegetarian,9.0,28
+2026-03-04,Wednesday,Chicken wrap,meat,8.0,58
+2026-03-04,Wednesday,Beef burger,meat,9.5,44
+2026-03-04,Wednesday,Salmon with rice,fish,11.0,27
+2026-03-05,Thursday,Chickpea curry,vegan,7.5,47
+2026-03-05,Thursday,Lentil soup,vegan,5.0,47
+2026-03-05,Thursday,Falafel bowl,vegan,8.0,32
+2026-03-05,Thursday,Vegetable lasagna,vegetarian,8.5,42
+2026-03-05,Thursday,Mushroom risotto,vegetarian,9.0,28
+2026-03-05,Thursday,Chicken wrap,meat,8.0,59
+2026-03-05,Thursday,Beef burger,meat,9.5,54
+2026-03-05,Thursday,Salmon with rice,fish,11.0,27
+2026-03-06,Friday,Chickpea curry,vegan,7.5,33
+2026-03-06,Friday,Lentil soup,vegan,5.0,34
+2026-03-06,Friday,Falafel bowl,vegan,8.0,20
+2026-03-06,Friday,Vegetable lasagna,vegetarian,8.5,39
+2026-03-06,Friday,Mushroom risotto,vegetarian,9.0,19
+2026-03-06,Friday,Chicken wrap,meat,8.0,35
+2026-03-06,Friday,Beef burger,meat,9.5,21
+2026-03-06,Friday,Salmon with rice,fish,11.0,35
+2026-03-09,Monday,Chickpea curry,vegan,7.5,50
+2026-03-09,Monday,Lentil soup,vegan,5.0,50
+2026-03-09,Monday,Falafel bowl,vegan,8.0,26
+2026-03-09,Monday,Vegetable lasagna,vegetarian,8.5,41
+2026-03-09,Monday,Mushroom risotto,vegetarian,9.0,31
+2026-03-09,Monday,Chicken wrap,meat,8.0,51
+2026-03-09,Monday,Beef burger,meat,9.5,39
+2026-03-09,Monday,Salmon with rice,fish,11.0,29
+2026-03-10,Tuesday,Chickpea curry,vegan,7.5,55
+2026-03-10,Tuesday,Lentil soup,vegan,5.0,44
+2026-03-10,Tuesday,Falafel bowl,vegan,8.0,31
+2026-03-10,Tuesday,Vegetable lasagna,vegetarian,8.5,39
+2026-03-10,Tuesday,Mushroom risotto,vegetarian,9.0,21
+2026-03-10,Tuesday,Chicken wrap,meat,8.0,48
+2026-03-10,Tuesday,Beef burger,meat,9.5,38
+2026-03-10,Tuesday,Salmon with rice,fish,11.0,22
+2026-03-11,Wednesday,Chickpea curry,vegan,7.5,42
+2026-03-11,Wednesday,Lentil soup,vegan,5.0,47
+2026-03-11,Wednesday,Falafel bowl,vegan,8.0,35
+2026-03-11,Wednesday,Vegetable lasagna,vegetarian,8.5,49
+2026-03-11,Wednesday,Mushroom risotto,vegetarian,9.0,26
+2026-03-11,Wednesday,Chicken wrap,meat,8.0,51
+2026-03-11,Wednesday,Beef burger,meat,9.5,43
+2026-03-11,Wednesday,Salmon with rice,fish,11.0,34
+2026-03-12,Thursday,Chickpea curry,vegan,7.5,56
+2026-03-12,Thursday,Lentil soup,vegan,5.0,51
+2026-03-12,Thursday,Falafel bowl,vegan,8.0,35
+2026-03-12,Thursday,Vegetable lasagna,vegetarian,8.5,43
+2026-03-12,Thursday,Mushroom risotto,vegetarian,9.0,28
+2026-03-12,Thursday,Chicken wrap,meat,8.0,49
+2026-03-12,Thursday,Beef burger,meat,9.5,48
+2026-03-12,Thursday,Salmon with rice,fish,11.0,28
+2026-03-13,Friday,Chickpea curry,vegan,7.5,30
+2026-03-13,Friday,Lentil soup,vegan,5.0,34
+2026-03-13,Friday,Falafel bowl,vegan,8.0,24
+2026-03-13,Friday,Vegetable lasagna,vegetarian,8.5,38
+2026-03-13,Friday,Mushroom risotto,vegetarian,9.0,29
+2026-03-13,Friday,Chicken wrap,meat,8.0,44
+2026-03-13,Friday,Beef burger,meat,9.5,42
+2026-03-13,Friday,Salmon with rice,fish,11.0,38
+2026-03-16,Monday,Chickpea curry,vegan,7.5,54
+2026-03-16,Monday,Lentil soup,vegan,5.0,49
+2026-03-16,Monday,Falafel bowl,vegan,8.0,24
+2026-03-16,Monday,Vegetable lasagna,vegetarian,8.5,50
+2026-03-16,Monday,Mushroom risotto,vegetarian,9.0,32
+2026-03-16,Monday,Chicken wrap,meat,8.0,33
+2026-03-16,Monday,Beef burger,meat,9.5,42
+2026-03-16,Monday,Salmon with rice,fish,11.0,19
+2026-03-17,Tuesday,Chickpea curry,vegan,7.5,49
+2026-03-17,Tuesday,Lentil soup,vegan,5.0,51
+2026-03-17,Tuesday,Falafel bowl,vegan,8.0,32
+2026-03-17,Tuesday,Vegetable lasagna,vegetarian,8.5,41
+2026-03-17,Tuesday,Mushroom risotto,vegetarian,9.0,26
+2026-03-17,Tuesday,Chicken wrap,meat,8.0,53
+2026-03-17,Tuesday,Beef burger,meat,9.5,45
+2026-03-17,Tuesday,Salmon with rice,fish,11.0,37
+2026-03-18,Wednesday,Chickpea curry,vegan,7.5,49
+2026-03-18,Wednesday,Lentil soup,vegan,5.0,47
+2026-03-18,Wednesday,Falafel bowl,vegan,8.0,33
+2026-03-18,Wednesday,Vegetable lasagna,vegetarian,8.5,40
+2026-03-18,Wednesday,Mushroom risotto,vegetarian,9.0,28
+2026-03-18,Wednesday,Chicken wrap,meat,8.0,53
+2026-03-18,Wednesday,Beef burger,meat,9.5,41
+2026-03-18,Wednesday,Salmon with rice,fish,11.0,26
+2026-03-19,Thursday,Chickpea curry,vegan,7.5,46
+2026-03-19,Thursday,Lentil soup,vegan,5.0,42
+2026-03-19,Thursday,Falafel bowl,vegan,8.0,39
+2026-03-19,Thursday,Vegetable lasagna,vegetarian,8.5,39
+2026-03-19,Thursday,Mushroom risotto,vegetarian,9.0,35
+2026-03-19,Thursday,Chicken wrap,meat,8.0,55
+2026-03-19,Thursday,Beef burger,meat,9.5,42
+2026-03-19,Thursday,Salmon with rice,fish,11.0,26
+2026-03-20,Friday,Chickpea curry,vegan,7.5,42
+2026-03-20,Friday,Lentil soup,vegan,5.0,25
+2026-03-20,Friday,Falafel bowl,vegan,8.0,25
+2026-03-20,Friday,Vegetable lasagna,vegetarian,8.5,22
+2026-03-20,Friday,Mushroom risotto,vegetarian,9.0,32
+2026-03-20,Friday,Chicken wrap,meat,8.0,35
+2026-03-20,Friday,Beef burger,meat,9.5,37
+2026-03-20,Friday,Salmon with rice,fish,11.0,36
+2026-03-23,Monday,Chickpea curry,vegan,7.5,51
+2026-03-23,Monday,Lentil soup,vegan,5.0,48
+2026-03-23,Monday,Falafel bowl,vegan,8.0,27
+2026-03-23,Monday,Vegetable lasagna,vegetarian,8.5,35
+2026-03-23,Monday,Mushroom risotto,vegetarian,9.0,23
+2026-03-23,Monday,Chicken wrap,meat,8.0,54
+2026-03-23,Monday,Beef burger,meat,9.5,50
+2026-03-23,Monday,Salmon with rice,fish,11.0,22
+2026-03-24,Tuesday,Chickpea curry,vegan,7.5,53
+2026-03-24,Tuesday,Lentil soup,vegan,5.0,61
+2026-03-24,Tuesday,Falafel bowl,vegan,8.0,38
+2026-03-24,Tuesday,Vegetable lasagna,vegetarian,8.5,37
+2026-03-24,Tuesday,Mushroom risotto,vegetarian,9.0,37
+2026-03-24,Tuesday,Chicken wrap,meat,8.0,50
+2026-03-24,Tuesday,Beef burger,meat,9.5,37
+2026-03-24,Tuesday,Salmon with rice,fish,11.0,21
+2026-03-25,Wednesday,Chickpea curry,vegan,7.5,60
+2026-03-25,Wednesday,Lentil soup,vegan,5.0,40
+2026-03-25,Wednesday,Falafel bowl,vegan,8.0,32
+2026-03-25,Wednesday,Vegetable lasagna,vegetarian,8.5,50
+2026-03-25,Wednesday,Mushroom risotto,vegetarian,9.0,37
+2026-03-25,Wednesday,Chicken wrap,meat,8.0,57
+2026-03-25,Wednesday,Beef burger,meat,9.5,57
+2026-03-25,Wednesday,Salmon with rice,fish,11.0,19
+2026-03-26,Thursday,Chickpea curry,vegan,7.5,49
+2026-03-26,Thursday,Lentil soup,vegan,5.0,53
+2026-03-26,Thursday,Falafel bowl,vegan,8.0,37
+2026-03-26,Thursday,Vegetable lasagna,vegetarian,8.5,34
+2026-03-26,Thursday,Mushroom risotto,vegetarian,9.0,26
+2026-03-26,Thursday,Chicken wrap,meat,8.0,53
+2026-03-26,Thursday,Beef burger,meat,9.5,46
+2026-03-26,Thursday,Salmon with rice,fish,11.0,15
+2026-03-27,Friday,Chickpea curry,vegan,7.5,52
+2026-03-27,Friday,Lentil soup,vegan,5.0,34
+2026-03-27,Friday,Falafel bowl,vegan,8.0,29
+2026-03-27,Friday,Vegetable lasagna,vegetarian,8.5,39
+2026-03-27,Friday,Mushroom risotto,vegetarian,9.0,25
+2026-03-27,Friday,Chicken wrap,meat,8.0,42
+2026-03-27,Friday,Beef burger,meat,9.5,39
+2026-03-27,Friday,Salmon with rice,fish,11.0,37
+2026-03-30,Monday,Chickpea curry,vegan,7.5,50
+2026-03-30,Monday,Lentil soup,vegan,5.0,40
+2026-03-30,Monday,Falafel bowl,vegan,8.0,27
+2026-03-30,Monday,Vegetable lasagna,vegetarian,8.5,36
+2026-03-30,Monday,Mushroom risotto,vegetarian,9.0,34
+2026-03-30,Monday,Chicken wrap,meat,8.0,38
+2026-03-30,Monday,Beef burger,meat,9.5,32
+2026-03-30,Monday,Salmon with rice,fish,11.0,29
+2026-03-31,Tuesday,Chickpea curry,vegan,7.5,51
+2026-03-31,Tuesday,Lentil soup,vegan,5.0,42
+2026-03-31,Tuesday,Falafel bowl,vegan,8.0,34
+2026-03-31,Tuesday,Vegetable lasagna,vegetarian,8.5,29
+2026-03-31,Tuesday,Mushroom risotto,vegetarian,9.0,22
+2026-03-31,Tuesday,Chicken wrap,meat,8.0,55
+2026-03-31,Tuesday,Beef burger,meat,9.5,46
+2026-03-31,Tuesday,Salmon with rice,fish,11.0,28
+2026-04-01,Wednesday,Chickpea curry,vegan,7.5,61
+2026-04-01,Wednesday,Lentil soup,vegan,5.0,44
+2026-04-01,Wednesday,Falafel bowl,vegan,8.0,44
+2026-04-01,Wednesday,Vegetable lasagna,vegetarian,8.5,50
+2026-04-01,Wednesday,Mushroom risotto,vegetarian,9.0,28
+2026-04-01,Wednesday,Chicken wrap,meat,8.0,49
+2026-04-01,Wednesday,Beef burger,meat,9.5,45
+2026-04-01,Wednesday,Salmon with rice,fish,11.0,24
+2026-04-02,Thursday,Chickpea curry,vegan,7.5,52
+2026-04-02,Thursday,Lentil soup,vegan,5.0,45
+2026-04-02,Thursday,Falafel bowl,vegan,8.0,32
+2026-04-02,Thursday,Vegetable lasagna,vegetarian,8.5,53
+2026-04-02,Thursday,Mushroom risotto,vegetarian,9.0,37
+2026-04-02,Thursday,Chicken wrap,meat,8.0,55
+2026-04-02,Thursday,Beef burger,meat,9.5,43
+2026-04-02,Thursday,Salmon with rice,fish,11.0,25
+2026-04-03,Friday,Chickpea curry,vegan,7.5,51
+2026-04-03,Friday,Lentil soup,vegan,5.0,37
+2026-04-03,Friday,Falafel bowl,vegan,8.0,28
+2026-04-03,Friday,Vegetable lasagna,vegetarian,8.5,30
+2026-04-03,Friday,Mushroom risotto,vegetarian,9.0,23
+2026-04-03,Friday,Chicken wrap,meat,8.0,31
+2026-04-03,Friday,Beef burger,meat,9.5,30
+2026-04-03,Friday,Salmon with rice,fish,11.0,35
+2026-04-06,Monday,Chickpea curry,vegan,7.5,51
+2026-04-06,Monday,Lentil soup,vegan,5.0,39
+2026-04-06,Monday,Falafel bowl,vegan,8.0,38
+2026-04-06,Monday,Vegetable lasagna,vegetarian,8.5,35
+2026-04-06,Monday,Mushroom risotto,vegetarian,9.0,26
+2026-04-06,Monday,Chicken wrap,meat,8.0,42
+2026-04-06,Monday,Beef burger,meat,9.5,41
+2026-04-06,Monday,Salmon with rice,fish,11.0,18
+2026-04-07,Tuesday,Chickpea curry,vegan,7.5,62
+2026-04-07,Tuesday,Lentil soup,vegan,5.0,43
+2026-04-07,Tuesday,Falafel bowl,vegan,8.0,44
+2026-04-07,Tuesday,Vegetable lasagna,vegetarian,8.5,35
+2026-04-07,Tuesday,Mushroom risotto,vegetarian,9.0,22
+2026-04-07,Tuesday,Chicken wrap,meat,8.0,54
+2026-04-07,Tuesday,Beef burger,meat,9.5,50
+2026-04-07,Tuesday,Salmon with rice,fish,11.0,38
+2026-04-08,Wednesday,Chickpea curry,vegan,7.5,44
+2026-04-08,Wednesday,Lentil soup,vegan,5.0,37
+2026-04-08,Wednesday,Falafel bowl,vegan,8.0,47
+2026-04-08,Wednesday,Vegetable lasagna,vegetarian,8.5,29
+2026-04-08,Wednesday,Mushroom risotto,vegetarian,9.0,30
+2026-04-08,Wednesday,Chicken wrap,meat,8.0,58
+2026-04-08,Wednesday,Beef burger,meat,9.5,41
+2026-04-08,Wednesday,Salmon with rice,fish,11.0,21
+2026-04-09,Thursday,Chickpea curry,vegan,7.5,66
+2026-04-09,Thursday,Lentil soup,vegan,5.0,31
+2026-04-09,Thursday,Falafel bowl,vegan,8.0,35
+2026-04-09,Thursday,Vegetable lasagna,vegetarian,8.5,37
+2026-04-09,Thursday,Mushroom risotto,vegetarian,9.0,27
+2026-04-09,Thursday,Chicken wrap,meat,8.0,53
+2026-04-09,Thursday,Beef burger,meat,9.5,43
+2026-04-09,Thursday,Salmon with rice,fish,11.0,29
+2026-04-10,Friday,Chickpea curry,vegan,7.5,42
+2026-04-10,Friday,Lentil soup,vegan,5.0,30
+2026-04-10,Friday,Falafel bowl,vegan,8.0,19
+2026-04-10,Friday,Vegetable lasagna,vegetarian,8.5,29
+2026-04-10,Friday,Mushroom risotto,vegetarian,9.0,22
+2026-04-10,Friday,Chicken wrap,meat,8.0,52
+2026-04-10,Friday,Beef burger,meat,9.5,33
+2026-04-10,Friday,Salmon with rice,fish,11.0,40
+2026-04-13,Monday,Chickpea curry,vegan,7.5,63
+2026-04-13,Monday,Lentil soup,vegan,5.0,35
+2026-04-13,Monday,Falafel bowl,vegan,8.0,32
+2026-04-13,Monday,Vegetable lasagna,vegetarian,8.5,39
+2026-04-13,Monday,Mushroom risotto,vegetarian,9.0,31
+2026-04-13,Monday,Chicken wrap,meat,8.0,46
+2026-04-13,Monday,Beef burger,meat,9.5,47
+2026-04-13,Monday,Salmon with rice,fish,11.0,21
+2026-04-14,Tuesday,Chickpea curry,vegan,7.5,49
+2026-04-14,Tuesday,Lentil soup,vegan,5.0,33
+2026-04-14,Tuesday,Falafel bowl,vegan,8.0,31
+2026-04-14,Tuesday,Vegetable lasagna,vegetarian,8.5,44
+2026-04-14,Tuesday,Mushroom risotto,vegetarian,9.0,23
+2026-04-14,Tuesday,Chicken wrap,meat,8.0,46
+2026-04-14,Tuesday,Beef burger,meat,9.5,32
+2026-04-14,Tuesday,Salmon with rice,fish,11.0,27
+2026-04-15,Wednesday,Chickpea curry,vegan,7.5,60
+2026-04-15,Wednesday,Lentil soup,vegan,5.0,37
+2026-04-15,Wednesday,Falafel bowl,vegan,8.0,36
+2026-04-15,Wednesday,Vegetable lasagna,vegetarian,8.5,35
+2026-04-15,Wednesday,Mushroom risotto,vegetarian,9.0,38
+2026-04-15,Wednesday,Chicken wrap,meat,8.0,40
+2026-04-15,Wednesday,Beef burger,meat,9.5,42
+2026-04-15,Wednesday,Salmon with rice,fish,11.0,34
+2026-04-16,Thursday,Chickpea curry,vegan,7.5,41
+2026-04-16,Thursday,Lentil soup,vegan,5.0,50
+2026-04-16,Thursday,Falafel bowl,vegan,8.0,16
+2026-04-16,Thursday,Vegetable lasagna,vegetarian,8.5,37
+2026-04-16,Thursday,Mushroom risotto,vegetarian,9.0,39
+2026-04-16,Thursday,Chicken wrap,meat,8.0,57
+2026-04-16,Thursday,Beef burger,meat,9.5,40
+2026-04-16,Thursday,Salmon with rice,fish,11.0,21
+2026-04-17,Friday,Chickpea curry,vegan,7.5,50
+2026-04-17,Friday,Lentil soup,vegan,5.0,26
+2026-04-17,Friday,Falafel bowl,vegan,8.0,28
+2026-04-17,Friday,Vegetable lasagna,vegetarian,8.5,30
+2026-04-17,Friday,Mushroom risotto,vegetarian,9.0,29
+2026-04-17,Friday,Chicken wrap,meat,8.0,51
+2026-04-17,Friday,Beef burger,meat,9.5,36
+2026-04-17,Friday,Salmon with rice,fish,11.0,31
+2026-04-20,Monday,Chickpea curry,vegan,7.5,54
+2026-04-20,Monday,Lentil soup,vegan,5.0,38
+2026-04-20,Monday,Falafel bowl,vegan,8.0,28
+2026-04-20,Monday,Vegetable lasagna,vegetarian,8.5,40
+2026-04-20,Monday,Mushroom risotto,vegetarian,9.0,26
+2026-04-20,Monday,Chicken wrap,meat,8.0,43
+2026-04-20,Monday,Beef burger,meat,9.5,49
+2026-04-20,Monday,Salmon with rice,fish,11.0,26
+2026-04-21,Tuesday,Chickpea curry,vegan,7.5,47
+2026-04-21,Tuesday,Lentil soup,vegan,5.0,45
+2026-04-21,Tuesday,Falafel bowl,vegan,8.0,37
+2026-04-21,Tuesday,Vegetable lasagna,vegetarian,8.5,34
+2026-04-21,Tuesday,Mushroom risotto,vegetarian,9.0,25
+2026-04-21,Tuesday,Chicken wrap,meat,8.0,50
+2026-04-21,Tuesday,Beef burger,meat,9.5,52
+2026-04-21,Tuesday,Salmon with rice,fish,11.0,26
+2026-04-22,Wednesday,Chickpea curry,vegan,7.5,45
+2026-04-22,Wednesday,Lentil soup,vegan,5.0,33
+2026-04-22,Wednesday,Falafel bowl,vegan,8.0,26
+2026-04-22,Wednesday,Vegetable lasagna,vegetarian,8.5,48
+2026-04-22,Wednesday,Mushroom risotto,vegetarian,9.0,35
+2026-04-22,Wednesday,Chicken wrap,meat,8.0,52
+2026-04-22,Wednesday,Beef burger,meat,9.5,44
+2026-04-22,Wednesday,Salmon with rice,fish,11.0,24
+2026-04-23,Thursday,Chickpea curry,vegan,7.5,58
+2026-04-23,Thursday,Lentil soup,vegan,5.0,49
+2026-04-23,Thursday,Falafel bowl,vegan,8.0,37
+2026-04-23,Thursday,Vegetable lasagna,vegetarian,8.5,49
+2026-04-23,Thursday,Mushroom risotto,vegetarian,9.0,31
+2026-04-23,Thursday,Chicken wrap,meat,8.0,50
+2026-04-23,Thursday,Beef burger,meat,9.5,36
+2026-04-23,Thursday,Salmon with rice,fish,11.0,21
+2026-04-24,Friday,Chickpea curry,vegan,7.5,46
+2026-04-24,Friday,Lentil soup,vegan,5.0,33
+2026-04-24,Friday,Falafel bowl,vegan,8.0,31
+2026-04-24,Friday,Vegetable lasagna,vegetarian,8.5,35
+2026-04-24,Friday,Mushroom risotto,vegetarian,9.0,17
+2026-04-24,Friday,Chicken wrap,meat,8.0,37
+2026-04-24,Friday,Beef burger,meat,9.5,34
+2026-04-24,Friday,Salmon with rice,fish,11.0,41
+2026-04-27,Monday,Chickpea curry,vegan,7.5,66
+2026-04-27,Monday,Lentil soup,vegan,5.0,38
+2026-04-27,Monday,Falafel bowl,vegan,8.0,32
+2026-04-27,Monday,Vegetable lasagna,vegetarian,8.5,43
+2026-04-27,Monday,Mushroom risotto,vegetarian,9.0,27
+2026-04-27,Monday,Chicken wrap,meat,8.0,50
+2026-04-27,Monday,Beef burger,meat,9.5,42
+2026-04-27,Monday,Salmon with rice,fish,11.0,22
+2026-04-28,Tuesday,Chickpea curry,vegan,7.5,48
+2026-04-28,Tuesday,Lentil soup,vegan,5.0,47
+2026-04-28,Tuesday,Falafel bowl,vegan,8.0,27
+2026-04-28,Tuesday,Vegetable lasagna,vegetarian,8.5,52
+2026-04-28,Tuesday,Mushroom risotto,vegetarian,9.0,37
+2026-04-28,Tuesday,Chicken wrap,meat,8.0,48
+2026-04-28,Tuesday,Beef burger,meat,9.5,47
+2026-04-28,Tuesday,Salmon with rice,fish,11.0,29
+2026-04-29,Wednesday,Chickpea curry,vegan,7.5,43
+2026-04-29,Wednesday,Lentil soup,vegan,5.0,31
+2026-04-29,Wednesday,Falafel bowl,vegan,8.0,43
+2026-04-29,Wednesday,Vegetable lasagna,vegetarian,8.5,42
+2026-04-29,Wednesday,Mushroom risotto,vegetarian,9.0,28
+2026-04-29,Wednesday,Chicken wrap,meat,8.0,53
+2026-04-29,Wednesday,Beef burger,meat,9.5,53
+2026-04-29,Wednesday,Salmon with rice,fish,11.0,23
+2026-04-30,Thursday,Chickpea curry,vegan,7.5,59
+2026-04-30,Thursday,Lentil soup,vegan,5.0,37
+2026-04-30,Thursday,Falafel bowl,vegan,8.0,24
+2026-04-30,Thursday,Vegetable lasagna,vegetarian,8.5,38
+2026-04-30,Thursday,Mushroom risotto,vegetarian,9.0,23
+2026-04-30,Thursday,Chicken wrap,meat,8.0,49
+2026-04-30,Thursday,Beef burger,meat,9.5,43
+2026-04-30,Thursday,Salmon with rice,fish,11.0,32
+2026-05-01,Friday,Chickpea curry,vegan,7.5,49
+2026-05-01,Friday,Lentil soup,vegan,5.0,21
+2026-05-01,Friday,Falafel bowl,vegan,8.0,29
+2026-05-01,Friday,Vegetable lasagna,vegetarian,8.5,31
+2026-05-01,Friday,Mushroom risotto,vegetarian,9.0,21
+2026-05-01,Friday,Chicken wrap,meat,8.0,44
+2026-05-01,Friday,Beef burger,meat,9.5,39
+2026-05-01,Friday,Salmon with rice,fish,11.0,28
+2026-05-04,Monday,Chickpea curry,vegan,7.5,67
+2026-05-04,Monday,Lentil soup,vegan,5.0,37
+2026-05-04,Monday,Falafel bowl,vegan,8.0,36
+2026-05-04,Monday,Vegetable lasagna,vegetarian,8.5,42
+2026-05-04,Monday,Mushroom risotto,vegetarian,9.0,16
+2026-05-04,Monday,Chicken wrap,meat,8.0,55
+2026-05-04,Monday,Beef burger,meat,9.5,38
+2026-05-04,Monday,Salmon with rice,fish,11.0,16
+2026-05-05,Tuesday,Chickpea curry,vegan,7.5,51
+2026-05-05,Tuesday,Lentil soup,vegan,5.0,37
+2026-05-05,Tuesday,Falafel bowl,vegan,8.0,35
+2026-05-05,Tuesday,Vegetable lasagna,vegetarian,8.5,30
+2026-05-05,Tuesday,Mushroom risotto,vegetarian,9.0,21
+2026-05-05,Tuesday,Chicken wrap,meat,8.0,55
+2026-05-05,Tuesday,Beef burger,meat,9.5,44
+2026-05-05,Tuesday,Salmon with rice,fish,11.0,25
+2026-05-06,Wednesday,Chickpea curry,vegan,7.5,59
+2026-05-06,Wednesday,Lentil soup,vegan,5.0,40
+2026-05-06,Wednesday,Falafel bowl,vegan,8.0,42
+2026-05-06,Wednesday,Vegetable lasagna,vegetarian,8.5,41
+2026-05-06,Wednesday,Mushroom risotto,vegetarian,9.0,34
+2026-05-06,Wednesday,Chicken wrap,meat,8.0,65
+2026-05-06,Wednesday,Beef burger,meat,9.5,52
+2026-05-06,Wednesday,Salmon with rice,fish,11.0,32
+2026-05-07,Thursday,Chickpea curry,vegan,7.5,56
+2026-05-07,Thursday,Lentil soup,vegan,5.0,37
+2026-05-07,Thursday,Falafel bowl,vegan,8.0,46
+2026-05-07,Thursday,Vegetable lasagna,vegetarian,8.5,40
+2026-05-07,Thursday,Mushroom risotto,vegetarian,9.0,23
+2026-05-07,Thursday,Chicken wrap,meat,8.0,57
+2026-05-07,Thursday,Beef burger,meat,9.5,55
+2026-05-07,Thursday,Salmon with rice,fish,11.0,27
+2026-05-08,Friday,Chickpea curry,vegan,7.5,46
+2026-05-08,Friday,Lentil soup,vegan,5.0,34
+2026-05-08,Friday,Falafel bowl,vegan,8.0,29
+2026-05-08,Friday,Vegetable lasagna,vegetarian,8.5,33
+2026-05-08,Friday,Mushroom risotto,vegetarian,9.0,16
+2026-05-08,Friday,Chicken wrap,meat,8.0,43
+2026-05-08,Friday,Beef burger,meat,9.5,49
+2026-05-08,Friday,Salmon with rice,fish,11.0,35
+2026-05-11,Monday,Chickpea curry,vegan,7.5,65
+2026-05-11,Monday,Lentil soup,vegan,5.0,38
+2026-05-11,Monday,Falafel bowl,vegan,8.0,40
+2026-05-11,Monday,Vegetable lasagna,vegetarian,8.5,36
+2026-05-11,Monday,Mushroom risotto,vegetarian,9.0,23
+2026-05-11,Monday,Chicken wrap,meat,8.0,49
+2026-05-11,Monday,Beef burger,meat,9.5,35
+2026-05-11,Monday,Salmon with rice,fish,11.0,23
+2026-05-12,Tuesday,Chickpea curry,vegan,7.5,62
+2026-05-12,Tuesday,Lentil soup,vegan,5.0,36
+2026-05-12,Tuesday,Falafel bowl,vegan,8.0,38
+2026-05-12,Tuesday,Vegetable lasagna,vegetarian,8.5,41
+2026-05-12,Tuesday,Mushroom risotto,vegetarian,9.0,23
+2026-05-12,Tuesday,Chicken wrap,meat,8.0,57
+2026-05-12,Tuesday,Beef burger,meat,9.5,43
+2026-05-12,Tuesday,Salmon with rice,fish,11.0,19
+2026-05-13,Wednesday,Chickpea curry,vegan,7.5,58
+2026-05-13,Wednesday,Lentil soup,vegan,5.0,42
+2026-05-13,Wednesday,Falafel bowl,vegan,8.0,30
+2026-05-13,Wednesday,Vegetable lasagna,vegetarian,8.5,36
+2026-05-13,Wednesday,Mushroom risotto,vegetarian,9.0,26
+2026-05-13,Wednesday,Chicken wrap,meat,8.0,58
+2026-05-13,Wednesday,Beef burger,meat,9.5,39
+2026-05-13,Wednesday,Salmon with rice,fish,11.0,36
+2026-05-14,Thursday,Chickpea curry,vegan,7.5,52
+2026-05-14,Thursday,Lentil soup,vegan,5.0,22
+2026-05-14,Thursday,Falafel bowl,vegan,8.0,39
+2026-05-14,Thursday,Vegetable lasagna,vegetarian,8.5,43
+2026-05-14,Thursday,Mushroom risotto,vegetarian,9.0,33
+2026-05-14,Thursday,Chicken wrap,meat,8.0,56
+2026-05-14,Thursday,Beef burger,meat,9.5,46
+2026-05-14,Thursday,Salmon with rice,fish,11.0,23
+2026-05-15,Friday,Chickpea curry,vegan,7.5,38
+2026-05-15,Friday,Lentil soup,vegan,5.0,27
+2026-05-15,Friday,Falafel bowl,vegan,8.0,28
+2026-05-15,Friday,Vegetable lasagna,vegetarian,8.5,37
+2026-05-15,Friday,Mushroom risotto,vegetarian,9.0,20
+2026-05-15,Friday,Chicken wrap,meat,8.0,46
+2026-05-15,Friday,Beef burger,meat,9.5,36
+2026-05-15,Friday,Salmon with rice,fish,11.0,34
+2026-05-18,Monday,Chickpea curry,vegan,7.5,48
+2026-05-18,Monday,Lentil soup,vegan,5.0,32
+2026-05-18,Monday,Falafel bowl,vegan,8.0,36
+2026-05-18,Monday,Vegetable lasagna,vegetarian,8.5,28
+2026-05-18,Monday,Mushroom risotto,vegetarian,9.0,26
+2026-05-18,Monday,Chicken wrap,meat,8.0,39
+2026-05-18,Monday,Beef burger,meat,9.5,40
+2026-05-18,Monday,Salmon with rice,fish,11.0,24
+2026-05-19,Tuesday,Chickpea curry,vegan,7.5,53
+2026-05-19,Tuesday,Lentil soup,vegan,5.0,40
+2026-05-19,Tuesday,Falafel bowl,vegan,8.0,47
+2026-05-19,Tuesday,Vegetable lasagna,vegetarian,8.5,33
+2026-05-19,Tuesday,Mushroom risotto,vegetarian,9.0,21
+2026-05-19,Tuesday,Chicken wrap,meat,8.0,48
+2026-05-19,Tuesday,Beef burger,meat,9.5,41
+2026-05-19,Tuesday,Salmon with rice,fish,11.0,23
+2026-05-20,Wednesday,Chickpea curry,vegan,7.5,61
+2026-05-20,Wednesday,Lentil soup,vegan,5.0,27
+2026-05-20,Wednesday,Falafel bowl,vegan,8.0,40
+2026-05-20,Wednesday,Vegetable lasagna,vegetarian,8.5,28
+2026-05-20,Wednesday,Mushroom risotto,vegetarian,9.0,26
+2026-05-20,Wednesday,Chicken wrap,meat,8.0,56
+2026-05-20,Wednesday,Beef burger,meat,9.5,45
+2026-05-20,Wednesday,Salmon with rice,fish,11.0,26
+2026-05-21,Thursday,Chickpea curry,vegan,7.5,50
+2026-05-21,Thursday,Lentil soup,vegan,5.0,36
+2026-05-21,Thursday,Falafel bowl,vegan,8.0,40
+2026-05-21,Thursday,Vegetable lasagna,vegetarian,8.5,35
+2026-05-21,Thursday,Mushroom risotto,vegetarian,9.0,33
+2026-05-21,Thursday,Chicken wrap,meat,8.0,54
+2026-05-21,Thursday,Beef burger,meat,9.5,33
+2026-05-21,Thursday,Salmon with rice,fish,11.0,20
+2026-05-22,Friday,Chickpea curry,vegan,7.5,47
+2026-05-22,Friday,Lentil soup,vegan,5.0,31
+2026-05-22,Friday,Falafel bowl,vegan,8.0,26
+2026-05-22,Friday,Vegetable lasagna,vegetarian,8.5,37
+2026-05-22,Friday,Mushroom risotto,vegetarian,9.0,27
+2026-05-22,Friday,Chicken wrap,meat,8.0,50
+2026-05-22,Friday,Beef burger,meat,9.5,45
+2026-05-22,Friday,Salmon with rice,fish,11.0,25
+2026-05-25,Monday,Chickpea curry,vegan,7.5,48
+2026-05-25,Monday,Lentil soup,vegan,5.0,38
+2026-05-25,Monday,Falafel bowl,vegan,8.0,32
+2026-05-25,Monday,Vegetable lasagna,vegetarian,8.5,39
+2026-05-25,Monday,Mushroom risotto,vegetarian,9.0,18
+2026-05-25,Monday,Chicken wrap,meat,8.0,37
+2026-05-25,Monday,Beef burger,meat,9.5,47
+2026-05-25,Monday,Salmon with rice,fish,11.0,15
+2026-05-26,Tuesday,Chickpea curry,vegan,7.5,57
+2026-05-26,Tuesday,Lentil soup,vegan,5.0,35
+2026-05-26,Tuesday,Falafel bowl,vegan,8.0,42
+2026-05-26,Tuesday,Vegetable lasagna,vegetarian,8.5,48
+2026-05-26,Tuesday,Mushroom risotto,vegetarian,9.0,27
+2026-05-26,Tuesday,Chicken wrap,meat,8.0,39
+2026-05-26,Tuesday,Beef burger,meat,9.5,46
+2026-05-26,Tuesday,Salmon with rice,fish,11.0,24
+2026-05-27,Wednesday,Chickpea curry,vegan,7.5,52
+2026-05-27,Wednesday,Lentil soup,vegan,5.0,44
+2026-05-27,Wednesday,Falafel bowl,vegan,8.0,38
+2026-05-27,Wednesday,Vegetable lasagna,vegetarian,8.5,45
+2026-05-27,Wednesday,Mushroom risotto,vegetarian,9.0,33
+2026-05-27,Wednesday,Chicken wrap,meat,8.0,50
+2026-05-27,Wednesday,Beef burger,meat,9.5,40
+2026-05-27,Wednesday,Salmon with rice,fish,11.0,22
+2026-05-28,Thursday,Chickpea curry,vegan,7.5,52
+2026-05-28,Thursday,Lentil soup,vegan,5.0,29
+2026-05-28,Thursday,Falafel bowl,vegan,8.0,39
+2026-05-28,Thursday,Vegetable lasagna,vegetarian,8.5,36
+2026-05-28,Thursday,Mushroom risotto,vegetarian,9.0,24
+2026-05-28,Thursday,Chicken wrap,meat,8.0,54
+2026-05-28,Thursday,Beef burger,meat,9.5,46
+2026-05-28,Thursday,Salmon with rice,fish,11.0,24
+2026-05-29,Friday,Chickpea curry,vegan,7.5,45
+2026-05-29,Friday,Lentil soup,vegan,5.0,24
+2026-05-29,Friday,Falafel bowl,vegan,8.0,24
+2026-05-29,Friday,Vegetable lasagna,vegetarian,8.5,42
+2026-05-29,Friday,Mushroom risotto,vegetarian,9.0,21
+2026-05-29,Friday,Chicken wrap,meat,8.0,44
+2026-05-29,Friday,Beef burger,meat,9.5,38
+2026-05-29,Friday,Salmon with rice,fish,11.0,38
+2026-06-01,Monday,Chickpea curry,vegan,7.5,49
+2026-06-01,Monday,Lentil soup,vegan,5.0,20
+2026-06-01,Monday,Falafel bowl,vegan,8.0,36
+2026-06-01,Monday,Vegetable lasagna,vegetarian,8.5,36
+2026-06-01,Monday,Mushroom risotto,vegetarian,9.0,26
+2026-06-01,Monday,Chicken wrap,meat,8.0,51
+2026-06-01,Monday,Beef burger,meat,9.5,38
+2026-06-01,Monday,Salmon with rice,fish,11.0,20
+2026-06-02,Tuesday,Chickpea curry,vegan,7.5,52
+2026-06-02,Tuesday,Lentil soup,vegan,5.0,37
+2026-06-02,Tuesday,Falafel bowl,vegan,8.0,31
+2026-06-02,Tuesday,Vegetable lasagna,vegetarian,8.5,39
+2026-06-02,Tuesday,Mushroom risotto,vegetarian,9.0,26
+2026-06-02,Tuesday,Chicken wrap,meat,8.0,55
+2026-06-02,Tuesday,Beef burger,meat,9.5,45
+2026-06-02,Tuesday,Salmon with rice,fish,11.0,23
+2026-06-03,Wednesday,Chickpea curry,vegan,7.5,56
+2026-06-03,Wednesday,Lentil soup,vegan,5.0,24
+2026-06-03,Wednesday,Falafel bowl,vegan,8.0,40
+2026-06-03,Wednesday,Vegetable lasagna,vegetarian,8.5,38
+2026-06-03,Wednesday,Mushroom risotto,vegetarian,9.0,30
+2026-06-03,Wednesday,Chicken wrap,meat,8.0,55
+2026-06-03,Wednesday,Beef burger,meat,9.5,43
+2026-06-03,Wednesday,Salmon with rice,fish,11.0,19
+2026-06-04,Thursday,Chickpea curry,vegan,7.5,60
+2026-06-04,Thursday,Lentil soup,vegan,5.0,33
+2026-06-04,Thursday,Falafel bowl,vegan,8.0,34
+2026-06-04,Thursday,Vegetable lasagna,vegetarian,8.5,44
+2026-06-04,Thursday,Mushroom risotto,vegetarian,9.0,27
+2026-06-04,Thursday,Chicken wrap,meat,8.0,49
+2026-06-04,Thursday,Beef burger,meat,9.5,36
+2026-06-04,Thursday,Salmon with rice,fish,11.0,32
+2026-06-05,Friday,Chickpea curry,vegan,7.5,40
+2026-06-05,Friday,Lentil soup,vegan,5.0,17
+2026-06-05,Friday,Falafel bowl,vegan,8.0,28
+2026-06-05,Friday,Vegetable lasagna,vegetarian,8.5,34
+2026-06-05,Friday,Mushroom risotto,vegetarian,9.0,17
+2026-06-05,Friday,Chicken wrap,meat,8.0,41
+2026-06-05,Friday,Beef burger,meat,9.5,38
+2026-06-05,Friday,Salmon with rice,fish,11.0,40
+2026-06-08,Monday,Chickpea curry,vegan,7.5,48
+2026-06-08,Monday,Lentil soup,vegan,5.0,26
+2026-06-08,Monday,Falafel bowl,vegan,8.0,46
+2026-06-08,Monday,Vegetable lasagna,vegetarian,8.5,33
+2026-06-08,Monday,Mushroom risotto,vegetarian,9.0,23
+2026-06-08,Monday,Chicken wrap,meat,8.0,61
+2026-06-08,Monday,Beef burger,meat,9.5,50
+2026-06-08,Monday,Salmon with rice,fish,11.0,13
+2026-06-09,Tuesday,Chickpea curry,vegan,7.5,67
+2026-06-09,Tuesday,Lentil soup,vegan,5.0,26
+2026-06-09,Tuesday,Falafel bowl,vegan,8.0,38
+2026-06-09,Tuesday,Vegetable lasagna,vegetarian,8.5,44
+2026-06-09,Tuesday,Mushroom risotto,vegetarian,9.0,27
+2026-06-09,Tuesday,Chicken wrap,meat,8.0,60
+2026-06-09,Tuesday,Beef burger,meat,9.5,41
+2026-06-09,Tuesday,Salmon with rice,fish,11.0,23
+2026-06-10,Wednesday,Chickpea curry,vegan,7.5,66
+2026-06-10,Wednesday,Lentil soup,vegan,5.0,35
+2026-06-10,Wednesday,Falafel bowl,vegan,8.0,37
+2026-06-10,Wednesday,Vegetable lasagna,vegetarian,8.5,45
+2026-06-10,Wednesday,Mushroom risotto,vegetarian,9.0,36
+2026-06-10,Wednesday,Chicken wrap,meat,8.0,50
+2026-06-10,Wednesday,Beef burger,meat,9.5,46
+2026-06-10,Wednesday,Salmon with rice,fish,11.0,26
+2026-06-11,Thursday,Chickpea curry,vegan,7.5,73
+2026-06-11,Thursday,Lentil soup,vegan,5.0,34
+2026-06-11,Thursday,Falafel bowl,vegan,8.0,40
+2026-06-11,Thursday,Vegetable lasagna,vegetarian,8.5,37
+2026-06-11,Thursday,Mushroom risotto,vegetarian,9.0,21
+2026-06-11,Thursday,Chicken wrap,meat,8.0,49
+2026-06-11,Thursday,Beef burger,meat,9.5,46
+2026-06-11,Thursday,Salmon with rice,fish,11.0,23
+2026-06-12,Friday,Chickpea curry,vegan,7.5,50
+2026-06-12,Friday,Lentil soup,vegan,5.0,26
+2026-06-12,Friday,Falafel bowl,vegan,8.0,34
+2026-06-12,Friday,Vegetable lasagna,vegetarian,8.5,37
+2026-06-12,Friday,Mushroom risotto,vegetarian,9.0,22
+2026-06-12,Friday,Chicken wrap,meat,8.0,35
+2026-06-12,Friday,Beef burger,meat,9.5,38
+2026-06-12,Friday,Salmon with rice,fish,11.0,44
+2026-06-15,Monday,Chickpea curry,vegan,7.5,77
+2026-06-15,Monday,Lentil soup,vegan,5.0,30
+2026-06-15,Monday,Falafel bowl,vegan,8.0,27
+2026-06-15,Monday,Vegetable lasagna,vegetarian,8.5,47
+2026-06-15,Monday,Mushroom risotto,vegetarian,9.0,36
+2026-06-15,Monday,Chicken wrap,meat,8.0,45
+2026-06-15,Monday,Beef burger,meat,9.5,42
+2026-06-15,Monday,Salmon with rice,fish,11.0,18
+2026-06-16,Tuesday,Chickpea curry,vegan,7.5,46
+2026-06-16,Tuesday,Lentil soup,vegan,5.0,39
+2026-06-16,Tuesday,Falafel bowl,vegan,8.0,31
+2026-06-16,Tuesday,Vegetable lasagna,vegetarian,8.5,43
+2026-06-16,Tuesday,Mushroom risotto,vegetarian,9.0,33
+2026-06-16,Tuesday,Chicken wrap,meat,8.0,46
+2026-06-16,Tuesday,Beef burger,meat,9.5,33
+2026-06-16,Tuesday,Salmon with rice,fish,11.0,35
+2026-06-17,Wednesday,Chickpea curry,vegan,7.5,70
+2026-06-17,Wednesday,Lentil soup,vegan,5.0,24
+2026-06-17,Wednesday,Falafel bowl,vegan,8.0,40
+2026-06-17,Wednesday,Vegetable lasagna,vegetarian,8.5,39
+2026-06-17,Wednesday,Mushroom risotto,vegetarian,9.0,30
+2026-06-17,Wednesday,Chicken wrap,meat,8.0,58
+2026-06-17,Wednesday,Beef burger,meat,9.5,38
+2026-06-17,Wednesday,Salmon with rice,fish,11.0,24
+2026-06-18,Thursday,Chickpea curry,vegan,7.5,62
+2026-06-18,Thursday,Lentil soup,vegan,5.0,30
+2026-06-18,Thursday,Falafel bowl,vegan,8.0,30
+2026-06-18,Thursday,Vegetable lasagna,vegetarian,8.5,47
+2026-06-18,Thursday,Mushroom risotto,vegetarian,9.0,32
+2026-06-18,Thursday,Chicken wrap,meat,8.0,59
+2026-06-18,Thursday,Beef burger,meat,9.5,48
+2026-06-18,Thursday,Salmon with rice,fish,11.0,24
+2026-06-19,Friday,Chickpea curry,vegan,7.5,41
+2026-06-19,Friday,Lentil soup,vegan,5.0,25
+2026-06-19,Friday,Falafel bowl,vegan,8.0,35
+2026-06-19,Friday,Vegetable lasagna,vegetarian,8.5,36
+2026-06-19,Friday,Mushroom risotto,vegetarian,9.0,16
+2026-06-19,Friday,Chicken wrap,meat,8.0,45
+2026-06-19,Friday,Beef burger,meat,9.5,32
+2026-06-19,Friday,Salmon with rice,fish,11.0,29
+2026-06-22,Monday,Chickpea curry,vegan,7.5,62
+2026-06-22,Monday,Lentil soup,vegan,5.0,23
+2026-06-22,Monday,Falafel bowl,vegan,8.0,51
+2026-06-22,Monday,Vegetable lasagna,vegetarian,8.5,35
+2026-06-22,Monday,Mushroom risotto,vegetarian,9.0,27
+2026-06-22,Monday,Chicken wrap,meat,8.0,65
+2026-06-22,Monday,Beef burger,meat,9.5,34
+2026-06-22,Monday,Salmon with rice,fish,11.0,19
+2026-06-23,Tuesday,Chickpea curry,vegan,7.5,66
+2026-06-23,Tuesday,Lentil soup,vegan,5.0,26
+2026-06-23,Tuesday,Falafel bowl,vegan,8.0,40
+2026-06-23,Tuesday,Vegetable lasagna,vegetarian,8.5,49
+2026-06-23,Tuesday,Mushroom risotto,vegetarian,9.0,22
+2026-06-23,Tuesday,Chicken wrap,meat,8.0,53
+2026-06-23,Tuesday,Beef burger,meat,9.5,38
+2026-06-23,Tuesday,Salmon with rice,fish,11.0,16
+2026-06-24,Wednesday,Chickpea curry,vegan,7.5,65
+2026-06-24,Wednesday,Lentil soup,vegan,5.0,34
+2026-06-24,Wednesday,Falafel bowl,vegan,8.0,49
+2026-06-24,Wednesday,Vegetable lasagna,vegetarian,8.5,45
+2026-06-24,Wednesday,Mushroom risotto,vegetarian,9.0,28
+2026-06-24,Wednesday,Chicken wrap,meat,8.0,62
+2026-06-24,Wednesday,Beef burger,meat,9.5,44
+2026-06-24,Wednesday,Salmon with rice,fish,11.0,30
+2026-06-25,Thursday,Chickpea curry,vegan,7.5,63
+2026-06-25,Thursday,Lentil soup,vegan,5.0,36
+2026-06-25,Thursday,Falafel bowl,vegan,8.0,51
+2026-06-25,Thursday,Vegetable lasagna,vegetarian,8.5,35
+2026-06-25,Thursday,Mushroom risotto,vegetarian,9.0,23
+2026-06-25,Thursday,Chicken wrap,meat,8.0,41
+2026-06-25,Thursday,Beef burger,meat,9.5,29
+2026-06-25,Thursday,Salmon with rice,fish,11.0,19
+2026-06-26,Friday,Chickpea curry,vegan,7.5,33
+2026-06-26,Friday,Lentil soup,vegan,5.0,28
+2026-06-26,Friday,Falafel bowl,vegan,8.0,29
+2026-06-26,Friday,Vegetable lasagna,vegetarian,8.5,38
+2026-06-26,Friday,Mushroom risotto,vegetarian,9.0,28
+2026-06-26,Friday,Chicken wrap,meat,8.0,35
+2026-06-26,Friday,Beef burger,meat,9.5,42
+2026-06-26,Friday,Salmon with rice,fish,11.0,37
+2026-06-29,Monday,Chickpea curry,vegan,7.5,61
+2026-06-29,Monday,Lentil soup,vegan,5.0,23
+2026-06-29,Monday,Falafel bowl,vegan,8.0,44
+2026-06-29,Monday,Vegetable lasagna,vegetarian,8.5,32
+2026-06-29,Monday,Mushroom risotto,vegetarian,9.0,27
+2026-06-29,Monday,Chicken wrap,meat,8.0,37
+2026-06-29,Monday,Beef burger,meat,9.5,39
+2026-06-29,Monday,Salmon with rice,fish,11.0,19
+2026-06-30,Tuesday,Chickpea curry,vegan,7.5,56
+2026-06-30,Tuesday,Lentil soup,vegan,5.0,33
+2026-06-30,Tuesday,Falafel bowl,vegan,8.0,33
+2026-06-30,Tuesday,Vegetable lasagna,vegetarian,8.5,30
+2026-06-30,Tuesday,Mushroom risotto,vegetarian,9.0,36
+2026-06-30,Tuesday,Chicken wrap,meat,8.0,52
+2026-06-30,Tuesday,Beef burger,meat,9.5,41
+2026-06-30,Tuesday,Salmon with rice,fish,11.0,29
