@@ -114,7 +114,7 @@ def numbered(chunks: Sequence[Chunk]) -> str:
 
 
 class Relevance(BaseModel):
-    relevant: bool = Field(description="true if the excerpts contain what the question asks")
+    relevant: bool = Field(description="true if the excerpts answer the question or a part of it")
 
 
 class Verdict(BaseModel):
@@ -123,8 +123,10 @@ class Verdict(BaseModel):
 
 
 RELEVANCE_PROMPT = (
-    "Question: {question}\n\nExcerpts from the user's documents:\n{excerpts}\n\nDo these excerpts "
-    "contain the information needed to answer the question, fully or in part?"
+    "Question: {question}\n\nExcerpts from the user's documents:\n{excerpts}\n\nDo the excerpts "
+    "help to answer the question? Answer true if they give at least one useful fact for it, even "
+    "if the answer is not complete or only covers one part of the question. Answer false only if "
+    "nothing in them helps."
 )
 RESEARCH_PROMPT = (
     "Answer the question with the excerpts below only. After each statement, cite the excerpt "
@@ -134,7 +136,8 @@ RESEARCH_PROMPT = (
 )
 VERIFY_PROMPT = (
     "Check the answer against the excerpts. A statement is supported only if an excerpt says it. "
-    "List every statement that is not supported or is wrong.\n\nQuestion: {question}\n\n"
+    "List every statement that is not supported or is wrong. A sentence that says the excerpts do "
+    "not cover something is not a problem when it is true.\n\nQuestion: {question}\n\n"
     "Excerpts:\n{excerpts}\n\nAnswer:\n{answer}"
 )
 
