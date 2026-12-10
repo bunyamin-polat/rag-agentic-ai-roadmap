@@ -21,7 +21,7 @@ Everything runs on your computer with Ollama.
 | # | Type | Topic | Status |
 | --- | --- | --- | --- |
 | 1 | Notebook | [Workflow patterns](01_workflow_patterns.ipynb): a chain with a gate, a router, parallel reviewers, an orchestrator with workers | ✅ Ready |
-| 2 | Notebook | CrewAI: agents, tasks, crews, tools, structured output | 🔜 Coming soon |
+| 2 | Notebook | [CrewAI](02_crewai.ipynb): an analyst and a planner plan a week of canteen menus; a code check, a guardrail, and the cost against one call | ✅ Ready |
 | 3 | Notebook | BeeAI: agents, tools, memory, workflows; the three ways compared | 🔜 Coming soon |
 | – | Project | Canteen menu planner: a crew plans a week of menus, checks them, and writes the shopping list (Gradio) | 🔜 Coming soon |
 
@@ -38,9 +38,10 @@ Open a notebook and select the `.venv` Python kernel.
 
 ## Sample data
 
-The examples use Brightleaf, the made-up company from the earlier stages: its service desk
-requests, an event announcement, and the employee handbook from
-[Stage 2](../02-rag-fundamentals/data/handbook.md).
+The examples use Brightleaf, the made-up company from the earlier stages. Notebook 1 uses its
+service desk requests, an event announcement, and the employee handbook from
+[Stage 2](../02-rag-fundamentals/data/handbook.md). Notebook 2 uses the canteen sales table
+from [Stage 6](../06-ai-agents/data/canteen_sales.csv).
 
 ## Key terms
 
@@ -57,6 +58,18 @@ The notebook in brackets is where each term is explained in detail.
 | **Orchestrator-worker** | A model splits a task into subtasks at run time, a worker handles each one, and a last step joins the results. (NB 1) |
 | **Send** | LangGraph's way to start one node run per item, such as one worker per planned subtask. (NB 1) |
 | **Evaluator-optimizer** | One model writes, another checks, in a loop; Stage 7's reflection. (NB 1) |
+
+### CrewAI
+
+| Term | Meaning |
+| --- | --- |
+| **Agent (CrewAI)** | A model with a role, a goal, a backstory, and tools. CrewAI writes them into the agent's prompt. (NB 2) |
+| **Task** | A piece of work for one agent: a description of what to do and the expected output. (NB 2) |
+| **Crew** | A team of agents and a list of tasks. With `Process.sequential`, the tasks run in order. (NB 2) |
+| **Context (CrewAI)** | The earlier tasks whose results a task receives, such as the analyst's report for the planner. (NB 2) |
+| **Guardrail (CrewAI)** | A function that checks a task's result and sends feedback, so the agent tries again. (NB 2) |
+| **Event (CrewAI)** | A message that CrewAI sends while a crew runs, such as "a model call is done". (NB 2) |
+| **Telemetry** | Usage data that a library sends to its makers. CrewAI sends it by default; three environment variables turn it off. (NB 2) |
 
 ## Next
 
