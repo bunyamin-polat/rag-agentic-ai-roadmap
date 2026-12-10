@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="How the SQL agent works: a question in plain English goes to gpt-oss, which calls three tools in a loop: list_tables, describe_table, and run_query. run_query accepts a single SELECT only and opens the database read-only. The agent answers from the results and shows the SQL it used.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 15px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text x="20" y="32" class="title">How the SQL agent works</text>
+
+  <rect x="20" y="62" width="152" height="168" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="34" y="86" class="tag" style="fill:#57606a">1 · YOU</text>
+  <text x="34" y="110" class="bold">A question</text>
+  <text x="34" y="134" class="small">In plain English, such</text>
+  <text x="34" y="152" class="small">as "Which team has</text>
+  <text x="34" y="170" class="small">the most active</text>
+  <text x="34" y="188" class="small">projects?"</text>
+
+  <line x1="175" y1="146" x2="195" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="62" width="152" height="168" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="214" y="86" class="tag" style="fill:#655A96">2 · AGENT</text>
+  <text x="214" y="110" class="bold">gpt-oss:20b</text>
+  <text x="214" y="134" class="small">Looks at the tables,</text>
+  <text x="214" y="152" class="small">writes SQL, reads</text>
+  <text x="214" y="170" class="small">the result, and tries</text>
+  <text x="214" y="188" class="small">again if needed (up</text>
+  <text x="214" y="206" class="small">to 12 model calls).</text>
+
+  <path d="M355,128 L375,128" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M378,166 L358,166" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="380" y="62" width="152" height="168" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="394" y="86" class="tag" style="fill:#3B5E96">3 · TOOLS</text>
+  <text x="394" y="110" class="bold">Three tools</text>
+  <text x="394" y="134" class="small">list_tables</text>
+  <text x="394" y="152" class="small">describe_table</text>
+  <text x="394" y="170" class="small">run_query: one</text>
+  <text x="394" y="188" class="small">SELECT, at most</text>
+  <text x="394" y="206" class="small">50 rows</text>
+
+  <line x1="535" y1="146" x2="555" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="560" y="62" width="152" height="168" rx="12" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
+  <text x="574" y="86" class="tag" style="fill:#B0643A">4 · DATABASE</text>
+  <text x="574" y="110" class="bold">Read-only</text>
+  <text x="574" y="134" class="small">SQLite opens the file</text>
+  <text x="574" y="152" class="small">in read-only mode, so</text>
+  <text x="574" y="170" class="small">even a query that</text>
+  <text x="574" y="188" class="small">passes the first check</text>
+  <text x="574" y="206" class="small">cannot write.</text>
+
+  <rect x="740" y="62" width="140" height="168" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="754" y="86" class="tag" style="fill:#3D7F4C">5 · ANSWER</text>
+  <text x="754" y="110" class="bold">Text + SQL</text>
+  <text x="754" y="134" class="small">The answer, and a</text>
+  <text x="754" y="152" class="small">closed box with the</text>
+  <text x="754" y="170" class="small">queries it ran.</text>
+
+  <path d="M276,233 L276,256 L810,256 L810,233" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="470" y="250" class="small">when the model asks for no more tools</text>
+  <text x="20" y="288" class="small">Errors (a wrong column, a refused query) go back to the model as text, so it can fix its SQL.</text>
+</svg>
