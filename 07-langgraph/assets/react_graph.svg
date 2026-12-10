@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="ReAct as a graph: START leads to the agent node, which calls the model with the tools bound. A conditional edge goes to the tools node when the model asks for tool calls, and to END when it answers in text. The tools node always leads back to the agent. Section 5 adds an approve node between agent and tools.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .bold { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text x="20" y="32" class="title">ReAct as a graph</text>
+
+  <rect x="20" y="110" width="70" height="40" rx="20" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="55" y="135" class="bold" text-anchor="middle">START</text>
+  <line x1="92" y1="130" x2="152" y2="130" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="156" y="96" width="180" height="68" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="246" y="122" class="bold" text-anchor="middle">agent</text>
+  <text x="246" y="142" class="small" text-anchor="middle">model with the tools: reason</text>
+
+  <path d="M338,118 L570,118" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="380" y="108" class="small">tool calls: act</text>
+
+  <rect x="574" y="96" width="180" height="68" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="664" y="122" class="bold" text-anchor="middle">tools</text>
+  <text x="664" y="142" class="small" text-anchor="middle">ToolNode: run every call</text>
+
+  <path d="M664,166 L664,196 L246,196 L246,168" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="380" y="214" class="small">tool messages go back: observe</text>
+
+  <path d="M200,166 L200,238 L130,238" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="212" y="234" class="small">text answer</text>
+  <rect x="50" y="218" width="76" height="40" rx="20" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="88" y="243" class="bold" text-anchor="middle">END</text>
+
+  <rect x="400" y="132" width="130" height="34" rx="8" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="465" y="154" class="small" text-anchor="middle">approve (section 5)</text>
+
+  <text x="20" y="288" class="small">create_agent() builds the same graph, with the nodes named model and tools. Your own graph can add steps, such as an approval.</text>
+</svg>
