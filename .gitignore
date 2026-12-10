@@ -23,3 +23,6 @@ chroma_db/
 .DS_Store
 .vscode/
 .idea/
+
+# Notes that the Brightleaf assistant writes
+09-mcp/brightleaf-mcp/notes/
