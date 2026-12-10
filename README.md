@@ -17,7 +17,7 @@ small project.
 | [3. Vector Databases](03-vector-databases/) | similarity measures, ChromaDB, FAISS, fast search indexes | food recommender, semantic search | ✅ Ready |
 | [4. Advanced Retrieval](04-advanced-retrieval/) | better retrievers, hybrid search, reranking, measuring retrieval quality | YouTube Q&A | ✅ Ready |
 | [5. Multimodal](05-multimodal/) | speech to text, text to speech, vision models, image generation, multimodal embeddings | meeting assistant, image Q&A, style finder | ✅ Ready |
-| [6. AI Agents](06-ai-agents/) | tool calling, the agent loop, agents that query data and draw charts | SQL agent, chart agent | 🚧 In progress |
+| [6. AI Agents](06-ai-agents/) | tool calling, the agent loop, agents that query data and draw charts | SQL agent, chart agent | ✅ Ready |
 | 7. LangGraph | stateful workflows, reflection, ReAct agents | – | 🔜 Planned |
 | 8. Multi-Agent Systems | prompt chaining, orchestrator and workers, CrewAI, AutoGen, BeeAI | – | 🔜 Planned |
 | 9. MCP | Model Context Protocol: servers, clients, transports, security | – | 🔜 Planned |

@@ -83,6 +83,13 @@ The notebook in brackets is where each term is explained in detail.
 | **Code tool** | A tool that runs code the model writes. Flexible, but the code can be wrong without an error, and it can do harm. (NB 3) |
 | **Sandbox** | A closed place to run untrusted code, without access to your files, network, or secrets, such as a separate container. A restricted `exec()` is not one. (NB 3) |
 
+### Projects
+
+| Term | Meaning |
+| --- | --- |
+| **Read-only mode** | Opening a database so that no query can change it; SQLite does it with `mode=ro`. A second guard next to the check for `SELECT`. (SQL agent) |
+| **Calendar order** | Months and weekdays sorted as in a calendar, not by name or by size. (chart agent) |
+
 ## Next
 
 ➡️ Stage 7 — LangGraph (coming soon): agents as graphs with state, reflection, and ReAct.
