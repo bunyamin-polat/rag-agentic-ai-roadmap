@@ -1,0 +1,75 @@
+# Stage 9 — MCP
+
+In Stage 6, every tool was a function inside the agent's own program. The **Model Context
+Protocol (MCP)** moves tools into separate programs, called servers. Any app that speaks MCP
+can then use them: your agent, a chat app, or an editor. This stage builds MCP servers,
+connects agents to them, and looks at the security risks that come with tools from other
+programs.
+
+Everything runs on your computer with Ollama.
+
+![Stage 9 path](assets/stage_map.svg)
+
+## What you will learn
+
+- **MCP basics**: hosts, clients, and servers; tools, resources, and prompts; the JSON-RPC
+  messages; a server with FastMCP.
+- **MCP and agents**: MCP tools in a LangGraph agent, several servers at once, and the HTTP
+  transport.
+- **MCP security**: permissions, approval by a person, prompt injection through tools, and
+  least privilege.
+
+## Contents
+
+| # | Type | Topic | Status |
+| --- | --- | --- | --- |
+| 1 | Notebook | [MCP basics](01_mcp_basics.ipynb): a handbook server, the messages on the wire, the Python client, and a model that calls an MCP tool | ✅ Ready |
+| 2 | Notebook | MCP and agents: MCP tools in a LangGraph agent, several servers, streamable HTTP | 🔜 Coming soon |
+| 3 | Notebook | MCP security: permissions, approval, prompt injection, least privilege | 🔜 Coming soon |
+| – | Project | Brightleaf MCP server: handbook and canteen tools, and a chat agent that asks before it writes (Gradio) | 🔜 Coming soon |
+
+Start with [Stage 6](../06-ai-agents/) if tool calling is new to you.
+
+## Before you start
+
+```bash
+ollama pull gpt-oss:20b   # the model of this stage
+uv sync                   # run in the repo root
+```
+
+Open a notebook and select the `.venv` Python kernel.
+
+> 💡 This stage uses the official `mcp` package, version 1.30. CrewAI (Stage 8) needs an `mcp`
+> version below 2, and all stages share one environment.
+
+## Sample data
+
+The servers use Brightleaf, the made-up company from the earlier stages: the employee handbook
+from [Stage 2](../02-rag-fundamentals/data/handbook.md). The servers live in
+[`servers/`](servers/).
+
+## Key terms
+
+The notebook in brackets is where each term is explained in detail.
+
+### MCP basics
+
+| Term | Meaning |
+| --- | --- |
+| **MCP (Model Context Protocol)** | An open protocol that lets apps with a model use tools and data from other programs. (NB 1) |
+| **Host** | The app with the model, such as an agent or a chat app. It runs one client per server. (NB 1) |
+| **Client (MCP)** | The part of the host that holds the connection to one server. (NB 1) |
+| **Server (MCP)** | A program that offers tools, resources, and prompts. (NB 1) |
+| **Tool (MCP)** | A function that the model can call, with a description and a JSON schema for its arguments. (NB 1) |
+| **Resource (MCP)** | Data that the app can read by a URI, such as `handbook://sections/vacation`. (NB 1) |
+| **Resource template** | A resource URI with a placeholder, such as `handbook://sections/{slug}`. (NB 1) |
+| **Prompt (MCP)** | A ready-made prompt with arguments, which a user can pick in an app. (NB 1) |
+| **Transport** | How the messages travel: **stdio** (a subprocess) or **streamable HTTP** (a URL). (NB 1) |
+| **JSON-RPC** | A format for requests and replies in JSON, with a method, parameters, and an id. MCP uses it. (NB 1) |
+| **Notification** | A JSON-RPC message without an id. It gets no reply. (NB 1) |
+| **FastMCP** | The part of the `mcp` package that turns Python functions into tools, resources, and prompts. (NB 1) |
+
+## Next
+
+➡️ Stage 10 — Capstone (coming soon): one app that combines structured output, multimodal RAG,
+agents, and MCP.

@@ -98,4 +98,4 @@ The notebook in brackets is where each term is explained in detail.
 
 ## Next
 
-➡️ Stage 9 — MCP (coming soon): connecting agents to tools through the Model Context Protocol.
+➡️ [Stage 9 — MCP](../09-mcp/): connecting agents to tools through the Model Context Protocol.

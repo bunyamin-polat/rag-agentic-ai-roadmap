@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-label="MCP overview: a host app holds the model and one MCP client per server. Client 1 talks to the handbook server over stdio, with JSON-RPC messages. Client 2 talks to a canteen server over streamable HTTP. Each server offers tools, resources, and prompts. The model never talks to a server; the host passes the tool calls on.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+    .bold { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="340" fill="#ffffff"/>
+  <text x="20" y="32" class="title">MCP: one host, one client per server</text>
+
+  <rect x="20" y="56" width="320" height="236" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="36" y="80" class="tag" style="fill:#57606a">HOST: YOUR APP OR AGENT</text>
+
+  <rect x="40" y="94" width="280" height="56" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="180" y="117" class="bold" text-anchor="middle">model</text>
+  <text x="180" y="137" class="small" text-anchor="middle">picks tools and writes the answer</text>
+
+  <rect x="40" y="168" width="280" height="48" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="180" y="197" class="bold" text-anchor="middle">MCP client 1</text>
+
+  <rect x="40" y="228" width="280" height="48" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="180" y="257" class="bold" text-anchor="middle">MCP client 2</text>
+
+  <line x1="322" y1="192" x2="556" y2="192" stroke="#57606a" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="439" y="182" class="small" text-anchor="middle">stdio: a subprocess</text>
+  <text x="439" y="208" class="small" text-anchor="middle">JSON-RPC messages</text>
+
+  <line x1="322" y1="252" x2="556" y2="252" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="439" y="242" class="small" text-anchor="middle">streamable HTTP: a URL</text>
+  <text x="439" y="268" class="small" text-anchor="middle">(Notebook 2)</text>
+
+  <rect x="560" y="166" width="320" height="52" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="720" y="187" class="bold" text-anchor="middle">handbook server</text>
+  <text x="720" y="206" class="small" text-anchor="middle">tools, resources, prompts</text>
+
+  <rect x="560" y="226" width="320" height="52" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="720" y="247" class="bold" text-anchor="middle">canteen server</text>
+  <text x="720" y="266" class="small" text-anchor="middle">tools, resources, prompts</text>
+
+  <text x="560" y="80" class="tag" style="fill:#2F7A45">SERVERS: SEPARATE PROGRAMS</text>
+  <text x="560" y="104" class="small">A server offers tools (the model calls them),</text>
+  <text x="560" y="122" class="small">resources (the app reads them), and prompts</text>
+  <text x="560" y="140" class="small">(the user picks them).</text>
+
+  <text x="20" y="324" class="small">Each client talks to one server. The model never talks to a server: the host passes each tool call on.</text>
+</svg>
