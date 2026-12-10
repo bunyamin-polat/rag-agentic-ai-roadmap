@@ -121,4 +121,6 @@ asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
     # Raised inside LlamaIndex, not in our code.
     "ignore:There is no current event loop:DeprecationWarning",
+    # Raised inside CrewAI (its own deprecated fields), not in our code.
+    "ignore::DeprecationWarning:crewai",
 ]
