@@ -2,8 +2,9 @@
 
 One agent with good tools is often enough. Before you build a team of agents, check whether a
 simple pattern does the job: a chain of steps, a router, parallel branches, or an orchestrator
-with workers. Then this stage builds teams of agents with two frameworks: **CrewAI**, where
-agents with roles work through a list of tasks, and **BeeAI**.
+with workers. Then this stage builds teams of agents in three frameworks: **CrewAI**, where
+agents with roles work through a list of tasks; **BeeAI**, where agents follow rules for their
+tools; and **LangGraph**, with a supervisor that calls other agents.
 
 Everything runs on your computer with Ollama.
 
@@ -15,7 +16,9 @@ Everything runs on your computer with Ollama.
   built with LangGraph.
 - **CrewAI**: agents with roles and goals, tasks, and a crew that runs them.
 - **BeeAI**: agents with tools and memory, rules for tools, approval by a person, and
-  handoffs between agents; and how the three ways compare.
+  handoffs between agents.
+- **A supervisor in LangGraph**: agents as tools for another agent, a graph that plans first,
+  and how the three frameworks compare on one task.
 
 ## Contents
 
@@ -24,6 +27,7 @@ Everything runs on your computer with Ollama.
 | 1 | Notebook | [Workflow patterns](01_workflow_patterns.ipynb): a chain with a gate, a router, parallel reviewers, an orchestrator with workers | ✅ Ready |
 | 2 | Notebook | [CrewAI](02_crewai.ipynb): an analyst and a planner plan a week of canteen menus; a code check, a guardrail, and the cost against one call | ✅ Ready |
 | 3 | Notebook | [BeeAI](03_beeai.ipynb): an agent with tools and memory, rules for tools, a person's approval, handoffs; the three ways compared | ✅ Ready |
+| 4 | Notebook | [A supervisor in LangGraph](04_langgraph_supervisor.ipynb): the BeeAI team rebuilt as a supervisor and as a graph that plans first; the three frameworks on one question | ✅ Ready |
 | – | Project | [Canteen menu planner](menu-planner/): a crew plans a week of menus, code checks them and writes the shopping list (Gradio) | ✅ Ready |
 
 Start with [Stage 7](../07-langgraph/) if LangGraph is new to you.
@@ -42,7 +46,7 @@ Open a notebook and select the `.venv` Python kernel.
 The examples use Brightleaf, the made-up company from the earlier stages. Notebook 1 uses its
 service desk requests, an event announcement, and the employee handbook from
 [Stage 2](../02-rag-fundamentals/data/handbook.md). Notebook 2 uses the canteen sales table
-from [Stage 6](../06-ai-agents/data/canteen_sales.csv), and Notebook 3 uses both.
+from [Stage 6](../06-ai-agents/data/canteen_sales.csv), and Notebooks 3 and 4 use both.
 
 ## Key terms
 
@@ -83,6 +87,14 @@ The notebook in brackets is where each term is explained in detail.
 | **Requirement (BeeAI)** | A rule that decides which tools the agent may use at each step, such as "order only after reading the sales". (NB 3) |
 | **AskPermissionRequirement** | A requirement that asks a person before a tool runs. A "no" stops the tool. (NB 3) |
 | **Handoff** | One agent passes a task to another agent and uses its answer. `HandoffTool` turns an agent into a tool. (NB 3) |
+
+### LangGraph supervisor
+
+| Term | Meaning |
+| --- | --- |
+| **Subagent** | An agent that another agent calls like a tool. The caller sees only its final answer. (NB 4) |
+| **Supervisor** | An agent whose tools are other agents. It splits the work and writes the final answer. (NB 4) |
+| **Callback (LangChain)** | An object whose methods LangChain calls at events, such as the start of every model call. (NB 4) |
 
 ## Next
 
