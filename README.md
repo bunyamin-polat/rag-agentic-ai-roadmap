@@ -18,7 +18,7 @@ small project.
 | [4. Advanced Retrieval](04-advanced-retrieval/) | better retrievers, hybrid search, reranking, measuring retrieval quality | YouTube Q&A | ✅ Ready |
 | [5. Multimodal](05-multimodal/) | speech to text, text to speech, vision models, image generation, multimodal embeddings | meeting assistant, image Q&A, style finder | ✅ Ready |
 | [6. AI Agents](06-ai-agents/) | tool calling, the agent loop, agents that query data and draw charts | SQL agent, chart agent | ✅ Ready |
-| [7. LangGraph](07-langgraph/) | stateful workflows, reflection, ReAct agents | DocChat | 🚧 In progress |
+| [7. LangGraph](07-langgraph/) | stateful workflows, reflection, ReAct agents | DocChat | ✅ Ready |
 | 8. Multi-Agent Systems | prompt chaining, orchestrator and workers, CrewAI, AutoGen, BeeAI | – | 🔜 Planned |
 | 9. MCP | Model Context Protocol: servers, clients, transports, security | – | 🔜 Planned |
 | 10. Capstone | one app that combines structured output, multimodal RAG, agents, and MCP | – | 🔜 Planned |
