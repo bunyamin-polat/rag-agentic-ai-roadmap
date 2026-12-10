@@ -96,7 +96,8 @@ class Index:
     def search(self, query: str, k: int = 4, candidates: int = 10) -> list[Chunk]:
         vector = np.array(self.embed([query])[0])
         by_vector = np.argsort(-(self.vectors @ (vector / np.linalg.norm(vector))))[:candidates]
-        by_words = np.argsort(-self.bm25.scores(query))[:candidates]
+        scores = self.bm25.scores(query)
+        by_words = [i for i in np.argsort(-scores)[:candidates] if scores[i] > 0]  # a match only
         fused: dict[int, float] = {}
         for ranking in (by_vector, by_words):
             for rank, i in enumerate(ranking):  # reciprocal rank fusion, k = 60
