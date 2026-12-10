@@ -9,7 +9,9 @@ Or over HTTP, at http://127.0.0.1:8001/mcp:
     uv run python 09-mcp/servers/handbook_server.py --http
 """
 
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
@@ -28,6 +30,15 @@ def load_sections() -> dict[str, tuple[str, str]]:
 
 
 SECTIONS = load_sections()
+# Words that say nothing about a topic. Short words such as "in" or "of" are skipped too.
+COMMON = {"the", "and", "for", "are", "can", "how", "what", "when", "does", "with", "you", "your"}
+
+
+def words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+WORD_COUNTS = {slug: Counter(words(text)) for slug, (_, text) in SECTIONS.items()}
 
 mcp = FastMCP("brightleaf-handbook", host="127.0.0.1", port=8001, log_level="WARNING")
 
@@ -35,11 +46,8 @@ mcp = FastMCP("brightleaf-handbook", host="127.0.0.1", port=8001, log_level="WAR
 @mcp.tool()
 def search_handbook(query: str) -> str:
     """Return the two handbook sections that best match a short topic query, like "overtime"."""
-    words = set(query.lower().split())
-    scores = {
-        slug: sum(text.lower().count(word) for word in words)
-        for slug, (_, text) in SECTIONS.items()
-    }
+    asked = {w for w in words(query) if len(w) > 2 and w not in COMMON}
+    scores = {slug: sum(counts[w] for w in asked) for slug, counts in WORD_COUNTS.items()}
     ranked = sorted(scores, key=lambda slug: scores[slug], reverse=True)
     best = [slug for slug in ranked if scores[slug]][:2]
     if not best:
