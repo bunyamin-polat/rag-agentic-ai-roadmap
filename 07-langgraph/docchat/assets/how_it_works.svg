@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-label="How DocChat works: retrieve finds chunks with hybrid search. check_relevance asks the model whether the chunks cover the question; if not, the run ends with one fixed sentence. research writes an answer with citations. verify checks every statement against the chunks; unsupported statements go back to research once as feedback. Then the run ends with the answer, its sources, and the verification.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .bold { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="320" fill="#ffffff"/>
+  <text x="20" y="32" class="title">How DocChat works</text>
+
+  <rect x="20" y="96" width="150" height="68" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="95" y="122" class="bold" text-anchor="middle">retrieve</text>
+  <text x="95" y="142" class="small" text-anchor="middle">code: vector + BM25</text>
+  <line x1="172" y1="130" x2="202" y2="130" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="206" y="96" width="170" height="68" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="291" y="122" class="bold" text-anchor="middle">check_relevance</text>
+  <text x="291" y="142" class="small" text-anchor="middle">model: covered at all?</text>
+
+  <path d="M291,94 L291,62 L780,62 L780,96" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="420" y="54" class="small">not covered: "The documents do not cover this question."</text>
+
+  <line x1="378" y1="130" x2="418" y2="130" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="398" y="118" class="small" text-anchor="middle">yes</text>
+
+  <rect x="422" y="96" width="150" height="68" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="497" y="122" class="bold" text-anchor="middle">research</text>
+  <text x="497" y="142" class="small" text-anchor="middle">model: cited answer</text>
+  <line x1="574" y1="130" x2="604" y2="130" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="608" y="96" width="130" height="68" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="673" y="122" class="bold" text-anchor="middle">verify</text>
+  <text x="673" y="142" class="small" text-anchor="middle">model: supported?</text>
+
+  <line x1="740" y1="130" x2="756" y2="130" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <rect x="760" y="96" width="120" height="68" rx="20" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="820" y="122" class="bold" text-anchor="middle">END</text>
+  <text x="820" y="142" class="small" text-anchor="middle">answer + boxes</text>
+
+  <path d="M673,166 L673,206 L497,206 L497,168" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="510" y="226" class="small">problems found, first draft only: the problems go back as feedback</text>
+
+  <text x="20" y="276" class="small">The three model steps are plain functions given to the graph, so the tests run every path with fakes.</text>
+  <text x="20" y="296" class="small">The run ends after the second draft at the latest (a round limit), with the verification shown either way.</text>
+</svg>

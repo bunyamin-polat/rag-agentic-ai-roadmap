@@ -25,7 +25,7 @@ Everything runs on your computer with Ollama.
 | 1 | Notebook | [LangGraph basics](01_langgraph_basics.ipynb): a vacation request workflow with branches, a log, a checkpointer, and a manager's approval | ✅ Ready |
 | 2 | Notebook | [Reflection](02_reflection.ipynb): a model critic and a code critic on house-style rules; reflexion with a search over the handbook | ✅ Ready |
 | 3 | Notebook | [ReAct as a graph](03_react.ipynb): the agent loop by hand, `create_agent`, the recursion limit, an approval step | ✅ Ready |
-| – | Project | DocChat: questions about your documents, with relevance check, research, and verification (Gradio) | 🔜 Coming soon |
+| – | Project | [DocChat](docchat/): questions about your documents, with relevance check, research, and verification (Gradio) | ✅ Ready |
 
 Start with [Stage 6](../06-ai-agents/) if tools and agents are new to you.
 
