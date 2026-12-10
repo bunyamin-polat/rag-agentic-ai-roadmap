@@ -40,8 +40,11 @@ def load(paths: list[str] | None):
     """Read and index the files. Returns the key of the set (kept in the page) and a status."""
     if not paths:
         return None, ""
-    key = hashlib.sha256("".join(sorted(map(str, paths))).encode()).hexdigest()[:16]
     try:
+        digest = hashlib.sha256()
+        for path in sorted(map(str, paths)):  # the key follows the content, not the file name
+            digest.update(Path(path).read_bytes())
+        key = digest.hexdigest()[:16]
         chunks = load_chunks(paths)
         if key not in graphs:
             graphs[key] = build_graph(Index(chunks, default_embed), steps())

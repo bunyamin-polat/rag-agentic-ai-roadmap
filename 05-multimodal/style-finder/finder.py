@@ -153,10 +153,16 @@ def answer_messages(
     return [{"role": "system", "content": system}, user]
 
 
-def cache_file(folder: Path, catalog: Path, model: str) -> Path:
-    """A cache file name from the model name and a fingerprint of the catalog file."""
-    fingerprint = hashlib.sha256(catalog.read_bytes()).hexdigest()[:12]
-    return folder / f"{re.sub(r'[^A-Za-z0-9.-]+', '-', model)}-{fingerprint}.npy"
+def cache_file(folder: Path, photos: Sequence[Path], model: str) -> Path:
+    """A cache file name from the model name and a fingerprint of the photos, in order.
+
+    The vectors come from the photos only, so a new price keeps the cache, and a new photo
+    under the same name makes a new one.
+    """
+    digest = hashlib.sha256()
+    for photo in photos:
+        digest.update(photo.name.encode() + photo.read_bytes())
+    return folder / f"{re.sub(r'[^A-Za-z0-9.-]+', '-', model)}-{digest.hexdigest()[:12]}.npy"
 
 
 Embed = Callable[[Sequence], list[list[float]]]
@@ -197,7 +203,8 @@ class StyleFinder:
             return self._vectors
         path = None
         if self.cache:
-            path = cache_file(self.cache, self.catalog / "items.csv", self.embed_model)
+            photos = [product.image for product in self.products]
+            path = cache_file(self.cache, photos, self.embed_model)
         if path and path.exists():
             vectors = np.load(path)
         else:

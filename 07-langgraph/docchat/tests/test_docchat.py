@@ -49,6 +49,19 @@ def test_hybrid_search_finds_the_right_section(index):
     assert len(index.search("vacation days", k=3)) == 3
 
 
+def test_chunks_without_a_matching_word_get_no_keyword_rank():
+    """With no word in common, BM25 scores every chunk 0: the vector ranking alone decides."""
+    chunks = [Chunk(f"text number {i}", "notes.md") for i in range(12)]
+
+    def one_hot(texts):  # each chunk its own direction; the query points at the last chunk
+        return [
+            [1.0 if j == (11 if t == "zebra" else i) else 0.0 for j in range(12)]
+            for i, t in enumerate(texts)
+        ]
+
+    assert Index(chunks, one_hot).search("zebra", k=1) == [chunks[11]]
+
+
 def test_an_empty_index_is_refused():
     with pytest.raises(ValueError, match="no chunks"):
         Index([], fake_embed)

@@ -32,20 +32,23 @@ every path of the graph runs without Ollama.
 
 ## How it does
 
-On the Brightleaf documents, we asked seven questions:
+On the Brightleaf documents, we asked seven questions, each of them twice:
 
 - four that the documents answer (vacation days, the meal allowance abroad, work from another
   country, the help desk number),
 - two that they do not cover (the company's revenue, the capital of France),
 - one that mixes both (vacation days and the share price).
 
-All seven came out right. The four answers had the right numbers with citations and passed the
-verification in the first draft. The two questions out of scope ended after the relevance check,
-in under 2 seconds. The mixed question got the vacation days and a note that the share price
-is not in the documents. An answered question took 5 to 8 seconds on our machine.
+Six of the seven came out right in both runs. The three clear answers had the right numbers
+with citations and passed the verification in the first draft. The two questions out of scope
+ended after the relevance check, in under 2 seconds. The mixed question got the vacation days
+and a note that the share price is not in the documents. An answered question took 3 to 8
+seconds on our machine.
 
-The verifier found no problems in these runs, so the feedback path did not run with the real
-model. The tests check that path with scripted steps.
+The help desk question is a border case. The documents give only an extension, 4400, not a
+full phone number. Once, the relevance check said that the documents do not cover the
+question. Once, the verifier sent the first draft back, and the second draft said that there
+is only the extension 4400. The tests check the feedback path with scripted steps as well.
 
 ## What made it work
 
@@ -55,6 +58,8 @@ model. The tests check that path with scripted steps.
 | An answer can mix supported and made-up statements. | A verification step after the answer, and one revision with the problems as feedback. |
 | A revision can make a draft worse (Notebook 2). | A round limit: at most two drafts. |
 | `gpt-oss` sometimes writes citations as 【1】. | The research step turns them into [1]. |
+| The relevance check refused a question when the documents covered only one part of it. | The check asks whether the excerpts give at least one useful fact, even for one part of the question. |
+| The verifier counted "the share price is not in the documents" as a problem. | The verify prompt says that a true sentence about a missing part is not a problem. |
 
 ## From the notebooks
 

@@ -193,7 +193,7 @@ def shopping_list(table: pd.DataFrame, recipes: pd.DataFrame) -> pd.DataFrame:
         if unit in ("g", "ml"):  # round up to 0.1 kg or 0.1 l
             amount, unit = f"{math.ceil(total / 100) / 10:g}", "kg" if unit == "g" else "l"
         else:
-            amount, unit = str(math.ceil(total)), "pieces"
+            amount, unit = str(math.ceil(total)), "pieces" if unit == "piece" else unit
         rows.append({"Ingredient": ingredient, "Amount": amount, "Unit": unit})
     return pd.DataFrame(rows)
 

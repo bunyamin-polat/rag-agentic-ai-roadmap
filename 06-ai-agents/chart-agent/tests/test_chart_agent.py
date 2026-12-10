@@ -73,6 +73,24 @@ def test_load_rejects_an_empty_file(tmp_path):
         load_table(empty)
 
 
+def test_load_rejects_a_table_without_a_column_to_group_by(tmp_path):
+    numbers = tmp_path / "numbers.csv"
+    numbers.write_text("a,b\n1,2\n3,4\n")
+    with pytest.raises(ChartError, match="text column"):
+        load_table(numbers)
+
+
+def test_a_pie_with_negative_numbers_is_an_error(tmp_path):
+    table = pd.DataFrame({"team": ["A", "B"], "change": [5.0, -3.0]})
+    session = ChartSession(table, folder=tmp_path)
+    _, make_chart = session.tools()
+
+    text = make_chart.invoke({"kind": "pie", "x": "team", "y": "change"})
+
+    assert text.startswith("Error: a pie chart needs")
+    assert session.charts == []
+
+
 def test_the_chart_schema_comes_from_the_table(table):
     describe_data, make_chart = ChartSession(table).tools()
     schema = make_chart.args

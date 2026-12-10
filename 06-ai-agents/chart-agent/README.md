@@ -90,6 +90,7 @@ The tests run without Ollama. They check:
 - month and weekday columns from a date, in calendar order,
 - the numbers behind a chart against pandas, with sum, mean, count, and filters,
 - half a filter, a filter value that does not exist, and an empty file,
+- a table without a text column to group by, and a pie chart with negative numbers,
 - the tool schema built from the table's columns,
 - the whole agent loop with a scripted model, with and without a chart,
 - the Gradio handlers: the sample data, a bad file, no data, and Ollama errors.

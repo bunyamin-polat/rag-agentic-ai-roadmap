@@ -125,6 +125,25 @@ def test_catalog_vectors_are_cached_by_model_and_catalog(catalog, tmp_path):
     assert len(embed.calls) == 2  # another model, another cache file
 
 
+def test_the_cache_follows_the_photos_not_the_prices(catalog, tmp_path):
+    embed = FakeEmbed()
+    cache = tmp_path / "cache"
+    assert StyleFinder(catalog, cache=cache, embed=embed).vectors.size
+
+    items = catalog / "items.csv"
+    lines = items.read_text(encoding="utf-8").splitlines()
+    first = lines[1].split(",")
+    first[5] = str(float(first[5]) + 10)  # a new price: the photos stay the same
+    items.write_text("\n".join([lines[0], ",".join(first), *lines[2:]]) + "\n", encoding="utf-8")
+    assert StyleFinder(catalog, cache=cache, embed=embed).vectors.size
+    assert len(embed.calls) == 1
+
+    photo = next((catalog / "images").iterdir())
+    Image.new("RGB", (64, 64), (12, 34, 56)).save(photo)  # a new photo under the same name
+    assert StyleFinder(catalog, cache=cache, embed=embed).vectors.size
+    assert len(embed.calls) == 2
+
+
 def test_find_embeds_the_photo_and_the_wish_in_one_call(catalog):
     embed = FakeEmbed()
     finder = StyleFinder(catalog, embed=embed)
