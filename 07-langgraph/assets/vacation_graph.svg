@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="The vacation request graph: START, read_request (the only model call), check_days, then a conditional edge: reject when the days are not covered, book when they are, and ask_manager for more than five days. ask_manager pauses with an interrupt and goes to book or reject. book and reject end the run.">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 18px; font-weight: 600; }
+    .bold { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12px; fill: #57606a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text x="20" y="32" class="title">The vacation request graph</text>
+
+  <rect x="20" y="130" width="70" height="40" rx="20" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="55" y="155" class="bold" text-anchor="middle">START</text>
+  <line x1="92" y1="150" x2="122" y2="150" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="126" y="118" width="150" height="64" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
+  <text x="201" y="144" class="bold" text-anchor="middle">read_request</text>
+  <text x="201" y="164" class="small" text-anchor="middle">model: name, days</text>
+  <line x1="278" y1="150" x2="308" y2="150" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="312" y="118" width="140" height="64" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
+  <text x="382" y="144" class="bold" text-anchor="middle">check_days</text>
+  <text x="382" y="164" class="small" text-anchor="middle">code: days left</text>
+
+  <!-- conditional edges from check_days -->
+  <g stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)">
+    <path d="M454,138 L560,66"/>
+    <path d="M454,150 L560,150"/>
+    <path d="M454,162 L560,240"/>
+  </g>
+  <text x="478" y="92" class="small">covered</text>
+  <text x="492" y="143" class="small">over 5 days</text>
+  <text x="470" y="222" class="small">not covered</text>
+
+  <rect x="564" y="38" width="130" height="52" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
+  <text x="629" y="62" class="bold" text-anchor="middle">book</text>
+  <text x="629" y="80" class="small" text-anchor="middle">code: subtract days</text>
+
+  <rect x="564" y="122" width="130" height="56" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
+  <text x="629" y="146" class="bold" text-anchor="middle">ask_manager</text>
+  <text x="629" y="166" class="small" text-anchor="middle">interrupt: wait</text>
+
+  <rect x="564" y="214" width="130" height="52" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="629" y="238" class="bold" text-anchor="middle">reject</text>
+  <text x="629" y="256" class="small" text-anchor="middle">code</text>
+
+  <!-- after the manager -->
+  <g stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)">
+    <path d="M610,122 L610,94"/>
+    <path d="M648,178 L648,210"/>
+  </g>
+  <text x="616" y="112" class="small">yes</text>
+  <text x="656" y="198" class="small">no</text>
+
+  <!-- to END -->
+  <g stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M696,64 L790,140"/>
+    <path d="M696,240 L790,166"/>
+  </g>
+  <rect x="794" y="130" width="76" height="40" rx="20" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
+  <text x="832" y="155" class="bold" text-anchor="middle">END</text>
+
+  <text x="20" y="300" class="small">Solid arrows always follow. Dashed arrows are conditional edges: a function looks at the state and picks one.</text>
+  <text x="20" y="318" class="small">Every node returns the fields it changes; the log field adds each node's line to the list.</text>
+</svg>
