@@ -85,3 +85,10 @@ uv run pytest 01-llm-foundations/message-analyzer   # tests for one project
 Run each project's tests with its own command, like the last line. The projects share file
 names such as `app.py`, so one pytest run cannot load two of them at once. CI does the same
 for every folder that has a `conftest.py`.
+
+## License
+
+The code, notebooks, and texts of this roadmap are under the [MIT License](LICENSE). Outside
+sources keep their own licenses: SQuAD (CC BY-SA 4.0), which Stages 3 and 4 download when you
+run them, and the video in the YouTube Q&A screenshot (CC BY, see its
+[README](04-advanced-retrieval/youtube-qa/README.md#credits)).
