@@ -1,4 +1,4 @@
-# Style finder
+# Style Finder
 
 **Stage 5 project.** Find clothes in a shop's catalog by photo, by words, or both: "this dress",
 "a scarf in the same color", "shoes for a wedding". A category and a price limit narrow the

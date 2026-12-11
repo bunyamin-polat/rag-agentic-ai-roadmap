@@ -23,8 +23,8 @@ finds the parts of your documents that match the question, and lets the model an
 | 1 | Notebook | [The RAG pipeline](01_rag_pipeline.ipynb): load, split, embed, store, retrieve, answer | ✅ Ready |
 | 2 | Notebook | [Loaders and chunking](02_loaders_and_chunking.ipynb): PDFs, web pages, chunk size and overlap | ✅ Ready |
 | 3 | Notebook | [Conversational RAG](03_conversational_rag.ipynb): follow-up questions, RAG as an agent tool | ✅ Ready |
-| – | Project | [PDF Q&A bot](pdf-qa-bot/): upload a PDF and chat about it, with sources (Gradio) | ✅ Ready |
-| – | Project | [Profile chat](profile-chat/): icebreakers and questions about a made-up profile (LlamaIndex) | ✅ Ready |
+| – | Project | [PDF Q&A Bot](pdf-qa-bot/): upload a PDF and chat about it, with sources (Gradio) | ✅ Ready |
+| – | Project | [Profile Chat](profile-chat/): icebreakers and questions about a made-up profile (LlamaIndex) | ✅ Ready |
 
 The projects bring two new tools. [Gradio](https://www.gradio.app) builds the web page around
 the Python code, and the project READMEs explain the few lines it needs. **LlamaIndex** is a

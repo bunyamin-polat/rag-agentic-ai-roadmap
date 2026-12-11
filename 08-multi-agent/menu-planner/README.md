@@ -1,4 +1,4 @@
-# Canteen menu planner
+# Canteen Menu Planner
 
 **Stage 8 project.** A CrewAI crew plans a week of lunch menus for Brightleaf's canteen from
 its sales data. You choose the house rules, and the crew picks a main dish and a vegan dish for

@@ -1,4 +1,4 @@
-# SQL agent
+# SQL Agent
 
 **Stage 6 project.** Ask questions in plain English about Brightleaf, a made-up company: its
 teams, people, projects, and vacations. An agent looks at the tables, writes SQL, runs it on a

@@ -1,4 +1,4 @@
-# Meeting assistant
+# Meeting Assistant
 
 **Stage 5 project.** Upload or record a meeting. The app writes down what was said, and then
 the minutes: a short summary, the decisions, the open questions, and who does what by when. You
