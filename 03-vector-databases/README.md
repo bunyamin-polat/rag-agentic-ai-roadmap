@@ -23,8 +23,8 @@ database stores and filters vectors, and how indexes keep the search fast as the
 | 1 | Notebook | [Similarity by hand](01_similarity_by_hand.ipynb): L2, dot product, cosine, a search in a few lines | ✅ Ready |
 | 2 | Notebook | [ChromaDB](02_chromadb_basics.ipynb): collections, metadata filters, saving to disk, RAG with filters | ✅ Ready |
 | 3 | Notebook | [FAISS and fast indexes](03_faiss_and_ann_indexes.ipynb): Flat, IVF, HNSW, LSH, speed vs. recall | ✅ Ready |
-| – | Project | [Food recommender](food-recommender/): search a canteen menu by meaning, with filters, similar dishes, and a chat (Gradio) | ✅ Ready |
-| – | Project | [Semantic search](semantic-search/): find the Wikipedia paragraph that answers a question, HNSW vs. Flat side by side (Gradio) | ✅ Ready |
+| – | Project | [Food Recommender](food-recommender/): search a canteen menu by meaning, with filters, similar dishes, and a chat (Gradio) | ✅ Ready |
+| – | Project | [Semantic Search](semantic-search/): find the Wikipedia paragraph that answers a question, HNSW vs. Flat side by side (Gradio) | ✅ Ready |
 
 Start with [Stage 2](../02-rag-fundamentals/) if embeddings and vector stores are new to you.
 

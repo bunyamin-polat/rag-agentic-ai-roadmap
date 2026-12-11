@@ -26,7 +26,7 @@ Everything runs on your computer with Ollama.
 | 1 | Notebook | [MCP basics](01_mcp_basics.ipynb): a handbook server, the messages on the wire, the Python client, and a model that calls an MCP tool | ✅ Ready |
 | 2 | Notebook | [MCP and agents](02_mcp_agents.ipynb): one agent with tools from two servers (stdio and HTTP), sessions, resources and prompts | ✅ Ready |
 | 3 | Notebook | [MCP security](03_mcp_security.ipynb): a note that injects instructions, a server that poisons a tool description, and the defenses that hold | ✅ Ready |
-| – | Project | [Brightleaf MCP server and assistant](brightleaf-mcp/): handbook and canteen tools, pinned tool descriptions, and a chat agent that asks before it writes (Gradio) | ✅ Ready |
+| – | Project | [Brightleaf MCP Server and Assistant](brightleaf-mcp/): handbook and canteen tools, pinned tool descriptions, and a chat agent that asks before it writes (Gradio) | ✅ Ready |
 
 Start with [Stage 6](../06-ai-agents/) if tool calling is new to you.
 
@@ -100,5 +100,5 @@ The notebook in brackets is where each term is explained in detail.
 
 ## Next
 
-➡️ Stage 10 — Capstone (coming soon): one app that combines structured output, multimodal RAG,
-agents, and MCP.
+This is the last stage of the roadmap. The [roadmap overview](../README.md) lists every stage
+and its projects.

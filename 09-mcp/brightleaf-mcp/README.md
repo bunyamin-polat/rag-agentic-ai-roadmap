@@ -1,4 +1,4 @@
-# Brightleaf MCP server and assistant
+# Brightleaf MCP Server and Assistant
 
 **Stage 9 project.** One MCP server offers Brightleaf's handbook, the canteen sales, and a
 portion forecast. A chat assistant uses it together with a notes server. The assistant uses

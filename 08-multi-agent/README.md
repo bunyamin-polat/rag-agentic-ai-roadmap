@@ -28,7 +28,7 @@ Everything runs on your computer with Ollama.
 | 2 | Notebook | [CrewAI](02_crewai.ipynb): an analyst and a planner plan a week of canteen menus; a code check, a guardrail, and the cost against one call | ✅ Ready |
 | 3 | Notebook | [BeeAI](03_beeai.ipynb): an agent with tools and memory, rules for tools, a person's approval, handoffs; the three ways compared | ✅ Ready |
 | 4 | Notebook | [A supervisor in LangGraph](04_langgraph_supervisor.ipynb): the BeeAI team rebuilt as a supervisor and as a graph that plans first; the three frameworks on one question | ✅ Ready |
-| – | Project | [Canteen menu planner](menu-planner/): a crew plans a week of menus, code checks them and writes the shopping list (Gradio) | ✅ Ready |
+| – | Project | [Canteen Menu Planner](menu-planner/): a crew plans a week of menus, code checks them and writes the shopping list (Gradio) | ✅ Ready |
 
 Start with [Stage 7](../07-langgraph/) if LangGraph is new to you.
 

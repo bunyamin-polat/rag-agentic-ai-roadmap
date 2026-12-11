@@ -1,4 +1,4 @@
-# Chart agent
+# Chart Agent
 
 **Stage 6 project.** Load a CSV file and ask for a chart in plain English: "How did the soup
 change from month to month?" An agent picks the chart type, the columns, and a filter, and fixed

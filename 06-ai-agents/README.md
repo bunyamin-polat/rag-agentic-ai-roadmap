@@ -25,8 +25,8 @@ Everything runs on your computer with Ollama.
 | 1 | Notebook | [Tool calling](01_tool_calling.ipynb): schemas, tool calls, the agent loop by hand, errors, LangChain tools | ✅ Ready |
 | 2 | Notebook | [Agents with LangChain](02_langchain_agents.ipynb): `create_agent`, typed arguments, a tool that changes data, crashes, limits, structured answers | ✅ Ready |
 | 3 | Notebook | [Data agents](03_data_agents.ipynb): fixed tools and a code tool on the same six questions, charts both ways, a restricted runner and its limits | ✅ Ready |
-| – | Project | [SQL agent](sql-agent/): questions in plain English about a made-up company database (Gradio) | ✅ Ready |
-| – | Project | [Chart agent](chart-agent/): ask for a chart of a CSV file (Gradio) | ✅ Ready |
+| – | Project | [SQL Agent](sql-agent/): questions in plain English about a made-up company database (Gradio) | ✅ Ready |
+| – | Project | [Chart Agent](chart-agent/): ask for a chart of a CSV file (Gradio) | ✅ Ready |
 
 Start with [Stage 1](../01-llm-foundations/) if chat models and prompts are new to you.
 

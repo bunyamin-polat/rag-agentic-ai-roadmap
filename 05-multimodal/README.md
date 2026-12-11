@@ -31,9 +31,9 @@ Everything runs on your computer: with Ollama, and image generation with Hugging
 | 2 | Notebook | [Vision](02_vision.ipynb): photos, image size, documents to data, chart values, counting, a bigger model | ✅ Ready |
 | 3 | Notebook | [Image generation](03_image_generation.ipynb): seed, steps, size, prompts, editing, checking with a vision model | ✅ Ready |
 | 4 | Notebook | [Multimodal embeddings](04_multimodal_embeddings.ipynb): search photos with words and with photos, score ranges, filters, captions | ✅ Ready |
-| – | Project | [Meeting assistant](meeting-assistant/): a recording becomes minutes and a task list (Gradio) | ✅ Ready |
+| – | Project | [Meeting Assistant](meeting-assistant/): a recording becomes minutes and a task list (Gradio) | ✅ Ready |
 | – | Project | [Image Q&A](image-qa/): add an image and chat about it (Gradio) | ✅ Ready |
-| – | Project | [Style finder](style-finder/): find clothes by photo, by words, or both (multimodal RAG, Gradio) | ✅ Ready |
+| – | Project | [Style Finder](style-finder/): find clothes by photo, by words, or both (multimodal RAG, Gradio) | ✅ Ready |
 
 Start with [Stage 1](../01-llm-foundations/) if chat models and prompts are new to you.
 
