@@ -3,7 +3,7 @@
 A hands-on learning roadmap for building LLM, RAG, multimodal, and agentic AI applications,
 with explanations, definitions, diagrams, notebooks, and small projects.
 
-🚧 Work in progress. New stages are added step by step.
+✅ Complete: nine stages, from the first prompt to agents that use tools through MCP.
 
 ## Roadmap
 
@@ -12,16 +12,15 @@ small project.
 
 | Stage | What you learn | Projects | Status |
 | --- | --- | --- | --- |
-| [1. LLM Foundations](01-llm-foundations/) | tokens, prompting, LangChain chains, structured output, memory, tools, agents | Message Analyzer (Flask) | ✅ Ready |
-| [2. RAG Fundamentals](02-rag-fundamentals/) | loading and chunking documents, embeddings, retrieval, chat with your documents | PDF Q&A bot, profile chat | ✅ Ready |
-| [3. Vector Databases](03-vector-databases/) | similarity measures, ChromaDB, FAISS, fast search indexes | food recommender, semantic search | ✅ Ready |
-| [4. Advanced Retrieval](04-advanced-retrieval/) | better retrievers, hybrid search, reranking, measuring retrieval quality | YouTube Q&A | ✅ Ready |
-| [5. Multimodal](05-multimodal/) | speech to text, text to speech, vision models, image generation, multimodal embeddings | meeting assistant, image Q&A, style finder | ✅ Ready |
-| [6. AI Agents](06-ai-agents/) | tool calling, the agent loop, agents that query data and draw charts | SQL agent, chart agent | ✅ Ready |
-| [7. LangGraph](07-langgraph/) | stateful workflows, reflection, ReAct agents | DocChat | ✅ Ready |
-| [8. Multi-Agent Systems](08-multi-agent/) | workflow patterns, CrewAI crews and guardrails, BeeAI agents with rules, handoffs | canteen menu planner | ✅ Ready |
-| [9. MCP](09-mcp/) | Model Context Protocol: servers, clients, transports, security | Brightleaf MCP server | 🚧 In progress |
-| 10. Capstone | one app that combines structured output, multimodal RAG, agents, and MCP | – | 🔜 Planned |
+| [1. LLM Foundations](01-llm-foundations/) | tokens, prompting, LangChain chains, structured output, memory, tools, agents | [Message Analyzer](01-llm-foundations/message-analyzer/) (Flask) | ✅ Ready |
+| [2. RAG Fundamentals](02-rag-fundamentals/) | loading and chunking documents, embeddings, retrieval, chat with your documents | [PDF Q&A Bot](02-rag-fundamentals/pdf-qa-bot/), [Profile Chat](02-rag-fundamentals/profile-chat/) | ✅ Ready |
+| [3. Vector Databases](03-vector-databases/) | similarity measures, ChromaDB, FAISS, fast search indexes | [Food Recommender](03-vector-databases/food-recommender/), [Semantic Search](03-vector-databases/semantic-search/) | ✅ Ready |
+| [4. Advanced Retrieval](04-advanced-retrieval/) | better retrievers, hybrid search, reranking, measuring retrieval quality | [YouTube Q&A](04-advanced-retrieval/youtube-qa/) | ✅ Ready |
+| [5. Multimodal](05-multimodal/) | speech to text, text to speech, vision models, image generation, multimodal embeddings | [Meeting Assistant](05-multimodal/meeting-assistant/), [Image Q&A](05-multimodal/image-qa/), [Style Finder](05-multimodal/style-finder/) | ✅ Ready |
+| [6. AI Agents](06-ai-agents/) | tool calling, the agent loop, agents that query data and draw charts | [SQL Agent](06-ai-agents/sql-agent/), [Chart Agent](06-ai-agents/chart-agent/) | ✅ Ready |
+| [7. LangGraph](07-langgraph/) | stateful workflows, reflection, ReAct agents | [DocChat](07-langgraph/docchat/) | ✅ Ready |
+| [8. Multi-Agent Systems](08-multi-agent/) | workflow patterns, CrewAI crews and guardrails, BeeAI agents with rules, handoffs | [Canteen Menu Planner](08-multi-agent/menu-planner/) | ✅ Ready |
+| [9. MCP](09-mcp/) | Model Context Protocol: servers, clients, transports, security | [Brightleaf MCP Server](09-mcp/brightleaf-mcp/) | ✅ Ready |
 
 ## Setup
 

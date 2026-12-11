@@ -100,5 +100,5 @@ The notebook in brackets is where each term is explained in detail.
 
 ## Next
 
-➡️ Stage 10 — Capstone (coming soon): one app that combines structured output, multimodal RAG,
-agents, and MCP.
+This is the last stage of the roadmap. The [roadmap overview](../README.md) lists every stage
+and its projects.
