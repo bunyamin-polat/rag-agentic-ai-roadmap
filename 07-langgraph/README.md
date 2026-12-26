@@ -23,7 +23,7 @@ Everything runs on your computer with Ollama.
 | # | Type | Topic | Status |
 | --- | --- | --- | --- |
 | 1 | Notebook | [LangGraph basics](01_langgraph_basics.ipynb): a vacation request workflow with branches, a log, a checkpointer, and a manager's approval | ✅ Ready |
-| 2 | Notebook | [Reflection](02_reflection.ipynb): a model critic and a code critic on house-style rules; reflexion with a search over the handbook | ✅ Ready |
+| 2 | Notebook | [Reflection](02_reflection.ipynb): a model critic and a code critic on house-style rules; a critic that searches the handbook for missing facts | ✅ Ready |
 | 3 | Notebook | [ReAct as a graph](03_react.ipynb): the agent loop by hand, `create_agent`, the recursion limit, an approval step | ✅ Ready |
 | – | Project | [DocChat](docchat/): questions about your documents, with relevance check, research, and verification (Gradio) | ✅ Ready |
 
@@ -32,8 +32,9 @@ Start with [Stage 6](../06-ai-agents/) if tools and agents are new to you.
 ## Before you start
 
 ```bash
-ollama pull gpt-oss:20b   # the model of this stage
-uv sync                   # run in the repo root
+ollama pull gpt-oss:20b        # the model of this stage
+ollama pull nomic-embed-text   # for the handbook search (Notebooks 2 and 3) and DocChat
+uv sync                        # run in the repo root
 ```
 
 Open a notebook and select the `.venv` Python kernel.
@@ -41,7 +42,7 @@ Open a notebook and select the `.venv` Python kernel.
 ## Sample data
 
 The examples use Brightleaf, the made-up company from the earlier stages. Notebook 1 keeps the
-vacation days of six made-up employees in a small Python table. Notebook 2 searches the
+vacation days of six made-up employees in a small Python table. Notebooks 2 and 3 search the
 Brightleaf handbook from [Stage 2](../02-rag-fundamentals/data/handbook.md).
 
 ## Key terms
@@ -59,7 +60,7 @@ The notebook in brackets is where each term is explained in detail.
 | **Reducer** | The rule for merging a node's update into a field, such as adding to a list instead of replacing it. (NB 1) |
 | **Checkpointer** | A store that saves the state after every step, so a run can be looked at, paused, and continued. (NB 1) |
 | **Thread** | One run or conversation, with its own saved state, chosen with a `thread_id`. (NB 1) |
-| **Interrupt** | A pause inside a node that waits for input from outside, usually a person, and continues with `Command(resume=...)`. (NB 1) |
+| **Interrupt** | A pause inside a node that waits for input from outside, usually a person, and continues with `Command(resume=...)`. The node then runs again from its first line. (NB 1) |
 
 ### Reflection
 
@@ -68,7 +69,8 @@ The notebook in brackets is where each term is explained in detail.
 | **Reflection** | A loop in which a draft is criticized and revised, until no problems are left or a round limit is reached. (NB 2) |
 | **Critic** | The step that checks a draft: a model with the rules in its prompt, or code that checks each rule exactly. (NB 2) |
 | **Round limit** | The largest number of revisions. Needed, because a revision can also make a draft worse. (NB 2) |
-| **Reflexion** | Reflection with outside knowledge: the critic names missing facts, a search finds them, and the revision cites them. (NB 2) |
+| **Reflection with a search** | The critic names missing facts, a search finds them, and the revision cites them. (NB 2) |
+| **Reflexion** | An agent writes down what went wrong in an attempt, keeps the note in its memory, and tries again. (NB 2) |
 
 ### ReAct
 
