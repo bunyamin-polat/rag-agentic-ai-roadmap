@@ -1,84 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="A Chroma client holds collections; a collection stores records with an id, a document, an embedding, and metadata, and offers add, get, query, update, and delete">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-    .head { font-size: 11px; font-weight: 600; fill: #57606a; letter-spacing: 0.05em; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
-    .op { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="420" fill="#ffffff"/>
-  <text x="20" y="32" class="title">Inside a Chroma collection</text>
-
-  <!-- client -->
-  <rect x="20" y="60" width="200" height="110" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="36" y="84" class="tag" style="fill:#5E5194">CLIENT</text>
-  <text x="36" y="108" class="bold">PersistentClient</text>
-  <text x="36" y="128" class="small">saves to a folder on disk</text>
-  <text x="36" y="152" class="small">EphemeralClient: memory only</text>
-
-  <line x1="224" y1="115" x2="246" y2="115" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- collection -->
-  <rect x="250" y="60" width="630" height="226" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="266" y="84" class="tag" style="fill:#3B5E96">COLLECTION "brightleaf"</text>
-  <text x="266" y="104" class="small">embedding function: nomic-embed-text (Ollama) · distance: cosine · index: HNSW</text>
-
-  <text x="266" y="132" class="head">ID</text>
-  <text x="372" y="132" class="head">DOCUMENT</text>
-  <text x="586" y="132" class="head">EMBEDDING</text>
-  <text x="696" y="132" class="head">METADATA</text>
-  <line x1="266" y1="140" x2="864" y2="140" stroke="#B6C3DA"/>
-
-  <rect x="262" y="146" width="606" height="40" rx="4" fill="#ffffff"/>
-  <text x="270" y="170" class="mono">handbook-09</text>
-  <text x="372" y="170" class="mono">"## 7. Company vehicles ..."</text>
-  <text x="586" y="170" class="mono">768 numbers</text>
-  <text x="696" y="162" class="mono">source: handbook.md</text>
-  <text x="696" y="178" class="mono">section: 7. Company ...</text>
-
-  <rect x="262" y="190" width="606" height="40" rx="4" fill="#ffffff"/>
-  <text x="270" y="214" class="mono">it_faq-03</text>
-  <text x="372" y="214" class="mono">"## How do I connect ..."</text>
-  <text x="586" y="214" class="mono">768 numbers</text>
-  <text x="696" y="206" class="mono">source: it_faq.html</text>
-  <text x="696" y="222" class="mono">section: How do I ...</text>
-
-  <rect x="262" y="234" width="606" height="40" rx="4" fill="#ffffff"/>
-  <text x="270" y="258" class="mono">news-09</text>
-  <text x="372" y="258" class="mono">"New VPN app. A new ..."</text>
-  <text x="586" y="258" class="mono">768 numbers</text>
-  <text x="696" y="250" class="mono">source: announcements</text>
-  <text x="696" y="266" class="mono">team: IT · year: 2026</text>
-
-  <!-- operations -->
-  <text x="20" y="318" class="tag" style="fill:#57606a">WHAT YOU CAN DO WITH A COLLECTION</text>
-  <rect x="20" y="330" width="150" height="34" rx="17" fill="#E9F5EC" stroke="#55A868"/>
-  <text x="95" y="352" class="op" text-anchor="middle">add / upsert</text>
-  <text x="95" y="384" class="small" text-anchor="middle">store new records</text>
-
-  <rect x="182" y="330" width="150" height="34" rx="17" fill="#E9F5EC" stroke="#55A868"/>
-  <text x="257" y="352" class="op" text-anchor="middle">get(where=...)</text>
-  <text x="257" y="384" class="small" text-anchor="middle">filter only, no ranking</text>
-
-  <rect x="344" y="330" width="260" height="34" rx="17" fill="#E9F5EC" stroke="#55A868"/>
-  <text x="474" y="352" class="op" text-anchor="middle">query(query_texts, where=...)</text>
-  <text x="474" y="384" class="small" text-anchor="middle">closest records that match the filter</text>
-
-  <rect x="616" y="330" width="120" height="34" rx="17" fill="#E9F5EC" stroke="#55A868"/>
-  <text x="676" y="352" class="op" text-anchor="middle">update</text>
-  <text x="676" y="384" class="small" text-anchor="middle">change a record</text>
-
-  <rect x="748" y="330" width="132" height="34" rx="17" fill="#E9F5EC" stroke="#55A868"/>
-  <text x="814" y="352" class="op" text-anchor="middle">delete</text>
-  <text x="814" y="384" class="small" text-anchor="middle">by id or by filter</text>
-
-  <text x="20" y="410" class="small">Chroma embeds each document when you add it, and the question when you query, with the collection's embedding function.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-label="Inside a Chroma collection. A collection is a table: one row per text, with its vector and its facts." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Inside a Chroma collection</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00A588"/><stop offset="1" stop-color="#2BC4A9"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="498" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Inside a Chroma collection</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">A collection is a table: one row per text, with its vector and its facts.</text>
+  <rect x="32" y="102" width="206" height="150" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="116" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(53.2 123.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.500a5.5 5.5 0 0 1-11 0zM12 17v4"/></g>
+  <text x="92" y="139" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Client</text>
+  <text x="46" y="172" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">PersistentClient saves to a</text>
+  <text x="46" y="191" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">folder. EphemeralClient</text>
+  <text x="46" y="210" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">keeps all in memory.</text>
+  <rect x="290" y="94" width="678" height="250" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#9ADFD1" stroke-width="1.6"/>
+  <text x="308" y="122" font-size="16.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Collection “brightleaf”</text>
+  <text x="308" y="143" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">one embedding function · one distance (cosine) · an HNSW index</text>
+  <text x="322" y="172" font-size="13.5" font-weight="700" fill="#00705C" text-anchor="start" xml:space="preserve">id</text>
+  <text x="436" y="172" font-size="13.5" font-weight="700" fill="#00705C" text-anchor="start" xml:space="preserve">document</text>
+  <text x="648" y="172" font-size="13.5" font-weight="700" fill="#00705C" text-anchor="start" xml:space="preserve">embedding</text>
+  <text x="778" y="172" font-size="13.5" font-weight="700" fill="#00705C" text-anchor="start" xml:space="preserve">metadata</text>
+  <rect x="308" y="184" width="642" height="42" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5"/>
+  <text x="322" y="210" font-size="13" font-weight="400" fill="#152238" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">handbook-09</text>
+  <text x="436" y="210" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">7. Company vehicles …</text>
+  <text x="648" y="210" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">768 numbers</text>
+  <text x="778" y="210" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">source: handbook.md</text>
+  <rect x="308" y="234" width="642" height="42" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5"/>
+  <text x="322" y="260" font-size="13" font-weight="400" fill="#152238" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">it_faq-03</text>
+  <text x="436" y="260" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">How do I connect …</text>
+  <text x="648" y="260" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">768 numbers</text>
+  <text x="778" y="260" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">source: it_faq.html</text>
+  <rect x="308" y="284" width="642" height="42" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5"/>
+  <text x="322" y="310" font-size="13" font-weight="400" fill="#152238" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">news-09</text>
+  <text x="436" y="310" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">New VPN app. A new …</text>
+  <text x="648" y="310" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">768 numbers</text>
+  <text x="778" y="310" font-size="13" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">team: IT · year: 2026</text>
+  <path d="M243,177 L282,177" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="32" y="374" width="158" height="62" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="111" y="400" font-size="14.5" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">add · upsert</text>
+  <text x="111" y="421" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">store records</text>
+  <rect x="208" y="374" width="214" height="62" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5"/>
+  <text x="315" y="400" font-size="14.5" font-weight="700" fill="#1757AC" text-anchor="middle" xml:space="preserve">query</text>
+  <text x="315" y="421" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">closest records, with a filter</text>
+  <rect x="440" y="374" width="184" height="62" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5"/>
+  <text x="532" y="400" font-size="14.5" font-weight="700" fill="#1757AC" text-anchor="middle" xml:space="preserve">get</text>
+  <text x="532" y="421" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">filter only, no ranking</text>
+  <rect x="642" y="374" width="150" height="62" rx="14" fill="#FFF8E6" stroke="#F5D583" stroke-width="1.5"/>
+  <text x="717" y="400" font-size="14.5" font-weight="700" fill="#8A5A00" text-anchor="middle" xml:space="preserve">update</text>
+  <text x="717" y="421" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">change a record</text>
+  <rect x="810" y="374" width="158" height="62" rx="14" fill="#FFF0F0" stroke="#F6B8BA" stroke-width="1.5"/>
+  <text x="889" y="400" font-size="14.5" font-weight="700" fill="#A92025" text-anchor="middle" xml:space="preserve">delete</text>
+  <text x="889" y="421" font-size="13" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">by id or by filter</text>
+  <text x="32" y="472" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Chroma embeds each document when you add it, and each question when you ask it.</text>
 </svg>

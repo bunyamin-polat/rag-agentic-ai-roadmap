@@ -1,56 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="Stage 3 path: similarity by hand, ChromaDB, FAISS and fast search indexes, then the food recommender and semantic search projects">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
-    .bold { font-size: 15px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="220" fill="#ffffff"/>
-  <text x="20" y="32" class="title">Stage 3 path</text>
-
-  <!-- notebook 1 -->
-  <rect x="20" y="62" width="190" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="36" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 1</text>
-  <text x="36" y="110" class="bold">Similarity by hand</text>
-  <text x="36" y="134" class="small">L2, dot product, cosine,</text>
-  <text x="36" y="152" class="small">a search in a few lines</text>
-
-  <line x1="213" y1="118" x2="238" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- notebook 2 -->
-  <rect x="243" y="62" width="190" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="259" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 2</text>
-  <text x="259" y="110" class="bold">ChromaDB</text>
-  <text x="259" y="134" class="small">collections, metadata</text>
-  <text x="259" y="152" class="small">filters, saving to disk</text>
-
-  <line x1="436" y1="118" x2="461" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- notebook 3 -->
-  <rect x="466" y="62" width="190" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="482" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 3</text>
-  <text x="482" y="110" class="bold">FAISS and fast indexes</text>
-  <text x="482" y="134" class="small">Flat, IVF, HNSW, LSH:</text>
-  <text x="482" y="152" class="small">speed vs. accuracy</text>
-
-  <g stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)">
-    <path d="M659,118 C672,118 672,84 684,84"/>
-    <path d="M659,118 C672,118 672,152 684,152"/>
-  </g>
-
-  <!-- projects -->
-  <rect x="689" y="56" width="190" height="56" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="705" y="78" class="tag" style="fill:#2F7A45">PROJECT</text>
-  <text x="705" y="99" class="bold">Food recommender</text>
-  <rect x="689" y="124" width="190" height="56" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="705" y="146" class="tag" style="fill:#2F7A45">PROJECT</text>
-  <text x="705" y="167" class="bold">Semantic search</text>
-
-  <text x="20" y="206" class="small">From the math inside every vector store, to a real vector database, to indexes that stay fast with millions of vectors.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="414" viewBox="0 0 1000 414" role="img" aria-label="The path of Stage 3. From the math inside, to a real database, to indexes that stay fast." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>The path of Stage 3</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00A588"/><stop offset="1" stop-color="#2BC4A9"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="412" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">The path of Stage 3</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">From the math inside, to a real database, to indexes that stay fast.</text>
+  <rect x="32" y="98" width="292" height="124" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="112" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(53.2 119.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.500l12-12 5 5-12 12z"/><path d="M7.5 11.500l2 2M10.5 8.500l2 2M13.5 5.500l2 2"/></g>
+  <text x="92" y="122" font-size="11.5" font-weight="700" fill="#1757AC" text-anchor="start" letter-spacing="0.6" xml:space="preserve">NOTEBOOK 1</text>
+  <text x="92" y="141" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Similarity by hand</text>
+  <text x="46" y="167.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">L2, dot product, cosine, a search in a few</text>
+  <text x="46" y="186" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">lines</text>
+  <rect x="354" y="98" width="292" height="124" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="368" y="112" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(375.2 119.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.800"/><path d="M4.5 5.500v13c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800v-13"/><path d="M4.5 12c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800"/></g>
+  <text x="414" y="122" font-size="11.5" font-weight="700" fill="#1757AC" text-anchor="start" letter-spacing="0.6" xml:space="preserve">NOTEBOOK 2</text>
+  <text x="414" y="141" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">ChromaDB</text>
+  <text x="368" y="167.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">collections, metadata filters, saving to</text>
+  <text x="368" y="186" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">disk</text>
+  <rect x="676" y="98" width="292" height="124" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="690" y="112" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(697.2 119.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.300"/><circle cx="19" cy="7" r="2.300"/><circle cx="12" cy="13" r="2.300"/><circle cx="6" cy="19" r="2.300"/><circle cx="18.5" cy="18.5" r="2.300"/><path d="M7 7.300l3.300 4M17.300 8.500l-3.600 3M10.5 14.800l-3 2.700M13.900 14.300l3 2.800M7.300 6.200l9.400.6"/></g>
+  <text x="736" y="122" font-size="11.5" font-weight="700" fill="#1757AC" text-anchor="start" letter-spacing="0.6" xml:space="preserve">NOTEBOOK 3</text>
+  <text x="736" y="141" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">FAISS and fast indexes</text>
+  <text x="690" y="167.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Flat, IVF, HNSW, LSH: speed against</text>
+  <text x="690" y="186" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">accuracy</text>
+  <path d="M329,160 L346,160" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M651,160 L668,160" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="24" y="262" width="952" height="134" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#A3DDB7" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="287" font-size="12" font-weight="700" fill="#0B6B2E" text-anchor="start" letter-spacing="0.8" xml:space="preserve">PROJECTS: SMALL APPS THAT USE WHAT YOU LEARNED</text>
+  <rect x="180.2" y="298" width="305.8" height="84" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="194.2" y="312" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(201.4 319.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7M4.5 3v4.500a2.5 2.5 0 0 0 5 0V3M7 10v11M17 21v-7M17 14c-2.200 0-3-1.800-3-5s1.200-6 3-6z"/></g>
+  <text x="240.2" y="335" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Food Recommender</text>
+  <text x="194.2" y="367.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">find dishes by meaning, with filters</text>
+  <rect x="510" y="298" width="305.8" height="84" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="524" y="312" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(531.2 319.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></g>
+  <text x="570" y="335" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Semantic Search</text>
+  <text x="524" y="367.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">21,000 Wikipedia paragraphs</text>
+  <path d="M822,227 L822,254" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
 </svg>

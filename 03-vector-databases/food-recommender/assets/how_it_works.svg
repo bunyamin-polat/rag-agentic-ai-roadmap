@@ -1,99 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="The menu is embedded once into a saved Chroma collection; every search, similar-dish lookup, and question queries it with the filters from the panel">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .section { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; fill: #57606a; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="380" fill="#ffffff"/>
-  <text x="20" y="30" class="title">How Brightleaf Kitchen works</text>
-
-  <!-- ================= once ================= -->
-  <text x="20" y="58" class="section">ONCE, AND AGAIN ONLY WHEN THE MENU CHANGES</text>
-
-  <rect x="20" y="68" width="165" height="86" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="34" y="90" class="tag" style="fill:#A8592B">MENU</text>
-  <text x="34" y="112" class="bold">dishes.json</text>
-  <text x="34" y="132" class="small">49 made-up dishes</text>
-
-  <line x1="188" y1="111" x2="208" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="212" y="68" width="232" height="86" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="226" y="90" class="tag" style="fill:#57606a">TWO VIEWS OF EVERY DISH</text>
-  <text x="226" y="114" class="small"><tspan class="mono" style="fill:#1f2328">text</tspan>: the meaning, to embed</text>
-  <text x="226" y="136" class="small"><tspan class="mono" style="fill:#1f2328">metadata</tspan>: numbers and labels,</text>
-  <text x="226" y="150" class="small">for the filters</text>
-
-  <line x1="447" y1="111" x2="467" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="471" y="68" width="170" height="86" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="485" y="90" class="tag" style="fill:#5E5194">EMBED</text>
-  <text x="485" y="112" class="bold">nomic-embed-text</text>
-  <text x="485" y="132" class="small">768 numbers per dish</text>
-
-  <line x1="644" y1="111" x2="664" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="668" y="68" width="212" height="86" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="682" y="90" class="tag" style="fill:#3B5E96">CHROMA, SAVED TO DISK</text>
-  <text x="682" y="112" class="bold">cosine · HNSW</text>
-  <text x="682" y="132" class="small">a fingerprint of the menu says</text>
-  <text x="682" y="148" class="small">when to embed again</text>
-
-  <!-- ================= every request ================= -->
-  <text x="20" y="196" class="section">ON EVERY REQUEST</text>
-
-  <rect x="20" y="206" width="165" height="132" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="34" y="228" class="tag" style="fill:#A8592B">FILTER PANEL</text>
-  <text x="34" y="250" class="bold">a "where" filter</text>
-  <text x="34" y="272" class="small">cuisine, course, kcal,</text>
-  <text x="34" y="290" class="small">diet, spice, allergens</text>
-  <text x="34" y="316" class="small">used by every tab</text>
-
-  <g stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)">
-    <path d="M188,272 C198,272 198,226 208,226"/>
-    <line x1="188" y1="272" x2="208" y2="272"/>
-    <path d="M188,272 C198,272 198,318 208,318"/>
-  </g>
-
-  <rect x="212" y="207" width="232" height="38" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.2"/>
-  <text x="226" y="231" class="small"><tspan class="bold" style="font-size:13px">Search</tspan>: embed the words you type</text>
-  <rect x="212" y="253" width="232" height="38" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.2"/>
-  <text x="226" y="277" class="small"><tspan class="bold" style="font-size:13px">Similar</tspan>: the dish's stored vector</text>
-  <rect x="212" y="299" width="232" height="38" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.2"/>
-  <text x="226" y="317" class="small"><tspan class="bold" style="font-size:13px">Ask</tspan>: rewrite a follow-up, and</text>
-  <text x="226" y="331" class="small">search the last message too</text>
-
-  <g stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)">
-    <path d="M447,226 C457,226 457,272 467,272"/>
-    <line x1="447" y1="272" x2="467" y2="272"/>
-    <path d="M447,318 C457,318 457,272 467,272"/>
-  </g>
-
-  <rect x="471" y="206" width="170" height="132" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="485" y="228" class="tag" style="fill:#3B5E96">CHROMA QUERY</text>
-  <text x="485" y="250" class="bold">vector + where</text>
-  <text x="485" y="272" class="small">the 5 closest dishes</text>
-  <text x="485" y="290" class="small">that pass the filter</text>
-  <text x="485" y="316" class="small">match = 1 − distance</text>
-
-  <line x1="725" y1="157" x2="595" y2="203" stroke="#4C72B0" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-
-  <line x1="644" y1="272" x2="664" y2="272" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="668" y="206" width="212" height="132" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="682" y="228" class="tag" style="fill:#2F7A45">SHOW</text>
-  <text x="682" y="250" class="small"><tspan style="fill:#1f2328">Search, Similar:</tspan> a table</text>
-  <text x="682" y="276" class="small"><tspan style="fill:#1f2328">Ask:</tspan> menu cards → gpt-oss →</text>
-  <text x="682" y="294" class="small">answer, then a closed</text>
-  <text x="682" y="312" class="small">"Dishes used" box</text>
-
-  <text x="20" y="368" class="small">Hard rules (vegan, allergens) belong in the filters, which apply to every search. The chat carries softer wishes through rewriting.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-label="How Brightleaf Kitchen works. The menu is embedded once. The filters on the left apply to every tab." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>How Brightleaf Kitchen works</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00A588"/><stop offset="1" stop-color="#2BC4A9"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><marker id="a-data" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#00A588" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="g-person" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBB038"/><stop offset="1" stop-color="#E59A00"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="538" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">How Brightleaf Kitchen works</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">The menu is embedded once. The filters on the left apply to every tab.</text>
+  <rect x="24" y="94" width="952" height="158" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#9ADFD1" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="119" font-size="12" font-weight="700" fill="#00705C" text-anchor="start" letter-spacing="0.8" xml:space="preserve">ONCE, AND AGAIN ONLY WHEN THE MENU CHANGES</text>
+  <rect x="44" y="134" width="189.176" height="98" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="58" y="148" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(65.2 155.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7M4.5 3v4.500a2.5 2.5 0 0 0 5 0V3M7 10v11M17 21v-7M17 14c-2.200 0-3-1.800-3-5s1.200-6 3-6z"/></g>
+  <text x="104" y="171" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Menu</text>
+  <text x="58" y="203.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">49 made-up dishes</text>
+  <rect x="269.176" y="134" width="236.471" height="98" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="283.176" y="148" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(290.376 155.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500l8.5 4.5-8.5 4.500L3.5 8z"/><path d="M4 12.300l8 4.200 8-4.200M4 16.300l8 4.200 8-4.200"/></g>
+  <text x="329.176" y="171" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Two views</text>
+  <text x="283.176" y="203.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">text for the meaning, facts for the</text>
+  <text x="283.176" y="222" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">filters</text>
+  <rect x="541.647" y="134" width="189.176" height="98" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="555.647" y="148" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(562.847 155.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L7 20M17 4l-2 16M4 9h16.500M3.5 15H20"/></g>
+  <text x="601.647" y="171" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Embedding</text>
+  <text x="555.647" y="203.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">768 numbers per dish</text>
+  <rect x="766.824" y="134" width="189.176" height="98" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="780.824" y="148" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(788.024 155.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.800"/><path d="M4.5 5.500v13c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800v-13"/><path d="M4.5 12c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800"/></g>
+  <text x="826.824" y="171" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Chroma</text>
+  <text x="780.824" y="203.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">saved on disk</text>
+  <path d="M238.176,183 L261.176,183" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M510.647,183 L533.647,183" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M735.824,183 L758.824,183" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="24" y="290" width="952" height="180" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#A3DDB7" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="315" font-size="12" font-weight="700" fill="#0B6B2E" text-anchor="start" letter-spacing="0.8" xml:space="preserve">ON EVERY REQUEST</text>
+  <rect x="44" y="330" width="206" height="116" rx="14" fill="#FFF8E6" stroke="#F5D583" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="58" y="344" width="36" height="36" rx="10.44" fill="url(#g-person)"/>
+  <g transform="translate(65.2 351.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h17l-6.5 8v5.500l-4 2V13z"/></g>
+  <text x="104" y="367" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Filter panel</text>
+  <text x="58" y="399.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">cuisine, course, calories,</text>
+  <text x="58" y="418" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">diet, spice, allergens</text>
+  <rect x="570" y="344" width="176" height="88" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="584" y="358" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(591.2 365.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></g>
+  <text x="630" y="373" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Closest</text>
+  <text x="630" y="392" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">dishes</text>
+  <text x="584" y="415.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">that pass the filter</text>
+  <rect x="292" y="326" width="236" height="36" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5"/>
+  <text x="306" y="349" font-size="14" font-weight="700" fill="#1757AC" text-anchor="start" xml:space="preserve">Search</text>
+  <text x="366" y="349" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the words you type</text>
+  <path d="M533,344 C547,344 548,388 562,388" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="292" y="370" width="236" height="36" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5"/>
+  <text x="306" y="393" font-size="14" font-weight="700" fill="#1757AC" text-anchor="start" xml:space="preserve">Similar</text>
+  <text x="366" y="393" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the vector of a dish</text>
+  <path d="M533,388 C547,388 548,388 562,388" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="292" y="414" width="236" height="36" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5"/>
+  <text x="306" y="437" font-size="14" font-weight="700" fill="#1757AC" text-anchor="start" xml:space="preserve">Ask</text>
+  <text x="366" y="437" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">a rewritten follow-up</text>
+  <path d="M533,432 C547,432 548,388 562,388" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M255,388 L284,388" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="788" y="344" width="168" height="88" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="802" y="358" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(809.2 365.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="848" y="381" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Result</text>
+  <text x="802" y="413.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">a table or an answer</text>
+  <path d="M751,388 L780,388" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M795.2,237 C795.2,287 693.2,286 693.2,336" fill="none" stroke="#00A588" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-data)"/>
+  <text x="32" y="510" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Hard rules such as vegan or no nuts belong in the filter, not in the question.</text>
 </svg>

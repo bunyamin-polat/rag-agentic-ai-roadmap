@@ -1,3 +1,7 @@
+![Stage 3: Vector Databases](assets/banner.svg)
+
+<sub>[Roadmap](../README.md) › Stage 3</sub>
+
 # Stage 3 — Vector Databases
 
 In Stage 2, an in-memory vector store found the chunks closest to a question. That works for
@@ -5,7 +9,7 @@ one handbook, but not for millions of chunks that must survive a restart and be 
 metadata. This stage looks inside the search: how "close" is measured, how a real vector
 database stores and filters vectors, and how indexes keep the search fast as the data grows.
 
-![Stage 3 path](assets/stage_map.svg)
+![The path of Stage 3: three notebooks, then two projects](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -22,7 +26,7 @@ database stores and filters vectors, and how indexes keep the search fast as the
 | --- | --- | --- | --- |
 | 1 | Notebook | [Similarity by hand](01_similarity_by_hand.ipynb): L2, dot product, cosine, a search in a few lines | ✅ Ready |
 | 2 | Notebook | [ChromaDB](02_chromadb_basics.ipynb): collections, metadata filters, saving to disk, RAG with filters | ✅ Ready |
-| 3 | Notebook | [FAISS and fast indexes](03_faiss_and_ann_indexes.ipynb): Flat, IVF, HNSW, LSH, speed vs. recall | ✅ Ready |
+| 3 | Notebook | [FAISS and fast indexes](03_faiss_and_ann_indexes.ipynb): Flat, IVF, HNSW, LSH, PQ, speed vs. recall | ✅ Ready |
 | – | Project | [Food Recommender](food-recommender/): search a canteen menu by meaning, with filters, similar dishes, and a chat (Gradio) | ✅ Ready |
 | – | Project | [Semantic Search](semantic-search/): find the Wikipedia paragraph that answers a question, HNSW vs. Flat side by side (Gradio) | ✅ Ready |
 
@@ -56,11 +60,13 @@ and embeds again (about 3 minutes).
 
 ## What the notebooks show
 
-![Speed against recall for four kinds of index](assets/ann_tradeoff.png)
+![Speed against recall for each kind of index: the HNSW curves lie highest](assets/ann_tradeoff.png)
 
-Notebook 3 compares four kinds of index on 20,000 real embeddings. HNSW finds 95% of the true
+Notebook 3 compares five kinds of index on 20,000 real embeddings. HNSW finds 95% of the true
 top 10 in about 0.14 ms per query, more than five times faster than the exact search (the star,
-at about 0.8 ms). LSH stays far below the others.
+at about 0.8 ms). LSH and PQ stay below, but their indexes are much smaller: PQ needs about 3 MB instead
+of 61. When the best 50 candidates are sorted again with the full vectors, PQ finds almost all true
+neighbors.
 
 ## Key terms
 
@@ -121,7 +127,22 @@ The notebook in brackets is where each term is explained in detail.
 | **Training** | A one-time step some indexes need before vectors are added, such as k-means for IVF. (NB 3) |
 | **HNSW** | Hierarchical Navigable Small World: a layered graph that links every vector to its neighbors. A search jumps far on the top layer, then steps to closer neighbors. `M` = links per vector, `efSearch` = candidates kept during a search. Chroma's index. (NB 2, NB 3) |
 | **LSH** | Locality-sensitive hashing: random planes turn every vector into a short bit code, and the search compares codes. Very small, but low recall for embeddings. (NB 3) |
+| **PQ (product quantization)** | Cuts a vector into pieces and stores one learned pattern number per piece: 96 bytes instead of 3,072. (NB 3) |
+| **Rescoring** | Taking more candidates than needed, comparing them with the full vectors, and keeping the best. (NB 3) |
 | **Hamming distance** | The number of bits that differ between two codes. (NB 3) |
+
+### Other vector databases
+
+This stage uses ChromaDB and FAISS, because both run without a server. The ideas are the same in the
+other tools: collections, metadata filters, and an HNSW index.
+
+| Tool | What it is | A good choice when |
+| --- | --- | --- |
+| **ChromaDB** | A vector database that runs inside your Python program | you learn, build a prototype, or a small app |
+| **FAISS** | A library with fast indexes, without metadata or a server | you want full control over speed and memory |
+| **pgvector** | An extension that adds vectors to PostgreSQL | your data already lives in PostgreSQL |
+| **Qdrant**, **Weaviate** | Vector databases that run as a server | many users, and searches with many filters |
+| **Milvus** | A vector database for several machines | very large collections |
 
 ### Building the apps
 
