@@ -36,6 +36,12 @@ def test_chunks_know_their_file(chunks):
     assert all(len(c.text) <= 800 for c in chunks)
 
 
+def test_pdf_chunks_name_the_page_a_reader_sees():
+    """The PDF loader counts pages from 1, like a PDF viewer. The source must say the same."""
+    sources = dict.fromkeys(c.source for c in load_chunks([DATA / "handbook.pdf"]))
+    assert list(sources) == [f"handbook.pdf, page {page}" for page in (1, 2, 3)]
+
+
 def test_bm25_ranks_the_chunk_with_the_rare_word_first():
     bm25 = BM25(["the help desk number is 4400", "vacation days and more days", "lunch menu"])
     scores = bm25.scores("help desk")
