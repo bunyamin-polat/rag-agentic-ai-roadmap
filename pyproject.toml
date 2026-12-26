@@ -102,13 +102,29 @@ select = [
     "B",   # flake8-bugbear
     "SIM", # flake8-simplify
     "RUF", # ruff-specific rules
+    "D",   # pydocstyle: every module, function, and method has a docstring
+]
+ignore = [
+    # A docstring of a Pydantic class goes to the model as part of the JSON schema, so classes
+    # that a model fills have a comment instead.
+    "D101",
+    "D105", # special methods such as __len__ explain themselves
+    "D107", # the docstring of a class also explains how to create it
 ]
 # Turkish sample text is used on purpose to show how tokenizers treat other languages.
 allowed-confusables = ["ı"]
 
 [tool.ruff.lint.per-file-ignores]
 # Notebooks import mid-file on purpose so each concept is self-contained.
-"*.ipynb" = ["E402"]
+"*.ipynb" = ["E402", "D"]
+# The name of a test says what it checks.
+"**/tests/*.py" = ["D102", "D103"]
+"tests/*.py" = ["D102", "D103"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+# The docstring of a tool is its description for the model, so its form is free.
+ignore-decorators = ["langchain_core.tools.tool", "crewai.tools.tool"]
 
 [tool.ruff.format]
 docstring-code-format = true

@@ -89,6 +89,7 @@ def respond(message: dict, history: list[dict]):
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="Image Q&A") as app:
         gr.Markdown(
             "# Image Q&A\n"

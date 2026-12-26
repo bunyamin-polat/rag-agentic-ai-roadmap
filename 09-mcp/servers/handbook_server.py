@@ -35,6 +35,7 @@ COMMON = {"the", "and", "for", "are", "can", "how", "what", "when", "does", "wit
 
 
 def words(text: str) -> list[str]:
+    """The words of a text in small letters, without punctuation."""
     return re.findall(r"[a-z0-9]+", text.lower())
 
 

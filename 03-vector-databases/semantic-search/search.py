@@ -2,8 +2,8 @@
 
 * The paragraphs come from SQuAD v1.1 (open data, CC BY-SA 4.0), the dataset of Notebook 3.
 * `build_index.py` embeds them once with Ollama and saves a FAISS HNSW index.
-* A search embeds the question and asks both the HNSW index and an exact Flat index, so you
-  can see the speed and the accuracy of the approximate search side by side.
+* A search embeds the question and asks two indexes: the fast HNSW index and an exact Flat
+  index. So you see the speed and the accuracy of the approximate search side by side.
 
 This module has no web UI code, so it can be tested without Gradio or Ollama (see tests/).
 """
@@ -31,12 +31,16 @@ SQUAD_FILES = ("train-v1.1.json", "dev-v1.1.json")
 
 @dataclass(frozen=True)
 class Paragraph:
+    """A Wikipedia paragraph and the title of its article."""
+
     title: str
     text: str
 
 
 @dataclass(frozen=True)
 class Hit:
+    """One paragraph that a search found."""
+
     paragraph: Paragraph
     # Cosine similarity: Ollama's /api/embed returns vectors of length 1 for every model,
     # so the inner product of two vectors is their cosine similarity.
@@ -46,6 +50,8 @@ class Hit:
 
 @dataclass(frozen=True)
 class SearchResult:
+    """What a search found, and how long each part took."""
+
     hits: list[Hit]  # from the index you asked for
     embed_ms: float  # time to embed the question with Ollama
     search_ms: dict[str, float]  # time per index: "hnsw" and "flat"
@@ -93,6 +99,7 @@ def embed_in_batches(
 
 
 def build_hnsw(vectors: np.ndarray, links: int = 32, ef_search: int = 64) -> faiss.Index:
+    """The fast, approximate index: a graph of neighbors (Notebook 3)."""
     index = faiss.IndexHNSWFlat(vectors.shape[1], links, faiss.METRIC_INNER_PRODUCT)
     index.hnsw.efSearch = ef_search
     index.add(vectors)
@@ -100,6 +107,7 @@ def build_hnsw(vectors: np.ndarray, links: int = 32, ef_search: int = 64) -> fai
 
 
 def build_flat(vectors: np.ndarray) -> faiss.Index:
+    """The exact index: it compares the question with every vector."""
     index = faiss.IndexFlatIP(vectors.shape[1])
     index.add(vectors)
     return index
@@ -120,9 +128,11 @@ class SemanticSearch:
 
     @property
     def model(self) -> str:
+        """The name of the embedding model."""
         return getattr(self.embeddings, "model", type(self.embeddings).__name__)
 
     def save(self, index_dir: Path = INDEX_DIR) -> None:
+        """Save the vectors, the HNSW index, the paragraphs, and the model name."""
         index_dir.mkdir(parents=True, exist_ok=True)
         np.save(index_dir / "vectors.npy", self.vectors)
         faiss.write_index(self.indexes["hnsw"], str(index_dir / "hnsw.index"))

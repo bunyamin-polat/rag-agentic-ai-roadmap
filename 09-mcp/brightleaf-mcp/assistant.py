@@ -69,11 +69,14 @@ def fingerprint(tool) -> str:
 
 
 def load_approved(path: Path = APPROVED_FILE) -> dict[str, str]:
+    """The approved fingerprints, one per tool name."""
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 @dataclass
 class Toolbox:
+    """The tools that the agent may use, and the ones that were refused."""
+
     tools: list = field(default_factory=list)  # the approved tools
     refused: list[tuple[str, str]] = field(default_factory=list)  # (tool name, reason)
 
@@ -92,6 +95,7 @@ def pin(tools: list, approved: dict[str, str]) -> Toolbox:
 
 
 async def load_tools(notes_dir: Path = NOTES_DIR, approved: dict[str, str] | None = None):
+    """Ask both servers for their tools, and keep the approved ones."""
     client = MultiServerMCPClient(connections(notes_dir))
     tools = await client.get_tools()
     return pin(tools, load_approved() if approved is None else approved)
@@ -172,6 +176,7 @@ async def decide(agent, thread: str, approve: bool) -> Turn:
 
 
 async def review(write: bool) -> None:
+    """Print every tool with its fingerprint. With `write`, approve them all."""
     client = MultiServerMCPClient(connections())
     tools = await client.get_tools()
     for tool in tools:

@@ -53,6 +53,7 @@ def list_profiles(folder: Path = PROFILES_DIR) -> dict[str, Path]:
 
 
 def load_profile(path: str | Path) -> dict:
+    """Read one profile from its JSON file."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
@@ -148,6 +149,8 @@ def default_embed_model():
 
 @dataclass(frozen=True)
 class Reply:
+    """An answer, and the profile sections it is based on."""
+
     text: str
     sections: list[str]
 

@@ -56,6 +56,7 @@ def search(photo_path, wish, category, max_price, progress=gr.Progress()):  # no
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     categories = [ANY, *sorted({product.category for product in finder.products})]
     top_price = max(product.price for product in finder.products)
     with gr.Blocks(title="Style finder") as app:

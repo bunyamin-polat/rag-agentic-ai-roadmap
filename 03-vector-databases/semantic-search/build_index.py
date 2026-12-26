@@ -24,6 +24,7 @@ TEST_QUESTIONS = 500
 
 
 def main() -> None:
+    """Embed all paragraphs, build and save the index, and measure the search."""
     paragraphs, dev_questions = load_paragraphs()
     print(f"{len(paragraphs):,} paragraphs, {len(dev_questions):,} test questions")
 

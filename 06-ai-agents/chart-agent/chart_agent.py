@@ -2,8 +2,8 @@
 
 * **Fixed tools** (Notebook 3): `describe_data` shows the columns and their values, and
   `make_chart` draws a bar, line, or pie chart from a few parameters. The model only picks the
-  parameters; our code groups the table and draws. A wrong chart from model-written code, as in
-  Notebook 3, cannot happen here.
+  parameters; our code groups the table and draws. So the numbers of a chart always fit its
+  title. The model can still pick a wrong parameter, and the title shows which one it picked.
 * **Parameters from the data.** The allowed columns and filter values become enums in the tool
   schema, built for each file. The model cannot ask for a column that does not exist.
 * **Dates.** A date column also gives a `month` and a `weekday` column, in calendar order.
@@ -71,10 +71,12 @@ def load_table(path: str | Path) -> pd.DataFrame:
 
 
 def is_text(values: pd.Series) -> bool:
+    """True for a text column. In pandas 3 its type is `str`, in older versions `object`."""
     return pd.api.types.is_string_dtype(values) or pd.api.types.is_object_dtype(values)
 
 
 def numeric_columns(table: pd.DataFrame) -> list[str]:
+    """The columns that hold numbers."""
     return [c for c in table.columns if pd.api.types.is_numeric_dtype(table[c])]
 
 
@@ -105,6 +107,8 @@ def describe(table: pd.DataFrame) -> str:
 
 @dataclass
 class Chart:
+    """A chart that was drawn: its file, its numbers, and its title."""
+
     path: Path
     numbers: pd.Series
     title: str
@@ -173,6 +177,7 @@ class ChartSession:
         )
 
     def tools(self) -> list:
+        """The two tools of the agent, bound to this table."""
         table = self.table
 
         @tool

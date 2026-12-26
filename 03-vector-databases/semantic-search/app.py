@@ -39,6 +39,7 @@ def get_search() -> SemanticSearch:
 
 
 def results_markdown(result: SearchResult, k: int) -> str:
+    """The time of each step and the paragraphs that were found, as Markdown."""
     timing = (
         f"Question embedded in {result.embed_ms:.0f} ms · "
         f"HNSW search {result.search_ms['hnsw']:.2f} ms · "
@@ -54,6 +55,7 @@ def results_markdown(result: SearchResult, k: int) -> str:
 
 
 def run_search(query: str, k: float, mode: str) -> str:
+    """Search and show the results, or a message that says what to do."""
     query = (query or "").strip()
     if not query:
         return "*Ask a question about history, science, sports, music, places, ...*"
@@ -69,6 +71,7 @@ def run_search(query: str, k: float, mode: str) -> str:
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="Semantic Search") as app:
         gr.Markdown(
             "# 🔎 Semantic Search\n"

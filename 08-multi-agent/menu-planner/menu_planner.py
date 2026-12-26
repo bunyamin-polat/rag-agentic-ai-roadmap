@@ -1,6 +1,6 @@
 """Canteen menu planner: a CrewAI crew plans a lunch week, code checks it and adds up the shopping.
 
-Three agents work in order: an analyst reports the sales, a planner picks the dishes for each
+Three agents work in order. An analyst reports the sales, a planner picks the dishes for each
 day, and a writer turns the plan into a short menu card. Guardrails check the plan and the card
 in code. The expected portions and the shopping list come from code, never from the model.
 """
@@ -37,6 +37,8 @@ DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 MAX_RETRIES = 2  # a guardrail lets an agent try again this many times
 
 
+# The next two classes are forms that a model fills. They have no docstrings, because
+# Pydantic would send them to the model.
 class Day(BaseModel):
     day: str
     main_dish: str
@@ -57,6 +59,8 @@ class Options:
 
 @dataclass
 class Plan:
+    """The finished week: the menu, its card, the portions, and the shopping list."""
+
     menu: Menu
     card: str
     portions: pd.DataFrame  # one row per day: the dishes and their expected portions
@@ -74,10 +78,12 @@ class PlanError(Exception):
 
 
 def load_sales(path: Path = SALES) -> pd.DataFrame:
+    """The canteen sales of Stage 6."""
     return pd.read_csv(path)
 
 
 def load_recipes(path: Path = RECIPES) -> pd.DataFrame:
+    """The made-up recipes: the ingredients for one portion of each dish."""
     return pd.read_csv(path)
 
 
@@ -104,6 +110,7 @@ def expected_portions(sales: pd.DataFrame) -> dict[tuple[str, str], int]:
 
 
 def rules(options: Options) -> str:
+    """The house rules as a text for the planner."""
     text = (
         "Plan Monday to Friday. Each day has one main dish and one vegan dish. The main dish "
         "must be a meat, fish, or vegetarian dish, never a vegan one. The vegan dish must be a "
@@ -155,6 +162,7 @@ def card_problems(card: str, menu: Menu) -> list[str]:
 
 
 def menu_lines(menu: Menu) -> str:
+    """The menu as one line per day."""
     return "\n".join(f"{d.day}: {d.main_dish} and {d.vegan_dish}" for d in menu.days)
 
 
@@ -162,6 +170,7 @@ def menu_lines(menu: Menu) -> str:
 
 
 def portions_table(menu: Menu, portions: dict[tuple[str, str], int]) -> pd.DataFrame:
+    """The dishes of each day with their expected portions."""
     rows = [
         {
             "Day": d.day,
@@ -202,6 +211,7 @@ def shopping_list(table: pd.DataFrame, recipes: pd.DataFrame) -> pd.DataFrame:
 
 
 def make_llm() -> LLM:
+    """The CrewAI model for the Ollama server, with short thinking."""
     settings = get_settings()
     model = settings.chat_model
     return LLM(

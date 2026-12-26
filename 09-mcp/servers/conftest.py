@@ -1,5 +1,5 @@
-# pytest adds this folder to `sys.path` because this file exists here,
-# so the tests can `import handbook_server`, `import notes_server`, and `import canteen_server`.
+"""Pytest adds this folder to `sys.path`, so the tests can import the modules next to this file."""
+
 import os
 import tempfile
 

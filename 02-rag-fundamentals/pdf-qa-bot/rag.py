@@ -50,6 +50,7 @@ REWRITE_PROMPT = ChatPromptTemplate.from_messages(
 )
 
 
+# A form that the model fills. It has no docstring, because Pydantic would send it to the model.
 class StandaloneQuestion(BaseModel):
     question: str = Field(description="the rewritten question that can be understood on its own")
 
@@ -87,8 +88,8 @@ def sources_markdown(docs: Sequence[Document], preview: int = 90) -> str:
 class PdfQA:
     """Indexes PDFs and answers questions about them.
 
-    Every PDF is indexed once and kept in memory, keyed by a hash of its bytes, so asking many
-    questions (or uploading the same file again) does not repeat the slow embedding step.
+    Every PDF is indexed once and kept in memory under a hash of its bytes. So many questions, or
+    a second upload of the same file, do not repeat the slow embedding step.
     The chat model and embedding model are created on first use; tests can pass fakes instead.
     """
 
@@ -113,12 +114,14 @@ class PdfQA:
 
     @property
     def llm(self):
+        """The chat model, created on first use."""
         if self._llm is None:
             self._llm = get_chat_model()
         return self._llm
 
     @property
     def embeddings(self):
+        """The embedding model, created on first use."""
         if self._embeddings is None:
             self._embeddings = get_embeddings()
         return self._embeddings
@@ -149,6 +152,7 @@ class PdfQA:
         return self.rewrite(question, history) if history else question
 
     def retrieve(self, file_id: str, query: str) -> list[Document]:
+        """The chunks of one PDF that are closest to the query."""
         store = self._stores.get(file_id)
         if store is None:
             raise PdfError("Upload a PDF first.")

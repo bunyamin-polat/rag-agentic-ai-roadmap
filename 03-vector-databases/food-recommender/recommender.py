@@ -70,6 +70,7 @@ REWRITE_PROMPT = ChatPromptTemplate.from_messages(
 )
 
 
+# A form that the model fills. It has no docstring, because Pydantic would send it to the model.
 class StandaloneQuestion(BaseModel):
     question: str = Field(description="the rewritten question that can be understood on its own")
 
@@ -80,6 +81,7 @@ def load_menu(path: str | Path = MENU_FILE) -> dict:
 
 
 def diet_labels(dish: dict) -> list[str]:
+    """The diet labels of a dish. A vegan dish is not also called vegetarian."""
     labels = ["vegan"] if dish["vegan"] else ["vegetarian"] if dish["vegetarian"] else []
     if dish["gluten_free"]:
         labels.append("gluten-free")
@@ -97,8 +99,10 @@ def dish_text(dish: dict) -> str:
 
 
 def dish_metadata(dish: dict, allergens: Sequence[str]) -> dict:
-    """Everything a filter may need. Chroma metadata only takes simple values, so every
-    allergen gets its own true/false field."""
+    """Everything that a filter may need.
+
+    Chroma metadata only takes simple values, so every allergen gets its own true/false field.
+    """
     metadata = {key: dish[key] for key in ("name", "cuisine", "course", "calories", "spice")}
     metadata |= {key: dish[key] for key in ("vegetarian", "vegan", "gluten_free")}
     metadata |= {f"has_{allergen}": allergen in dish["allergens"] for allergen in allergens}
@@ -151,13 +155,18 @@ class Filters:
 
 @dataclass(frozen=True)
 class Match:
+    """A dish that a search found, with its score."""
+
     dish: dict
     similarity: float  # cosine similarity, 1 = same meaning
 
 
 class FoodRecommender:
-    """Searches the menu by meaning. The menu is embedded once and saved to `path`; it is only
-    embedded again when the menu or the embedding model changes. Tests can pass fake models."""
+    """Searches the menu by meaning.
+
+    The menu is embedded once and saved to `path`. It is embedded again only when the menu or the
+    embedding model changes. Tests can pass fake models.
+    """
 
     def __init__(
         self,
@@ -180,6 +189,7 @@ class FoodRecommender:
 
     @property
     def llm(self):
+        """The chat model, created on first use."""
         if self._llm is None:
             self._llm = get_chat_model()
         return self._llm

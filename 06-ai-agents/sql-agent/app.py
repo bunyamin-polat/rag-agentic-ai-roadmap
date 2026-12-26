@@ -80,6 +80,7 @@ def tables_overview() -> str:
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="SQL agent") as app:
         gr.Markdown(
             "# SQL agent\n"

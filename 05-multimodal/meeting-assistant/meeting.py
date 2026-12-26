@@ -1,11 +1,11 @@
 """Turn a meeting recording into a transcript, minutes, and a task list.
 
 * **Transcript:** `gemma4:e4b` listens to the recording (Notebook 1). Names that the model cannot
-  know (people, products) go into its instructions, and then the recording goes in pieces of
-  about a minute, because chat with audio stops after about two and a half minutes.
-* **Minutes:** `gpt-oss` reads the transcript and fills a fixed form with structured output: a
-  summary, the decisions, the open questions, and the tasks with an owner and a deadline
-  (Notebook 1, section 8).
+  know (people, products) go into its instructions. Then the recording goes in pieces of about a
+  minute, because chat with audio stops after about two and a half minutes.
+* **Minutes:** `gpt-oss` reads the transcript and fills a fixed form (Notebook 1, section 8). The
+  form has a summary, the decisions, the open questions, and the tasks. Each task has an owner
+  and a deadline.
 
 This module has no web UI code, so it can be tested without Gradio or Ollama (see tests/).
 """
@@ -31,6 +31,8 @@ class MeetingError(Exception):
     """A problem with the input that the user can fix, such as a file that is not a WAV file."""
 
 
+# The next two classes are forms that a model fills. They have no docstrings, because
+# Pydantic would send them to the model.
 class Task(BaseModel):
     owner: str = Field(description="first name of the person who will do it")
     task: str = Field(description="what to do, in a few words")

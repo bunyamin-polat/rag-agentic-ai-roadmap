@@ -1,3 +1,5 @@
+"""Tests for menu_planner.py: the rules, the checks, the shopping list, and the crew."""
+
 from types import SimpleNamespace
 
 import ollama

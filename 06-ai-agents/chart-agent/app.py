@@ -36,6 +36,7 @@ def load(path: str | None):
 
 
 def load_sample():
+    """Load the canteen sales."""
     return load(str(SAMPLE))
 
 
@@ -61,6 +62,7 @@ def make(request: str, key: str | None):
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="Chart agent") as app:
         gr.Markdown(
             "# Chart agent\n"
