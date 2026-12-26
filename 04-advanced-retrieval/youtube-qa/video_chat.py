@@ -2,8 +2,8 @@
 
 * The transcript is cut into chunks of about 500 characters, each with its start time.
 * **Summary:** a short transcript goes to the model in one call. A long one does not fit into
-  the model's context window, so each part is summarized into notes first, and the notes are
-  then combined into one summary (map-reduce).
+  the model's context window. So the model writes notes on each part first, and then one summary
+  from all notes (map-reduce).
 * **Chat:** hybrid search (vector + BM25, Notebook 2) finds the chunks for a question. A
   follow-up question is rewritten first, so that "it" names the thing itself (Stage 2). The
   answer cites the times of the chunks it used, like [03:12].
@@ -75,6 +75,7 @@ REWRITE_PROMPT = (
 )
 
 
+# A form that the model fills. It has no docstring, because Pydantic would send it to the model.
 class StandaloneQuestion(BaseModel):
     question: str = Field(description="the rewritten question that can be understood on its own")
 
@@ -167,12 +168,14 @@ class VideoChat:
 
     @property
     def llm(self):
+        """The chat model, created on first use."""
         if self._llm is None:
             self._llm = default_llm()
         return self._llm
 
     @property
     def embed_model(self):
+        """The embedding model, created on first use."""
         if self._embed_model is None:
             self._embed_model = default_embed_model()
         return self._embed_model

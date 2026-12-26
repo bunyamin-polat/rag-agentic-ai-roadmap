@@ -69,6 +69,7 @@ def results_table(matches: list[Match], max_calories: int | None = None) -> str:
 
 
 def search(query: str, k: float, *filter_values) -> str:
+    """The Search tab: the dishes closest to the words, as a table."""
     query = (query or "").strip()
     if not query:
         return "*Describe what you feel like eating.*"
@@ -81,6 +82,7 @@ def search(query: str, k: float, *filter_values) -> str:
 
 
 def similar(dish_name: str | None, k: float, *filter_values) -> str:
+    """The Similar dishes tab: the dishes closest to the picked one, as a table."""
     if not dish_name:
         return "*Pick a dish to see similar ones.*"
     filters = make_filters(*filter_values)
@@ -143,6 +145,7 @@ def respond(question: str, history: list[dict], *filter_values):
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="Brightleaf Kitchen") as app:
         gr.Markdown(
             "# 🥗 Brightleaf Kitchen\n"

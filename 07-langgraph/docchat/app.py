@@ -57,10 +57,12 @@ def load(paths: list[str] | None):
 
 
 def load_samples():
+    """Load the Brightleaf documents."""
     return load([str(p) for p in SAMPLES])
 
 
 def sources_box(chunks) -> gr.ChatMessage:
+    """A closed box with the start of each chunk that was used."""
     lines = [f"**[{i}]** {c.source}: {c.text[:120].strip()} ..." for i, c in enumerate(chunks, 1)]
     return gr.ChatMessage(
         role="assistant",
@@ -70,6 +72,7 @@ def sources_box(chunks) -> gr.ChatMessage:
 
 
 def check_box(state) -> gr.ChatMessage:
+    """A closed box that says whether every statement is supported."""
     verdict = state["verdict"]
     attempts = state["attempts"]
     if verdict.supported:
@@ -103,6 +106,7 @@ def respond(question: str, history: list[dict], key: str | None):
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="DocChat") as app:
         gr.Markdown(
             "# DocChat\n"

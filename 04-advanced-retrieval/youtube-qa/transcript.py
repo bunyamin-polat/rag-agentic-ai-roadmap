@@ -37,18 +37,24 @@ class TranscriptError(ValueError):
 
 @dataclass(frozen=True)
 class Segment:
+    """One line of a transcript."""
+
     start: float | None  # seconds from the start of the video; None if the file has no times
     text: str
 
 
 @dataclass(frozen=True)
 class Chunk:
+    """Several lines joined for the search, with the time of the first one."""
+
     start: float | None
     text: str
 
 
 @dataclass(frozen=True)
 class Transcript:
+    """All lines of one video or file, with its title and language."""
+
     video_id: str  # the YouTube id, or "file-" and a hash of the file for uploads
     title: str
     language: str
@@ -57,10 +63,12 @@ class Transcript:
 
     @property
     def has_times(self) -> bool:
+        """True if at least one line has a time."""
         return any(segment.start is not None for segment in self.segments)
 
     @property
     def text(self) -> str:
+        """The whole transcript as one text."""
         return " ".join(segment.text for segment in self.segments)
 
     def link(self, seconds: float) -> str | None:
@@ -81,7 +89,7 @@ def format_time(seconds: float | None) -> str:
 
 
 def parse_time(text: str) -> float:
-    """ "1:02:05", "03:12", "00:03:12,500" (SRT) or "00:03:12.500" (VTT) -> seconds."""
+    """Seconds from "1:02:05", "03:12", "00:03:12,500" (SRT), or "00:03:12.500" (VTT)."""
     parts = text.strip().replace(",", ".").split(":")
     seconds = 0.0
     for part in parts:
@@ -250,8 +258,11 @@ def parse_subtitles(text: str) -> list[Segment]:
 
 
 def parse_text(text: str) -> list[Segment]:
-    """Read a plain transcript. Times are optional: "0:42 text", "[00:42] text", or a time on its
-    own line above the text (as when copying the transcript from a YouTube page)."""
+    """Read a plain transcript.
+
+    Times are optional: "0:42 text", "[00:42] text", or a time on its own line above the text (as
+    when you copy the transcript from a YouTube page).
+    """
     segments: list[Segment] = []
     start: float | None = None
     for line in text.replace("\r\n", "\n").splitlines():
@@ -289,8 +300,11 @@ def load_file(path: str | Path) -> Transcript:
 
 
 def chunk_segments(segments: list[Segment], size: int = 500) -> list[Chunk]:
-    """Join segments into chunks of about `size` characters. Each chunk keeps the start time of
-    its first segment, and repeats the last segment of the chunk before it (the overlap)."""
+    """Join segments into chunks of about `size` characters.
+
+    Each chunk keeps the start time of its first segment, and repeats the last segment of the
+    chunk before it (the overlap).
+    """
     chunks: list[Chunk] = []
     current: list[Segment] = []
     for segment in segments:

@@ -25,6 +25,7 @@ _session: dict = {}  # the tools and the agent, loaded on first use (the servers
 
 
 async def session() -> dict:
+    """The agent and its tools, built once for the whole app."""
     if not _session:
         box = await assistant.load_tools()
         _session.update(box=box, agent=assistant.build_agent(box.tools))
@@ -60,6 +61,7 @@ def turn_messages(turn) -> list[gr.ChatMessage]:
 
 
 def approval_text(turn) -> str:
+    """The tool calls that wait, with all their arguments, as Markdown."""
     lines = ["**⏸️ The assistant waits for your approval**"]
     for request in turn.pending:
         lines.append(f"- `{request['name']}` with {json.dumps(request['args'])}")
@@ -79,11 +81,13 @@ def after(history: list, turn):
 
 
 def error(history: list, text: str):
+    """The chat with an error message, and the approval panel hidden."""
     history = [*history, gr.ChatMessage(role="assistant", content=text)]
     return history, gr.update(interactive=True), gr.update(visible=False), ""
 
 
 async def respond(message: str, history: list, thread: str):
+    """Send a message to the agent, then show its answer or the approval panel."""
     message = message.strip()
     if not message:
         return history, gr.update(), gr.update(), gr.update()
@@ -96,6 +100,7 @@ async def respond(message: str, history: list, thread: str):
 
 
 async def decide(approve: bool, history: list, thread: str):
+    """Tell the agent the user's decision, and show how it goes on."""
     note = "✅ Approved." if approve else "❌ Rejected."
     history = [*history, gr.ChatMessage(role="user", content=note)]
     try:
@@ -106,10 +111,12 @@ async def decide(approve: bool, history: list, thread: str):
 
 
 async def approve(history: list, thread: str):
+    """The Approve button."""
     return await decide(True, history, thread)
 
 
 async def reject(history: list, thread: str):
+    """The Reject button."""
     return await decide(False, history, thread)
 
 
@@ -119,6 +126,7 @@ async def start():
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="Brightleaf assistant") as app:
         gr.Markdown(
             "# Brightleaf assistant\n"

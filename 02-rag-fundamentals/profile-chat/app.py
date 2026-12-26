@@ -30,6 +30,7 @@ def get_bot(name: str) -> ProfileBot:
 
 
 def profile_card(profile: dict) -> str:
+    """The name, headline, place, and first skills of a person, as Markdown."""
     return (
         f"### {profile['name']}\n"
         f"{profile['headline']} · {profile['location']}\n\n"
@@ -101,6 +102,7 @@ def respond(question: str, history: list[dict], name: str):
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="Profile Chat") as app:
         gr.Markdown(
             "# Profile Chat\n"

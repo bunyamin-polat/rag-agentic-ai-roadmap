@@ -39,6 +39,7 @@ def make_plan(meat_free_monday: bool, fish_friday: bool):
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="Canteen menu planner") as app:
         gr.Markdown(
             "# Canteen menu planner\n"

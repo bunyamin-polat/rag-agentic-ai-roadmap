@@ -104,6 +104,7 @@ def run_minutes(transcript: str, names_text: str, title: str, date: str, progres
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="Meeting assistant") as app:
         gr.Markdown(
             "# Meeting assistant\n"

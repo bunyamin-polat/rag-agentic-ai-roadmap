@@ -37,6 +37,7 @@ def video_info(video) -> str:
 
 
 def summary_step(step: int, steps: int) -> str:
+    """The progress text for one step of the summary."""
     if steps == 1:
         return "Summarizing the transcript ..."
     if step < steps:
@@ -69,10 +70,12 @@ def load(read, progress):
 
 # Gradio shows a progress bar for a handler whose argument defaults to gr.Progress().
 def load_link(url: str, progress=gr.Progress()):  # noqa: B008
+    """Load a video from its YouTube link."""
     return load(lambda: fetch_youtube(url), progress)
 
 
 def load_file(path: str | None, progress=gr.Progress()):  # noqa: B008
+    """Load an uploaded transcript file."""
     if not path:
         return None, "", EMPTY_SUMMARY, []
     return load(lambda: load_transcript_file(path), progress)
@@ -147,6 +150,7 @@ def respond(question: str, history: list[dict], video_id: str | None):
 
 
 def build_app() -> gr.Blocks:
+    """Build the Gradio page and connect its events to the functions above."""
     with gr.Blocks(title="YouTube Q&A") as app:
         gr.Markdown(
             "# YouTube Q&A\n"

@@ -3,9 +3,9 @@
 * **Search** (Notebook 4): `embeddinggemma-2` turns every catalog photo into a vector, once. The
   vectors are saved on disk, keyed by the model name and the catalog file.
 * **A photo and words together.** Both are scored against the catalog on their own. The two
-  lists of scores are on different scales (text-image scores sit lower than image-image scores,
-  Notebook 4), so each list becomes **z-scores** (how many standard deviations above its
-  average) before they are added.
+  lists of scores are on different scales: text-image scores sit lower than image-image scores
+  (Notebook 4). So each list first becomes **z-scores**: how many standard deviations a score
+  lies above the average. Then the two are added.
 * **Filters.** A category and a price limit are exact rules, so they remove products before
   the ranking (Stage 3).
 * **Answer** (multimodal RAG): `gemma4:e4b` sees the customer's photo and the catalog data of
@@ -44,6 +44,8 @@ PHOTO_RULE = " The customer sent a photo: start with one sentence on what it sho
 
 @dataclass(frozen=True)
 class Product:
+    """One product of the catalog."""
+
     id: str
     name: str
     category: str
@@ -59,6 +61,8 @@ class Product:
 
 @dataclass(frozen=True)
 class Match:
+    """A product that a search found, with its score."""
+
     product: Product
     score: float
 
@@ -192,6 +196,7 @@ class StyleFinder:
 
     @property
     def client(self):
+        """The Ollama client, created on first use."""
         if self._client is None:
             self._client = get_client()
         return self._client

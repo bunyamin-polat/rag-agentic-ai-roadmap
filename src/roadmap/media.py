@@ -103,7 +103,7 @@ def split_wav(data: bytes, seconds: float = 60, search: float = 10) -> list[byte
     """Cut a 16-bit WAV recording into pieces of at most `seconds`.
 
     Each cut goes into the quietest tenth of a second within the last `search` seconds of a
-    piece, so a cut falls between words, not in the middle of one.
+    piece. So a cut falls between words, not in the middle of one.
     """
     pcm, rate, channels, width = read_wav(data)
     if width != 2:

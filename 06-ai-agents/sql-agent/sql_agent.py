@@ -54,6 +54,7 @@ def build_database(script: Path, path: Path) -> Path:
 
 
 def markdown_table(columns: Sequence[str], rows: Sequence[Sequence]) -> str:
+    """The rows of a query as a Markdown table."""
     lines = ["| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns)]
     lines += ["| " + " | ".join(str(value) for value in row) + " |" for row in rows]
     return "\n".join(lines)

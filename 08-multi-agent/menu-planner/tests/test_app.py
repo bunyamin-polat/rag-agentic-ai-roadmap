@@ -1,3 +1,5 @@
+"""Tests for app.py: the plan on the page, and its error messages."""
+
 import app
 import ollama
 import pandas as pd

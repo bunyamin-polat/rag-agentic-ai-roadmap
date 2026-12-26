@@ -3,10 +3,11 @@
 * **Image size.** A big photo costs many tokens and much time, but small text needs pixels.
   So every image is shrunk to at most 1,280 pixels on its longer side (Notebook 2).
 * **One image per request.** Each question goes to the model with the newest image only. Earlier
-  images stay in the chat for you, but the model gets a short note instead, because every image
-  in the history would cost its tokens again on every turn.
+  images stay in the chat for you, but the model gets a short note instead. Otherwise every
+  image in the history would cost its tokens again on every turn.
 * **Honest answers.** The system prompt asks the model to say when the image does not show
-  something, and never to guess text it cannot read: in Notebook 2 it made up fine print.
+  something. It must also never guess text that it cannot read: in Notebook 2 it made up fine
+  print.
 
 This module has no web UI code, so it can be tested without Gradio or Ollama (see tests/).
 """
@@ -43,6 +44,8 @@ class ImageError(Exception):
 
 @dataclass
 class PreparedImage:
+    """An image that is ready for the model, with its old and new size."""
+
     data: bytes  # JPEG
     width: int
     height: int
@@ -144,6 +147,7 @@ class ImageChat:
 
     @property
     def client(self):
+        """The Ollama client, created on first use."""
         if self._client is None:
             self._client = get_client()
         return self._client

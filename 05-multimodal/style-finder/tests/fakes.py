@@ -30,7 +30,7 @@ def make_catalog(folder):
 
 
 class FakeEmbed:
-    """Deterministic unit vectors from the content of each input, and a count of the calls."""
+    """Unit vectors made from the content of each input (the same every time), and a call count."""
 
     def __init__(self):
         self.calls: list[list] = []

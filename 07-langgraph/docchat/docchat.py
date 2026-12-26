@@ -35,6 +35,8 @@ MAX_ATTEMPTS = 2  # research at most twice: the first answer and one revision
 
 @dataclass(frozen=True)
 class Chunk:
+    """A piece of a document that knows where it comes from."""
+
     text: str
     source: str  # file name, and the page for PDFs
 
@@ -52,6 +54,7 @@ def load_chunks(paths: Sequence[str | Path], size: int = 800, overlap: int = 100
 
 
 def words(text: str) -> list[str]:
+    """The words of a text in small letters, without punctuation."""
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
@@ -68,6 +71,7 @@ class BM25:
         self.k1, self.b = k1, b
 
     def scores(self, query: str) -> np.ndarray:
+        """The keyword score of every text for a query."""
         result = np.zeros(len(self.docs))
         for word in set(words(query)):
             idf = self.idf.get(word)
@@ -94,6 +98,7 @@ class Index:
         self.bm25 = BM25([c.text for c in self.chunks])
 
     def search(self, query: str, k: int = 4, candidates: int = 10) -> list[Chunk]:
+        """The best k chunks of both rankings together."""
         vector = np.array(self.embed([query])[0])
         by_vector = np.argsort(-(self.vectors @ (vector / np.linalg.norm(vector))))[:candidates]
         scores = self.bm25.scores(query)
@@ -107,12 +112,15 @@ class Index:
 
 
 def numbered(chunks: Sequence[Chunk]) -> str:
+    """The chunks as numbered excerpts, so that an answer can cite [2]."""
     return "\n\n".join(f"[{i}] ({c.source})\n{c.text}" for i, c in enumerate(chunks, 1))
 
 
 # ---------------------------------------------------------------- the model steps
 
 
+# The next two classes are forms that a model fills. They have no docstrings, because
+# Pydantic would send them to the model.
 class Relevance(BaseModel):
     relevant: bool = Field(description="true if the excerpts answer the question or a part of it")
 
@@ -175,6 +183,8 @@ def model_steps(model=None) -> dict[str, Callable]:
 
 
 class DocChatState(TypedDict, total=False):
+    """The data that travels through the graph."""
+
     question: str
     chunks: list[Chunk]
     relevant: bool
@@ -184,7 +194,7 @@ class DocChatState(TypedDict, total=False):
 
 
 def build_graph(index: Index, steps: dict[str, Callable], k: int = 4):
-    """retrieve -> check_relevance -> research -> verify, with one more research if needed."""
+    """The graph: retrieve, check_relevance, research, verify, and one more research if needed."""
 
     def retrieve(state: DocChatState) -> dict:
         return {"chunks": index.search(state["question"], k=k), "attempts": 0}
@@ -223,6 +233,7 @@ def build_graph(index: Index, steps: dict[str, Callable], k: int = 4):
 
 
 def default_embed(texts: list[str]) -> list[list[float]]:
+    """Embed texts with the roadmap's embedding model."""
     return get_embeddings().embed_documents(texts)
 
 
