@@ -1,3 +1,7 @@
+![Stage 3: Vector Databases](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 3 — Vector Databases](../README.md) › Food Recommender: Brightleaf Kitchen</sub>
+
 # Food Recommender: Brightleaf Kitchen
 
 **Stage 3 project.** Brightleaf Kitchen is the canteen of Brightleaf, the made-up company from
@@ -24,7 +28,7 @@ keeps that context:
 
 ## How it works
 
-![How Brightleaf Kitchen works](assets/how_it_works.svg)
+![The menu is embedded once into Chroma; the filter panel applies to the search, similar dishes, and chat tabs](assets/how_it_works.svg)
 
 1. **Two views of every dish.** `dish_text()` writes what a dish *means* (name, description,
    ingredients, spice, diet), and only that is embedded. `dish_metadata()` keeps the facts a
@@ -50,7 +54,27 @@ keeps that context:
    allergy. When the filters leave no dish at all, the app answers with a fixed sentence and
    does not call the model.
 
-## What made the answers right
+## How it does
+
+**Search.** Words that name a dish, a course, or an ingredient work well. Words for a feeling do not:
+
+| Search, without filters | First three results |
+| --- | --- |
+| a warm lentil soup | Red lentil dal, Turkish lentil soup, Chicken ramen |
+| a light salad | Shepherd's salad, Greek salad, Caprese salad |
+| a sweet treat | Chocolate brownie, Mango lassi, Mango sticky rice |
+| something fresh and crunchy | Buttermilk pancakes, Matcha cheesecake, Vegetable tempura ❌ |
+
+No dish text says "fresh and crunchy", and the model does not know that a salad is. The filter
+"salad" or the word itself fixes it.
+
+**Ask.** With the vegan filter and a 500 kcal limit, we had the same chat twice: a warm soup, the one
+with the most protein, and a nut allergy. Every dish was vegan, the protein number (18 g) was right,
+and the bot named the listed allergens instead of calling a dish safe. An answer took 2 to 4 seconds
+on our machine. When no dish passes the filters, the fixed sentence comes back at once, without a
+model call.
+
+## What made it work
 
 | Problem | What happened first | Fix |
 | --- | --- | --- |

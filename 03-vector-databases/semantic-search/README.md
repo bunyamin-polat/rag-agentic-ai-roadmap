@@ -1,3 +1,7 @@
+![Stage 3: Vector Databases](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 3 — Vector Databases](../README.md) › Semantic Search</sub>
+
 # Semantic Search
 
 **Stage 3 project.** Ask a question and find the Wikipedia paragraphs that answer it, by
@@ -9,7 +13,7 @@ loses.
 
 ## How it works
 
-![How the semantic search works](assets/how_it_works.svg)
+![The index is built once from 21,000 paragraphs; every search asks an HNSW and a Flat index](assets/how_it_works.svg)
 
 1. **Build once.** `build_index.py` downloads SQuAD v1.1 (the same files as Notebook 3, kept
    in `../.cache/`) and embeds all 20,963 paragraphs. It works in parts of 1,024 paragraphs
@@ -27,7 +31,7 @@ loses.
    vectors no longer fit. The app notices it from the saved model name and asks you to run
    `build_index.py` again.
 
-## How good is the search?
+## How it does
 
 SQuAD says which paragraph answers each of its development questions. So they make a test set,
 the idea from [Stage 2, Notebook 2](../../02-rag-fundamentals/02_loaders_and_chunking.ipynb).
@@ -42,7 +46,7 @@ the idea from [Stage 2, Notebook 2](../../02-rag-fundamentals/02_loaders_and_chu
 "The right paragraph" is a strict test: often another paragraph of the same article answers
 the question too. And the HNSW index costs almost nothing in quality: its misses are rare.
 
-## Where the time goes
+### Where the time goes
 
 A typical search on our machine:
 
@@ -56,12 +60,21 @@ With 21,000 paragraphs you wait for the embedding, not for the index. The index 
 to matter with millions of vectors, as the scaling chart in
 [Notebook 3](../03_faiss_and_ann_indexes.ipynb) shows.
 
-## When the answer is not in the data
+### When the answer is not in the data
 
 "Who painted the ceiling of the Sistine Chapel?" returns three paragraphs about mosaics, with
 scores around 0.63, while good matches score around 0.8. A search always returns k results,
 even when none of them fits. A low score is a hint that the data does not cover the question;
 Stage 4 shows how to drop weak matches.
+
+## What made it work
+
+| Problem | Fix |
+| --- | --- |
+| Very large requests made Ollama fail. | The paragraphs are embedded in small batches of 32. |
+| A run of several minutes can stop halfway. | Every 1,024 paragraphs are saved as a part, and the next run continues there. |
+| A new embedding model makes the saved vectors useless, without an error. | The model name is saved with the index, and the app refuses an index of another model. |
+| "Fast" and "accurate" are only words. | Every search shows the time of both indexes and how many of the exact results HNSW found. |
 
 ## From the notebooks
 
@@ -80,6 +93,9 @@ uv run python 03-vector-databases/semantic-search/app.py
 ```
 
 Open <http://127.0.0.1:7863>. Use `PORT=8000` to change the port. The app needs no chat model.
+
+**Limits.** The search returns whole paragraphs, not a short answer, and only from the 21,000
+paragraphs of the dataset.
 
 The index lives in `.cache/` next to the app (about 145 MB). Delete it any time; the app then
 asks you to run `build_index.py` again.
