@@ -45,8 +45,8 @@ def load_chunks(paths: Sequence[str | Path], size: int = 800, overlap: int = 100
     chunks = []
     for path in paths:
         for document in load_file(path):
-            page = document.metadata.get("page")
-            source = Path(path).name + (f", page {page + 1}" if isinstance(page, int) else "")
+            page = document.metadata.get("page")  # load_pdf counts from 1; other files have none
+            source = Path(path).name + (f", page {page}" if page else "")
             chunks += [Chunk(text, source) for text in splitter.split_text(document.page_content)]
     return chunks
 

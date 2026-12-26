@@ -27,7 +27,7 @@
   <text x="331" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 2</text>
   <text x="331" y="110" class="bold">Reflection</text>
   <text x="331" y="134" class="small">draft, critique, revise; and with</text>
-  <text x="331" y="152" class="small">facts from a search (reflexion)</text>
+  <text x="331" y="152" class="small">missing facts from a search</text>
 
   <line x1="580" y1="118" x2="605" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
 
