@@ -89,8 +89,8 @@ can change one setting at a time and see its effect.
 Notebook 4 searches 30 product photos with 18 text questions: the right product comes first for
 17 of them, although the catalog has no text. The chart shows why one score threshold does not
 work for every query. A text question and its right product score about 0.68. Two unrelated
-product photos score about as much, 0.67 on average, because a text and an image always score
-lower than two images (the modality gap).
+product photos score about as much, 0.67 on average. The reason is the modality gap: on average,
+a text and an image score lower than two images that match as well.
 
 ## Key terms
 
@@ -139,7 +139,7 @@ The notebook in brackets is where each term is explained in detail.
 | Term | Meaning |
 | --- | --- |
 | **Multimodal embedding model** | An embedding model that reads more than one kind of input, such as texts and images, and puts all of them into one vector space. (NB 4) |
-| **Modality gap** | Texts and images sit in two separate areas of the vector space, so a text and an image score lower than two texts or two images, even when they match. (NB 4) |
+| **Modality gap** | Texts and images sit in two separate areas of the vector space, so on average a text and an image score lower than two texts or two images that match as well. (NB 4) |
 | **hit@k** | How many test questions have a right result among the top k results (Stage 4). (NB 4) |
 | **Score threshold** | A minimum score: results below it are not shown (Stage 4). One threshold does not fit text and photo queries alike. (NB 4) |
 | **Metadata filter** | A rule on the data fields, such as a category or a price, applied together with the vector search (Stage 3). (NB 4) |
