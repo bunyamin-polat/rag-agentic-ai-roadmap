@@ -1,3 +1,7 @@
+![Stage 2: RAG Fundamentals](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 2 — RAG Fundamentals](../README.md) › PDF Q&A Bot</sub>
+
 # PDF Q&A Bot
 
 **Stage 2 project.** A small web app: upload a PDF and chat about it. The answers come only
@@ -5,17 +9,9 @@ from the PDF, and every answer shows the pages and passages it used, so you can 
 
 ![PDF Q&A Bot screenshot](assets/screenshot.png)
 
-It puts the three Stage 2 notebooks together:
-
-| Notebook | Used here for |
-| --- | --- |
-| [1 · The RAG pipeline](../01_rag_pipeline.ipynb) | split, embed, store, retrieve, answer with sources |
-| [2 · Loaders and chunking](../02_loaders_and_chunking.ipynb) | `load_pdf()` (one Document per page) and the clear grounding prompt |
-| [3 · Conversational RAG](../03_conversational_rag.ipynb) | rewriting follow-up questions, asking back when a question is unclear |
-
 ## How it works
 
-![How the PDF Q&A bot works](assets/how_it_works.svg)
+![A PDF is indexed once; every question is rewritten if needed, searched, and answered with page numbers](assets/how_it_works.svg)
 
 1. **Upload.** The app computes a hash of the file. If the same PDF was indexed before, it
    reuses that index. Otherwise it loads one Document per page, splits the pages into chunks
@@ -29,6 +25,43 @@ It puts the three Stage 2 notebooks together:
 The source boxes are only for the reader: they are left out of the chat history that goes back
 to the model.
 
+## How it does
+
+We asked the sample handbook six questions, twice each:
+
+| Question | Answer | Right? |
+| --- | --- | --- |
+| Can I eat in company vehicles? | No, except for water. | ✅ |
+| Who pays if I get a parking ticket with one? *(follow-up)* | The driver. | ✅ |
+| How many vacation days do I get? | 28 per calendar year, for full-time employees. | ✅ |
+| When do I need a doctor's note? | From the fourth day of sickness. | ✅ |
+| What is the dress code? *(not in the handbook)* | I don't know, the document does not say. | ✅ |
+| How much of the phone bill does Brightleaf pay? | I don't know, the document does not say. | ❌ |
+
+Indexing the three pages takes less than a second. A first question takes about 1 second, and a
+follow-up about 2, because the rewrite is one more model call.
+
+The last question fails in both runs. The handbook says "phone costs are covered up to 40 EUR", but
+the search does not find it for the words "phone bill". The app then says "I don't know" instead of
+inventing an amount. [Stage 4](../../04-advanced-retrieval/) fixes this kind of miss.
+
+## What made it work
+
+| Problem | Fix |
+| --- | --- |
+| A follow-up such as "with one?" finds the wrong pages. | The model first rewrites it into a question that stands on its own (Notebook 3). |
+| A strict prompt refuses questions that the PDF answers. | The clear grounding rule: a yes, a no, or a small step of reasoning is fine (Notebook 2). |
+| The same PDF is uploaded twice. | A hash of the file finds the index that already exists. |
+| A scanned PDF has no text. | The app says so instead of answering from nothing. |
+
+## From the notebooks
+
+| Notebook | Used here for |
+| --- | --- |
+| [Stage 2 · 1 · The RAG pipeline](../01_rag_pipeline.ipynb) | split, embed, store, retrieve, answer with sources |
+| [Stage 2 · 2 · Loaders and chunking](../02_loaders_and_chunking.ipynb) | `load_pdf()` (one Document per page) and the clear grounding prompt |
+| [Stage 2 · 3 · Conversational RAG](../03_conversational_rag.ipynb) | rewriting follow-up questions, asking back when a question is unclear |
+
 ## Run it
 
 ```bash
@@ -40,8 +73,9 @@ uv run python 02-rag-fundamentals/pdf-qa-bot/app.py
 Open <http://127.0.0.1:7860>, then upload a PDF or click **Use the sample handbook**. Use
 `PORT=8000` to change the port.
 
-> Scanned PDFs are images and contain no text. The app tells you so instead of failing
-> silently (see Notebook 2 on OCR).
+**Limits.** Scanned PDFs are images and contain no text, so the app cannot read them (see Notebook 2
+on OCR). The index and the chat live in memory: they are gone when the app stops. One chat works
+with one PDF.
 
 ## Gradio in five minutes
 

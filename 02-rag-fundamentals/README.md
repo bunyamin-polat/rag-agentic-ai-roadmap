@@ -1,10 +1,14 @@
+![Stage 2: RAG Fundamentals](assets/banner.svg)
+
+<sub>[Roadmap](../README.md) › Stage 2</sub>
+
 # Stage 2 — RAG Fundamentals
 
 A model only knows what it learned during training. It has never seen your own documents, so
 when you ask about them, it guesses. **RAG (Retrieval-Augmented Generation)** fixes this. It
 finds the parts of your documents that match the question, and lets the model answer from them.
 
-![Stage 2 path](assets/stage_map.svg)
+![The path of Stage 2: three notebooks, then two projects](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -59,14 +63,14 @@ The loaders that read these files are in [`src/roadmap/loaders.py`](../src/roadm
 
 ## The core idea in one picture
 
-![The RAG pipeline](assets/rag_pipeline.svg)
+![The RAG pipeline: documents become chunks, vectors, and a vector store; a question finds the closest chunks and the model answers from them](assets/rag_pipeline.svg)
 
 Indexing runs once. Then every question goes through retrieval (find the closest chunks) and
 generation (answer from those chunks only).
 
 ## What the notebooks show
 
-![Chunk size: search quality against prompt size](assets/chunk_size_tradeoff.png)
+![Two charts: the hit rate is highest at 500 to 800 characters, and the text sent to the model keeps growing with the chunk size](assets/chunk_size_tradeoff.png)
 
 Notebook 2 asks 19 questions at seven chunk sizes. The right chunk comes first for about 68% of
 the questions with 100-character chunks, for 95% at 500 and 800 characters, and for only 63% at
@@ -110,6 +114,7 @@ The notebook in brackets is where each term is explained in detail.
 | --- | --- |
 | **Embedding** | A list of numbers (a vector) that represents the meaning of a text. Similar meaning gives similar vectors. (NB 1) |
 | **Embedding model** | The model that turns text into embeddings, here `nomic-embed-text` (768 numbers per text). (NB 1) |
+| **Task prefix** | A few words in front of a text that tell some embedding models what the text is for, such as `search_query: `. (NB 1, measured in Stage 4) |
 | **Cosine similarity** | A score for how similar two vectors are. Higher means closer in meaning. (NB 1) |
 | **Vector store** | A database that keeps chunks with their vectors and finds the closest ones to a question. (NB 1) |
 | **Retriever** | A runnable that takes a question and returns the most relevant documents. (NB 1) |

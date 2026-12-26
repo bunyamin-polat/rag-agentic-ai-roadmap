@@ -1,3 +1,7 @@
+![Stage 2: RAG Fundamentals](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 2 — RAG Fundamentals](../README.md) › Profile Chat</sub>
+
 # Profile Chat
 
 **Stage 2 project.** Pick a person, get three conversation starters for meeting them, then ask
@@ -11,7 +15,7 @@ The notebooks build RAG with LangChain. This app builds the same idea with a sec
 
 ## How it works
 
-![How the profile chat works](assets/how_it_works.svg)
+![A profile becomes small documents and one index; a query engine writes icebreakers and a chat engine answers questions](assets/how_it_works.svg)
 
 1. **Profile to documents.** Each profile is a JSON file. `profile_to_documents()` turns it into
    small documents, one per fact group. The groups are a summary, the career timeline, one per
@@ -71,7 +75,14 @@ print(chat.chat("Where does Lena live?"))  # Lena Okafor lives in Lisbon, Portug
 print(chat.chat("Which languages does she speak?"))  # "she" is rewritten to "Lena Okafor"
 ```
 
-## What made the answers right
+## How it does
+
+We asked five questions about each of the two people, twice each: the current job, the job before
+that, how long they have worked there, their languages, and their salary. All 20 answers were right.
+The salary is not in the profiles, and the bot said "The profile does not say." every time. An
+answer took 1 to 4 seconds on our machine, and the three icebreakers about 2.
+
+## What made it work
 
 The first version answered some easy questions wrong. Each fix changed the documents or the
 prompt, not the model:
@@ -92,6 +103,14 @@ The chat prompt also uses the clear grounding wording from
 step of reasoning. Only if the profile does not cover the question does the model say "The
 profile does not say."
 
+## From the notebooks
+
+| Notebook | Used here for |
+| --- | --- |
+| [Stage 2 · 1 · The RAG pipeline](../01_rag_pipeline.ipynb) | embed, store, retrieve, answer: the same steps with other names |
+| [Stage 2 · 2 · Loaders and chunking](../02_loaders_and_chunking.ipynb) | the clear grounding rule |
+| [Stage 2 · 3 · Conversational RAG](../03_conversational_rag.ipynb) | rewriting follow-up questions |
+
 ## Run it
 
 ```bash
@@ -101,6 +120,9 @@ uv run python 02-rag-fundamentals/profile-chat/app.py
 ```
 
 Open <http://127.0.0.1:7861> and pick a profile. Use `PORT=8000` to change the port.
+
+**Limits.** The profiles are short, so three documents are enough for every question here. A long
+profile may need more. The index lives in memory and is built again at every start.
 
 To add a person, put a new JSON file into [`profiles/`](profiles/) with the same keys as
 [`lena_okafor.json`](profiles/lena_okafor.json). The app lists every file in that folder.
