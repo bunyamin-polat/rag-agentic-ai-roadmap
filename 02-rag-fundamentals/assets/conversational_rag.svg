@@ -1,57 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Conversational RAG: rewrite the follow-up with the history, search with the rewritten question, answer with history and context, then save the turn">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; fill: #57606a; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="300" fill="#ffffff"/>
-  <text x="20" y="32" class="title">Conversational RAG: one more step before the search</text>
-
-  <!-- inputs -->
-  <rect x="20" y="62" width="160" height="62" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="36" y="84" class="tag">FOLLOW-UP</text>
-  <text x="36" y="106" class="bold">"Can I use one ...?"</text>
-  <rect x="20" y="140" width="160" height="62" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="36" y="162" class="tag">CHAT HISTORY</text>
-  <text x="36" y="184" class="bold">earlier messages</text>
-
-  <g stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)">
-    <path d="M184,93 L216,93"/>
-    <path d="M184,171 C200,171 200,110 216,110"/>
-  </g>
-
-  <!-- rewrite -->
-  <rect x="220" y="62" width="170" height="80" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="2"/>
-  <text x="236" y="84" class="tag">1 · REWRITE (LLM)</text>
-  <text x="236" y="106" class="bold">standalone question</text>
-  <text x="236" y="126" class="small">"... a company car ..."</text>
-
-  <line x1="394" y1="102" x2="426" y2="102" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- search -->
-  <rect x="430" y="62" width="160" height="80" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="446" y="84" class="tag">2 · SEARCH</text>
-  <text x="446" y="106" class="bold">top-k chunks</text>
-  <text x="446" y="126" class="small">with the new question</text>
-
-  <line x1="594" y1="102" x2="626" y2="102" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- answer -->
-  <rect x="630" y="62" width="250" height="80" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="2"/>
-  <text x="646" y="84" class="tag">3 · ANSWER (LLM)</text>
-  <text x="646" y="106" class="bold">history + context + question</text>
-  <text x="646" y="126" class="small">grounded prompt</text>
-
-  <!-- save -->
-  <path d="M755,146 L755,236 L104,236 L104,206" fill="none" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <text x="430" y="226" class="small" text-anchor="middle">4 · save the question and the answer in the history of this session</text>
-
-  <text x="20" y="282" class="small">For the first question of a session there is no history, so step 1 is skipped.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-label="Conversational RAG: one more step before the search. The history helps twice: to rewrite the question, and to write the answer." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Conversational RAG: one more step before the search</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F47230"/><stop offset="1" stop-color="#F2A600"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><marker id="a-data" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#00A588" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="408" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Conversational RAG: one more step before the search</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">The history helps twice: to rewrite the question, and to write the answer.</text>
+  <rect x="32" y="104" width="184" height="84" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="118" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(53.2 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+  <text x="92" y="141" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Follow-up</text>
+  <text x="46" y="174" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Can I use one …?</text>
+  <rect x="32" y="228" width="184" height="84" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="242" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(53.2 249.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></g>
+  <text x="92" y="265" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Chat history</text>
+  <text x="46" y="298" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">earlier messages</text>
+  <rect x="282" y="104" width="208" height="84" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="296" y="118" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(303.2 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.5 4l3.5 3.500L8.5 19z"/><path d="M14 6.500l3.5 3.5"/></g>
+  <text x="342" y="128" font-size="11.5" font-weight="700" fill="#4A2FB8" text-anchor="start" letter-spacing="0.6" xml:space="preserve">STEP 1</text>
+  <text x="342" y="147" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Rewrite</text>
+  <text x="296" y="174" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">a standalone question</text>
+  <rect x="546" y="104" width="176" height="84" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="560" y="118" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(567.2 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></g>
+  <text x="606" y="128" font-size="11.5" font-weight="700" fill="#00705C" text-anchor="start" letter-spacing="0.6" xml:space="preserve">STEP 2</text>
+  <text x="606" y="147" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Search</text>
+  <text x="560" y="174" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the top-k chunks</text>
+  <rect x="778" y="104" width="190" height="84" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="792" y="118" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(799.2 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="838" y="128" font-size="11.5" font-weight="700" fill="#4A2FB8" text-anchor="start" letter-spacing="0.6" xml:space="preserve">STEP 3</text>
+  <text x="838" y="147" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Answer</text>
+  <text x="792" y="174" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">history + chunks</text>
+  <path d="M221,146 L274,146" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M495,146 L538,146" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M727,146 L770,146" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M221,270 L332,270 Q344,270 344.059,258 L344.361,196" fill="none" stroke="#00A588" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-data)"/>
+  <path d="M873,193 L873,283 Q873,295 861,295.004 L224,295.198" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
+  <rect x="456.663" y="269.083" width="289.326" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="601.326" y="285.083" font-size="13" font-weight="600" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">STEP 4: save the question and the answer</text>
+  <rect x="32" y="350" width="936" height="40" rx="12" fill="#F5F7FA"/>
+  <g transform="translate(46 359) scale(0.916667)" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.500a6 6 0 1 1 7 0c-.8.6-1 1.200-1 2h-5c0-.8-.2-1.400-1-2z"/><path d="M10 20.500h4"/></g>
+  <text x="80" y="375" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">The first question of a chat has no history, so step 1 is skipped.</text>
 </svg>

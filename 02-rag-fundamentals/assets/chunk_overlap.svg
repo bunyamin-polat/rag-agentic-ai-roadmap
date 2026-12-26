@@ -1,32 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Without overlap a sentence can be cut between two chunks; with overlap the end of one chunk is repeated at the start of the next">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .row { font-size: 13px; font-weight: 600; fill: #57606a; }
-    .label { font-size: 13px; }
-    .small { font-size: 12px; fill: #57606a; }
-    .cut { font-size: 12px; font-weight: 600; fill: #B4363C; }
-    .ok { font-size: 12px; font-weight: 600; fill: #2F7A45; }
-  </style>
-  <rect width="900" height="250" fill="#ffffff"/>
-  <text x="20" y="32" class="title">Chunk overlap: repeat a little text so nothing is cut in half</text>
-
-  <!-- no overlap -->
-  <text x="20" y="80" class="row">overlap = 0</text>
-  <rect x="140" y="58" width="350" height="36" rx="6" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="152" y="81" class="label">... get vacation days in proportion to their working</text>
-  <rect x="496" y="58" width="300" height="36" rx="6" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="508" y="81" class="label">days. Request vacation in the HR ...</text>
-  <line x1="493" y1="50" x2="493" y2="102" stroke="#C44E52" stroke-width="2" stroke-dasharray="4 3"/>
-  <text x="493" y="118" class="cut" text-anchor="middle">sentence cut here</text>
-
-  <!-- with overlap -->
-  <text x="20" y="168" class="row">overlap = 40</text>
-  <rect x="140" y="146" width="350" height="36" rx="6" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="152" y="169" class="label">... get vacation days in proportion to their working</text>
-  <rect x="330" y="194" width="466" height="36" rx="6" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <rect x="330" y="194" width="160" height="36" rx="6" fill="#F3D9A6" stroke="none" opacity="0.7"/>
-  <text x="342" y="217" class="label">in proportion to their working days. Request vacation ...</text>
-  <text x="410" y="246" class="ok" text-anchor="middle">shared text (overlap)</text>
-  <text x="796" y="246" class="ok" text-anchor="end">the next chunk has the whole sentence</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-label="Chunk overlap: repeat a little text. A sentence that is cut in two is complete in the next chunk." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Chunk overlap: repeat a little text</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F47230"/><stop offset="1" stop-color="#F2A600"/></linearGradient><marker id="a-danger" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#E5484D" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="398" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Chunk overlap: repeat a little text</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">A sentence that is cut in two is complete in the next chunk.</text>
+  <text x="32" y="130" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">overlap = 0</text>
+  <rect x="180" y="100" width="390" height="50" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5"/>
+  <text x="194" y="131" font-size="14.5" font-weight="700" fill="#1757AC" text-anchor="start" xml:space="preserve">… get vacation days in proportion to their working</text>
+  <rect x="576" y="100" width="300" height="50" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="590" y="131" font-size="14.5" font-weight="700" fill="#B4430C" text-anchor="start" xml:space="preserve">days. Request vacation in the …</text>
+  <path d="M573,179 L573,161" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-danger)"/>
+  <text x="573" y="202" font-size="14" font-weight="700" fill="#A92025" text-anchor="middle" xml:space="preserve">the sentence is cut here</text>
+  <text x="32" y="258" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">overlap = 40</text>
+  <rect x="180" y="228" width="390" height="50" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5"/>
+  <text x="194" y="259" font-size="14.5" font-weight="700" fill="#1757AC" text-anchor="start" xml:space="preserve">… get vacation days in proportion to their working</text>
+  <rect x="352" y="286" width="218" height="50" rx="10" fill="#FFF8E6"/>
+  <rect x="352" y="286" width="524" height="50" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <rect x="353" y="287" width="217" height="48" rx="12" fill="#E59A00" fill-opacity=".28"/>
+  <text x="366" y="317" font-size="14.5" font-weight="700" fill="#B4430C" text-anchor="start" xml:space="preserve">in proportion to their working days. Request vacation in the HR …</text>
+  <text x="461" y="358" font-size="14" font-weight="700" fill="#8A5A00" text-anchor="middle" xml:space="preserve">shared text</text>
+  <text x="724" y="358" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">now the sentence is complete</text>
+  <text x="32" y="386" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">The price: the shared text is stored and embedded twice.</text>
 </svg>

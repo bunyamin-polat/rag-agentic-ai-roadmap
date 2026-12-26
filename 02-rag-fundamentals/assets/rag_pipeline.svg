@@ -1,61 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-label="The RAG pipeline: index documents once (load, split, embed, store), then for each question embed it, search, build a prompt, and generate the answer">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .phase { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; fill: #57606a; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; fill: #57606a; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="340" fill="#ffffff"/>
-  <text x="20" y="32" class="title">The RAG pipeline</text>
-
-  <!-- indexing -->
-  <text x="20" y="64" class="phase">1 · INDEXING (ONCE, BEFORE ANY QUESTION)</text>
-  <rect x="20" y="76" width="150" height="62" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="36" y="96" class="tag">LOAD</text>
-  <text x="36" y="118" class="bold">Documents</text>
-  <line x1="174" y1="107" x2="206" y2="107" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="210" y="76" width="150" height="62" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="226" y="96" class="tag">SPLIT</text>
-  <text x="226" y="118" class="bold">Chunks</text>
-  <line x1="364" y1="107" x2="396" y2="107" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="400" y="76" width="150" height="62" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="416" y="96" class="tag">EMBED</text>
-  <text x="416" y="118" class="bold">Vectors</text>
-  <line x1="554" y1="107" x2="586" y2="107" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="590" y="76" width="170" height="62" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="2"/>
-  <text x="606" y="96" class="tag">STORE</text>
-  <text x="606" y="118" class="bold">Vector store</text>
-
-  <!-- querying -->
-  <text x="20" y="190" class="phase">2 · RETRIEVAL AND GENERATION (FOR EVERY QUESTION)</text>
-  <rect x="20" y="202" width="150" height="62" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="36" y="222" class="tag">ASK</text>
-  <text x="36" y="244" class="bold">Question</text>
-  <line x1="174" y1="233" x2="206" y2="233" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="210" y="202" width="150" height="62" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="226" y="222" class="tag">EMBED</text>
-  <text x="226" y="244" class="bold">Question vector</text>
-  <line x1="364" y1="233" x2="586" y2="233" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="590" y="202" width="170" height="62" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="2"/>
-  <text x="606" y="222" class="tag">RETRIEVE</text>
-  <text x="606" y="244" class="bold">Top-k chunks</text>
-  <line x1="675" y1="142" x2="675" y2="198" stroke="#8172B3" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-  <text x="684" y="174" class="small">search the store</text>
-
-  <!-- generation -->
-  <path d="M760,233 L790,233 L790,300 L746,300" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="470" y="276" width="272" height="48" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="2"/>
-  <text x="486" y="296" class="tag">GENERATE</text>
-  <text x="486" y="314" class="small">prompt = question + chunks → LLM</text>
-  <line x1="466" y1="300" x2="414" y2="300" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="210" y="276" width="200" height="48" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="226" y="296" class="tag">ANSWER</text>
-  <text x="226" y="314" class="small">grounded answer + sources</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-label="The RAG pipeline. Index the documents once. After that, every question takes the second path." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>The RAG pipeline</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F47230"/><stop offset="1" stop-color="#F2A600"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><marker id="a-data" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#00A588" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="508" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">The RAG pipeline</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Index the documents once. After that, every question takes the second path.</text>
+  <rect x="24" y="94" width="952" height="158" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#9ADFD1" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="119" font-size="12" font-weight="700" fill="#00705C" text-anchor="start" letter-spacing="0.8" xml:space="preserve">1 · INDEXING: ONCE, BEFORE ANY QUESTION</text>
+  <rect x="44" y="134" width="198" height="96" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="58" y="148" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(65.2 155.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h7l4 4v11H8z"/><path d="M15 3v4h4"/><path d="M5 7v14h11"/></g>
+  <text x="104" y="171" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Documents</text>
+  <text x="58" y="204" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">load the files</text>
+  <rect x="282" y="134" width="198" height="96" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="296" y="148" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(303.2 155.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.200 8.300L20 16M8.200 15.700L20 8"/></g>
+  <text x="342" y="171" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Chunks</text>
+  <text x="296" y="204" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">split into pieces</text>
+  <rect x="520" y="134" width="198" height="96" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="534" y="148" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(541.2 155.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L7 20M17 4l-2 16M4 9h16.500M3.5 15H20"/></g>
+  <text x="580" y="171" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Vectors</text>
+  <text x="534" y="204" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">embed each chunk</text>
+  <rect x="758" y="134" width="198" height="96" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="772" y="148" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(779.2 155.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.800"/><path d="M4.5 5.500v13c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800v-13"/><path d="M4.5 12c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800"/></g>
+  <text x="818" y="171" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Vector store</text>
+  <text x="772" y="204" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">keep text and vector</text>
+  <path d="M247,182 L274,182" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M485,182 L512,182" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M723,182 L750,182" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="24" y="296" width="952" height="192" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#A3DDB7" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="321" font-size="12" font-weight="700" fill="#0B6B2E" text-anchor="start" letter-spacing="0.8" xml:space="preserve">2 · RETRIEVAL AND GENERATION: FOR EVERY QUESTION</text>
+  <rect x="44" y="342" width="158.4" height="122" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="58" y="356" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(65.2 363.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.5 2.5 0 1 1 3.600 2.300c-.8.4-1.100.9-1.100 1.700"/><path d="M12 16.800v.1"/></g>
+  <text x="104" y="379" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Question</text>
+  <text x="58" y="412" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Can I eat in</text>
+  <text x="58" y="431" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">company vehicles?</text>
+  <rect x="232.4" y="342" width="158.4" height="122" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="246.4" y="356" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(253.6 363.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L7 20M17 4l-2 16M4 9h16.500M3.5 15H20"/></g>
+  <text x="292.4" y="371" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Question</text>
+  <text x="292.4" y="390" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">vector</text>
+  <text x="246.4" y="414" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the same</text>
+  <text x="246.4" y="433" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">embedding model</text>
+  <rect x="420.8" y="342" width="158.4" height="122" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="434.8" y="356" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(442 363.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></g>
+  <text x="480.8" y="372" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Top-k</text>
+  <text x="480.8" y="392" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">chunks</text>
+  <text x="434.8" y="416" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the closest pieces,</text>
+  <text x="434.8" y="435" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">such as 3</text>
+  <rect x="609.2" y="342" width="158.4" height="122" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="623.2" y="356" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(630.4 363.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="669.2" y="371" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Prompt +</text>
+  <text x="669.2" y="390" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">model</text>
+  <text x="623.2" y="414" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">question and</text>
+  <text x="623.2" y="433" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">chunks together</text>
+  <rect x="797.6" y="342" width="158.4" height="122" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="811.6" y="356" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(818.8 363.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="857.6" y="379" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Answer</text>
+  <text x="811.6" y="412" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">with its sources</text>
+  <path d="M207.4,403 L224.4,403" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M395.8,403 L412.8,403" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M584.2,403 L601.2,403" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M772.6,403 L789.6,403" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M817.4,235 C817.4,285 500,284 500,334" fill="none" stroke="#00A588" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-data)"/>
+  <rect x="598.058" y="273" width="121.284" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="658.7" y="289" font-size="13" font-weight="600" fill="#00705C" text-anchor="middle" xml:space="preserve">search the store</text>
 </svg>
