@@ -1,62 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" role="img" aria-label="The model scores possible next words, one is picked and appended, and the loop repeats">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .label { font-size: 14px; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .tag { font-size: 12px; font-weight: 600; fill: #57606a; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="860" height="300" fill="#ffffff"/>
-  <text x="20" y="32" class="title">Text is generated one token at a time</text>
-
-  <!-- text so far -->
-  <rect x="20" y="108" width="210" height="56" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="34" y="128" class="tag">text so far</text>
-  <text x="34" y="150" class="label">The cat sat on the</text>
-
-  <line x1="236" y1="136" x2="266" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- model -->
-  <rect x="272" y="106" width="120" height="60" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="2"/>
-  <text x="332" y="141" class="bold" text-anchor="middle">Model</text>
-
-  <line x1="398" y1="136" x2="428" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- probabilities -->
-  <rect x="434" y="58" width="210" height="160" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="448" y="80" class="tag">next-token probabilities</text>
-  <text x="448" y="104" class="label">mat</text>
-  <rect x="500" y="93" width="110" height="14" rx="3" fill="#55A868"/>
-  <text x="615" y="105" class="small">54%</text>
-  <text x="448" y="128" class="label">sofa</text>
-  <rect x="500" y="117" width="37" height="14" rx="3" fill="#7F9CC4"/>
-  <text x="542" y="129" class="small">18%</text>
-  <text x="448" y="152" class="label">floor</text>
-  <rect x="500" y="141" width="27" height="14" rx="3" fill="#7F9CC4"/>
-  <text x="532" y="153" class="small">13%</text>
-  <text x="448" y="176" class="label">bed</text>
-  <rect x="500" y="165" width="18" height="14" rx="3" fill="#7F9CC4"/>
-  <text x="523" y="177" class="small">9%</text>
-  <text x="448" y="200" class="label">other</text>
-  <rect x="500" y="189" width="10" height="14" rx="3" fill="#7F9CC4"/>
-  <text x="515" y="201" class="small">5%</text>
-
-  <line x1="650" y1="136" x2="680" y2="136" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- pick -->
-  <rect x="686" y="106" width="154" height="60" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="763" y="130" class="tag" text-anchor="middle">pick one token</text>
-  <text x="763" y="152" class="bold" text-anchor="middle">→ "mat"</text>
-  <text x="763" y="186" class="small" text-anchor="middle">temperature, top-k, top-p</text>
-  <text x="763" y="202" class="small" text-anchor="middle">control this choice</text>
-
-  <!-- loop back -->
-  <path d="M763,212 L763,250 L125,250 L125,172" fill="none" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <text x="444" y="274" class="small" text-anchor="middle">append "mat" to the text and repeat until the answer is finished</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-label="A model writes one token at a time. It scores every possible next token, picks one, adds it to the text, and starts again." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>A model writes one token at a time</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#257DE0"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="438" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">A model writes one token at a time</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">It scores every possible next token, picks one, adds it to the text, and starts again.</text>
+  <rect x="32" y="168" width="200" height="104" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="182" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(53.2 189.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></g>
+  <text x="92" y="205" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Text so far</text>
+  <text x="46" y="238" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">The cat sat on the …</text>
+  <rect x="290" y="168" width="150" height="104" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="347" y="178" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(354.2 185.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="365" y="237" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Model</text>
+  <text x="365" y="256" font-size="14" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">scores all tokens</text>
+  <rect x="498" y="108" width="262" height="224" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="516" y="134" font-size="11.5" font-weight="700" fill="#334155" text-anchor="start" letter-spacing="0.6" xml:space="preserve">NEXT-TOKEN PROBABILITIES</text>
+  <text x="516" y="169" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">mat</text>
+  <rect x="572" y="154" width="126.9" height="20" rx="5" fill="#16A34A" fill-opacity="1"/>
+  <text x="705.9" y="169" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">54%</text>
+  <text x="516" y="203" font-size="15" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">sofa</text>
+  <rect x="572" y="188" width="42.3" height="20" rx="5" fill="#257DE0" fill-opacity="0.55"/>
+  <text x="621.3" y="203" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">18%</text>
+  <text x="516" y="237" font-size="15" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">floor</text>
+  <rect x="572" y="222" width="30.55" height="20" rx="5" fill="#257DE0" fill-opacity="0.55"/>
+  <text x="609.55" y="237" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">13%</text>
+  <text x="516" y="271" font-size="15" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">bed</text>
+  <rect x="572" y="256" width="21.15" height="20" rx="5" fill="#257DE0" fill-opacity="0.55"/>
+  <text x="600.15" y="271" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">9%</text>
+  <text x="516" y="305" font-size="15" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">other</text>
+  <rect x="572" y="290" width="11.75" height="20" rx="5" fill="#257DE0" fill-opacity="0.55"/>
+  <text x="590.75" y="305" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">5%</text>
+  <rect x="818" y="168" width="150" height="104" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="875" y="178" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(882.2 185.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></g>
+  <text x="893" y="237" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">“mat”</text>
+  <text x="893" y="256" font-size="14" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">the picked token</text>
+  <path d="M237,220 L282,220" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M445,220 L490,220" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M765,220 L810,220" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M893,277 L893,354 Q893,366 881,366 L144,366 Q132,366 132,354 L132,280" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
+  <rect x="309.691" y="354.5" width="405.618" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="512.5" y="370.5" font-size="13" font-weight="600" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">add “mat” to the text and repeat, until the answer is finished</text>
+  <text x="500" y="414" font-size="14.5" font-weight="400" fill="#152238" text-anchor="middle" xml:space="preserve">Temperature, top-k, and top-p control the pick.</text>
 </svg>

@@ -1,3 +1,7 @@
+![Stage 1: LLM Foundations](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 1 — LLM Foundations](../README.md) › Message Analyzer</sub>
+
 # Message Analyzer
 
 **Stage 1 project.** A small Flask web app for a customer support team. Paste a customer
@@ -14,7 +18,7 @@ The results appear side by side, so you can compare models on speed and quality.
 
 ## How it works
 
-![How the Message Analyzer works](assets/how_it_works.svg)
+![The browser sends a message, Flask checks it, the model fills a JSON schema, and Pydantic checks every field](assets/how_it_works.svg)
 
 1. The browser sends the message and the chosen models to `POST /api/analyze`.
 2. Flask checks the input (not empty, not too long, 1–3 models).
@@ -57,6 +61,36 @@ Two layers protect the app:
 The prompt still matters. The rules in `SYSTEM_PROMPT` ("2 to 4 sentences", "do not invent
 phone numbers or use placeholders like [Name]") made the replies shorter and safer to send.
 
+## How it does
+
+We sent the three example messages of the page to two models, twice each. Both models gave the same
+fields in both runs:
+
+| Message | gpt-oss:20b | qwen3:1.7b |
+| --- | --- | --- |
+| charged twice, wants it fixed today | negative, 20 · billing · high | negative, **85** · billing · high |
+| package is late, asks where it is | negative, 20 · delivery · medium | negative, 50 · delivery · high |
+| thanks for the headphones | positive, 90 · product · low | positive, 100 · product · low |
+
+An answer took about 2 seconds on our machine. Look at the first line: the small model says
+"negative", but its score is 85 out of 100, which means very positive. The JSON is valid, and every
+field has the right type. So a schema guarantees the **form** of an answer, not that it makes sense.
+
+## What made it work
+
+| Problem | Fix |
+| --- | --- |
+| Free text cannot be read by a program. | A JSON schema, built from a Pydantic class, limits what the model can write. |
+| A model may put made-up phone numbers or blanks such as [Name] into its reply. | The system prompt forbids both. |
+| Reasoning models think for a long time. | They get `think="low"`; other models get no thinking setting, because they would return an error. |
+
+## From the notebooks
+
+| Notebook | Used here for |
+| --- | --- |
+| [Stage 1 · 1 · Prompt engineering](../01_prompt_engineering.ipynb) | the system message with rules, temperature 0 |
+| [Stage 1 · 2 · LangChain basics](../02_langchain_basics.ipynb) | structured output with a Pydantic class |
+
 ## Run it
 
 ```bash
@@ -66,7 +100,10 @@ uv run python 01-llm-foundations/message-analyzer/app.py
 
 Open <http://127.0.0.1:5050>. Use `PORT=8000` to change the port.
 
-## API
+**Limits.** The app sends one message to each model, one model after the other. It does not check
+whether the label and the score fit together. A person should read a reply before it is sent.
+
+### API
 
 ```bash
 curl -X POST http://127.0.0.1:5050/api/analyze \

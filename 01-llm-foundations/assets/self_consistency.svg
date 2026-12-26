@@ -1,82 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" role="img" aria-label="The same question is answered five times; the most common answer wins">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .label { font-size: 14px; }
-    .bold { font-size: 15px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="860" height="330" fill="#ffffff"/>
-  <text x="20" y="32" class="title">Self-consistency: ask several times, keep the most common answer</text>
-
-  <!-- question -->
-  <rect x="20" y="148" width="150" height="50" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="95" y="170" class="label" text-anchor="middle">Same question</text>
-  <text x="95" y="188" class="small" text-anchor="middle">temperature &gt; 0</text>
-
-  <!-- fan out -->
-  <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
-    <path d="M174,173 C200,173 200,78 226,78"/>
-    <path d="M174,173 C200,173 200,126 226,126"/>
-    <path d="M174,173 L226,173"/>
-    <path d="M174,173 C200,173 200,220 226,220"/>
-    <path d="M174,173 C200,173 200,268 226,268"/>
-  </g>
-
-  <!-- paths -->
-  <g fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5">
-    <rect x="230" y="60" width="170" height="36" rx="8"/>
-    <rect x="230" y="108" width="170" height="36" rx="8"/>
-    <rect x="230" y="155" width="170" height="36" rx="8"/>
-    <rect x="230" y="202" width="170" height="36" rx="8"/>
-    <rect x="230" y="250" width="170" height="36" rx="8"/>
-  </g>
-  <text x="315" y="83" class="label" text-anchor="middle">Reasoning path 1</text>
-  <text x="315" y="131" class="label" text-anchor="middle">Reasoning path 2</text>
-  <text x="315" y="178" class="label" text-anchor="middle">Reasoning path 3</text>
-  <text x="315" y="225" class="label" text-anchor="middle">Reasoning path 4</text>
-  <text x="315" y="273" class="label" text-anchor="middle">Reasoning path 5</text>
-
-  <!-- answers -->
-  <g stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)">
-    <line x1="404" y1="78" x2="436" y2="78"/>
-    <line x1="404" y1="126" x2="436" y2="126"/>
-    <line x1="404" y1="173" x2="436" y2="173"/>
-    <line x1="404" y1="220" x2="436" y2="220"/>
-    <line x1="404" y1="268" x2="436" y2="268"/>
-  </g>
-  <rect x="440" y="60" width="60" height="36" rx="8" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="470" y="84" class="bold" text-anchor="middle">67</text>
-  <rect x="440" y="108" width="60" height="36" rx="8" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="470" y="132" class="bold" text-anchor="middle">67</text>
-  <rect x="440" y="155" width="60" height="36" rx="8" fill="#FBEAEA" stroke="#C44E52" stroke-width="1.5"/>
-  <text x="470" y="179" class="bold" text-anchor="middle">35</text>
-  <rect x="440" y="202" width="60" height="36" rx="8" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="470" y="226" class="bold" text-anchor="middle">67</text>
-  <rect x="440" y="250" width="60" height="36" rx="8" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="470" y="274" class="bold" text-anchor="middle">67</text>
-
-  <!-- converge -->
-  <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
-    <path d="M504,78 C530,78 530,173 556,173"/>
-    <path d="M504,126 C530,126 530,173 556,173"/>
-    <path d="M504,173 L556,173"/>
-    <path d="M504,220 C530,220 530,173 556,173"/>
-    <path d="M504,268 C530,268 530,173 556,173"/>
-  </g>
-
-  <rect x="560" y="146" width="140" height="54" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="2"/>
-  <text x="630" y="171" class="bold" text-anchor="middle">Majority vote</text>
-  <text x="630" y="190" class="small" text-anchor="middle">67 wins 4 to 1</text>
-
-  <line x1="704" y1="173" x2="736" y2="173" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="740" y="148" width="100" height="50" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="2"/>
-  <text x="790" y="179" class="bold" text-anchor="middle">Answer: 67</text>
-
-  <text x="20" y="316" class="small">Wrong runs tend to make different mistakes, while correct runs agree. The cost: N runs use N times the tokens.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-label="Self-consistency: ask several times, keep the most common answer. When I was 6, my sister was half my age. Now I am 70. How old is she?" font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Self-consistency: ask several times, keep the most common answer</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#257DE0"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="448" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Self-consistency: ask several times, keep the most common answer</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">When I was 6, my sister was half my age. Now I am 70. How old is she?</text>
+  <rect x="32" y="180" width="176" height="110" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="102" y="193" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(109.2 200.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.5 2.5 0 1 1 3.600 2.300c-.8.4-1.100.9-1.100 1.700"/><path d="M12 16.800v.1"/></g>
+  <text x="120" y="252" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Same question</text>
+  <text x="120" y="271" font-size="14" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">temperature above 0</text>
+  <rect x="652" y="180" width="160" height="110" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="714" y="193" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(721.2 200.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></g>
+  <text x="732" y="252" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Majority vote</text>
+  <text x="732" y="271" font-size="14" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">67 wins 4 to 1</text>
+  <rect x="862" y="180" width="106" height="110" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="897" y="199.5" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(904.2 206.7) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="915" y="264.5" font-size="22" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">67</text>
+  <rect x="282" y="98" width="190" height="46" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5"/>
+  <text x="377" y="126" font-size="14.5" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">reasoning path 1</text>
+  <rect x="512" y="98" width="70" height="46" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="547" y="128" font-size="18" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">67</text>
+  <path d="M213,235 C249,235 238,121 274,121" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M477,121 L504,121" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M587,121 C617,121 614,235 644,235" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="282" y="154" width="190" height="46" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5"/>
+  <text x="377" y="182" font-size="14.5" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">reasoning path 2</text>
+  <rect x="512" y="154" width="70" height="46" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="547" y="184" font-size="18" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">67</text>
+  <path d="M213,235 C249,235 238,177 274,177" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M477,177 L504,177" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M587,177 C617,177 614,235 644,235" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="282" y="210" width="190" height="46" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5"/>
+  <text x="377" y="238" font-size="14.5" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">reasoning path 3</text>
+  <rect x="512" y="210" width="70" height="46" rx="14" fill="#FFF0F0" stroke="#F6B8BA" stroke-width="1.5"/>
+  <text x="547" y="240" font-size="18" font-weight="700" fill="#A92025" text-anchor="middle" xml:space="preserve">17</text>
+  <path d="M213,235 C249,235 238,233 274,233" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M477,233 L504,233" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M587,233 C617,233 614,235 644,235" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="282" y="266" width="190" height="46" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5"/>
+  <text x="377" y="294" font-size="14.5" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">reasoning path 4</text>
+  <rect x="512" y="266" width="70" height="46" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="547" y="296" font-size="18" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">67</text>
+  <path d="M213,235 C249,235 238,289 274,289" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M477,289 L504,289" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M587,289 C617,289 614,235 644,235" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="282" y="322" width="190" height="46" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5"/>
+  <text x="377" y="350" font-size="14.5" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">reasoning path 5</text>
+  <rect x="512" y="322" width="70" height="46" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="547" y="352" font-size="18" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">67</text>
+  <path d="M213,235 C249,235 238,345 274,345" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M477,345 L504,345" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M587,345 C617,345 614,235 644,235" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M817,235 L854,235" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="32" y="390" width="936" height="40" rx="12" fill="#F5F7FA"/>
+  <g transform="translate(46 399) scale(0.916667)" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.500a6 6 0 1 1 7 0c-.8.6-1 1.200-1 2h-5c0-.8-.2-1.400-1-2z"/><path d="M10 20.500h4"/></g>
+  <text x="80" y="415" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Wrong runs make different mistakes, right runs agree. The price: five runs use five times the tokens.</text>
 </svg>

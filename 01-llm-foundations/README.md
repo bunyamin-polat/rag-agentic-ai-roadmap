@@ -1,10 +1,14 @@
+![Stage 1: LLM Foundations](assets/banner.svg)
+
+<sub>[Roadmap](../README.md) › Stage 1</sub>
+
 # Stage 1 — LLM Foundations
 
 Learn how to work with a large language model (LLM) from code. You will see how it reads text
 and how to write prompts that work. Then you build chains and agents with LangChain, and turn
 the model's answers into data that an app can use.
 
-![Stage 1 path](assets/stage_map.svg)
+![The path of Stage 1: three notebooks, then the Message Analyzer project](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -46,11 +50,11 @@ runs; no account is needed. Open a notebook and select the `.venv` Python kernel
 An LLM writes **one token at a time**. It scores all possible next tokens, picks one, adds it
 to the text, and repeats. Every prompting technique in this stage is a way to steer that loop.
 
-![Text is generated one token at a time](assets/next_token_loop.svg)
+![The model scores all tokens, picks one, adds it to the text, and repeats](assets/next_token_loop.svg)
 
 ## What the notebooks show
 
-![Temperature changes how the next word is picked](assets/temperature.png)
+![Three bar charts: at a low temperature one word gets 96%, at a high one the words share the probability](assets/temperature.png)
 
 Notebook 1 turns the model's scores for the next word into probabilities. At temperature 0.3,
 "mat" gets 96% of the probability. At 2.0 it gets only 34%, and even "moon" gets 3%: higher

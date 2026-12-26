@@ -1,81 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-label="Every LangChain component can be run with invoke, batch, or stream">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .label { font-size: 13px; }
-    .small { font-size: 12px; fill: #57606a; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 600; fill: #3B5E96; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="320" fill="#ffffff"/>
-  <text x="20" y="32" class="title">Three ways to run any model, prompt, or chain</text>
-
-  <!-- invoke -->
-  <text x="20" y="84" class="mono">.invoke()</text>
-  <rect x="140" y="64" width="110" height="32" rx="8" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="195" y="85" class="label" text-anchor="middle">1 input</text>
-  <line x1="254" y1="80" x2="306" y2="80" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="310" y="60" width="120" height="40" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="2"/>
-  <text x="370" y="85" class="bold" text-anchor="middle">chain</text>
-  <line x1="434" y1="80" x2="486" y2="80" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="490" y="64" width="110" height="32" rx="8" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="545" y="85" class="label" text-anchor="middle">1 output</text>
-  <text x="630" y="85" class="small">One request, wait for the full answer.</text>
-
-  <!-- batch -->
-  <text x="20" y="174" class="mono">.batch()</text>
-  <g fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5">
-    <rect x="140" y="124" width="110" height="28" rx="8"/>
-    <rect x="140" y="160" width="110" height="28" rx="8"/>
-    <rect x="140" y="196" width="110" height="28" rx="8"/>
-  </g>
-  <text x="195" y="143" class="label" text-anchor="middle">input 1</text>
-  <text x="195" y="179" class="label" text-anchor="middle">input 2</text>
-  <text x="195" y="215" class="label" text-anchor="middle">input 3</text>
-  <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
-    <path d="M254,138 C280,138 280,174 306,174"/>
-    <path d="M254,174 L306,174"/>
-    <path d="M254,210 C280,210 280,174 306,174"/>
-  </g>
-  <rect x="310" y="154" width="120" height="40" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="2"/>
-  <text x="370" y="179" class="bold" text-anchor="middle">chain</text>
-  <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
-    <path d="M434,174 C460,174 460,138 486,138"/>
-    <path d="M434,174 L486,174"/>
-    <path d="M434,174 C460,174 460,210 486,210"/>
-  </g>
-  <g fill="#E9F5EC" stroke="#55A868" stroke-width="1.5">
-    <rect x="490" y="124" width="110" height="28" rx="8"/>
-    <rect x="490" y="160" width="110" height="28" rx="8"/>
-    <rect x="490" y="196" width="110" height="28" rx="8"/>
-  </g>
-  <text x="545" y="143" class="label" text-anchor="middle">output 1</text>
-  <text x="545" y="179" class="label" text-anchor="middle">output 2</text>
-  <text x="545" y="215" class="label" text-anchor="middle">output 3</text>
-  <text x="630" y="170" class="small">Many inputs in one call. Sent at the</text>
-  <text x="630" y="187" class="small">same time, results come back in order.</text>
-
-  <!-- stream -->
-  <text x="20" y="274" class="mono">.stream()</text>
-  <rect x="140" y="254" width="110" height="32" rx="8" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="195" y="275" class="label" text-anchor="middle">1 input</text>
-  <line x1="254" y1="270" x2="306" y2="270" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="310" y="250" width="120" height="40" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="2"/>
-  <text x="370" y="275" class="bold" text-anchor="middle">chain</text>
-  <line x1="434" y1="270" x2="486" y2="270" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <g fill="#E9F5EC" stroke="#55A868" stroke-width="1.5">
-    <rect x="490" y="256" width="34" height="28" rx="6"/>
-    <rect x="528" y="256" width="34" height="28" rx="6"/>
-    <rect x="566" y="256" width="34" height="28" rx="6"/>
-  </g>
-  <text x="507" y="275" class="label" text-anchor="middle">To</text>
-  <text x="545" y="275" class="label" text-anchor="middle">ky</text>
-  <text x="583" y="275" class="label" text-anchor="middle">o</text>
-  <text x="630" y="266" class="small">Pieces arrive while the model writes.</text>
-  <text x="630" y="283" class="small">Chat apps use this to show text live.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-label="Three ways to run any model, prompt, or chain. Every LangChain building block has the same three methods." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Three ways to run any model, prompt, or chain</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#257DE0"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="478" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Three ways to run any model, prompt, or chain</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Every LangChain building block has the same three methods.</text>
+  <rect x="32" y="104" width="936" height="84" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="50" y="132" width="103" height="28" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.2"/>
+  <text x="101.5" y="151.4" font-size="15" font-weight="400" fill="#1757AC" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">.invoke()</text>
+  <rect x="392" y="121" width="120" height="50" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5"/>
+  <text x="452" y="152" font-size="16" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">chain</text>
+  <rect x="214" y="129" width="118" height="34" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="273" y="151" font-size="14" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">1 input</text>
+  <path d="M337,146 L384,146" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="572" y="129" width="122" height="34" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="633" y="151" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">1 answer</text>
+  <path d="M517,146 L564,146" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <text x="722" y="141" font-size="14" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">One input, one answer.</text>
+  <text x="722" y="163" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">You wait for the full text.</text>
+  <rect x="32" y="204" width="936" height="142" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="50" y="261" width="94" height="28" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.2"/>
+  <text x="97" y="280.4" font-size="15" font-weight="400" fill="#1757AC" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">.batch()</text>
+  <rect x="392" y="250" width="120" height="50" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5"/>
+  <text x="452" y="281" font-size="16" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">chain</text>
+  <rect x="214" y="216" width="118" height="34" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="273" y="238" font-size="14" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">input 1</text>
+  <path d="M337,233 C361,233 360,275 384,275" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="572" y="216" width="122" height="34" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="633" y="238" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">answer 1</text>
+  <path d="M517,275 C541,275 540,233 564,233" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="214" y="258" width="118" height="34" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="273" y="280" font-size="14" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">input 2</text>
+  <path d="M337,275 L384,275" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="572" y="258" width="122" height="34" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="633" y="280" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">answer 2</text>
+  <path d="M517,275 L564,275" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="214" y="300" width="118" height="34" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="273" y="322" font-size="14" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">input 3</text>
+  <path d="M337,317 C361,317 360,275 384,275" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="572" y="300" width="122" height="34" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="633" y="322" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">answer 3</text>
+  <path d="M517,275 C541,275 540,317 564,317" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <text x="722" y="270" font-size="14" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Many inputs in one call.</text>
+  <text x="722" y="292" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">The answers keep the order.</text>
+  <rect x="32" y="362" width="936" height="84" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="50" y="390" width="103" height="28" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.2"/>
+  <text x="101.5" y="409.4" font-size="15" font-weight="400" fill="#1757AC" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">.stream()</text>
+  <rect x="392" y="379" width="120" height="50" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5"/>
+  <text x="452" y="410" font-size="16" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">chain</text>
+  <rect x="214" y="387" width="118" height="34" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="273" y="409" font-size="14" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">1 input</text>
+  <path d="M337,404 L384,404" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="572" y="387" width="38" height="34" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="591" y="409" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">To</text>
+  <rect x="614" y="387" width="38" height="34" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="633" y="409" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">ky</text>
+  <rect x="656" y="387" width="38" height="34" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="675" y="409" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">o</text>
+  <path d="M517,404 L564,404" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <text x="722" y="399" font-size="14" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Pieces arrive one by one.</text>
+  <text x="722" y="421" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Chat apps show text live.</text>
 </svg>

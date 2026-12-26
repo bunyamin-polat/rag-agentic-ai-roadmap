@@ -1,67 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Three memory strategies: send the full history, send only the last messages, or send a summary plus the last messages">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .head { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-    .good { font-size: 12px; fill: #2F7A45; }
-    .bad { font-size: 12px; fill: #B4363C; }
-    .msg { font-size: 11px; fill: #1f2328; }
-  </style>
-  <rect width="900" height="330" fill="#ffffff"/>
-  <text x="20" y="32" class="title">What do we send to the model on each turn?</text>
-  <text x="250" y="58" class="small">messages sent with the new question (oldest → newest)</text>
-
-  <!-- full history -->
-  <text x="20" y="96" class="head">Full history</text>
-  <text x="20" y="114" class="small">send every message</text>
-  <g stroke-width="1.2">
-    <rect x="250" y="80" width="40" height="36" rx="5" fill="#EFEDF7" stroke="#8172B3"/>
-    <rect x="296" y="80" width="40" height="36" rx="5" fill="#FCEFE6" stroke="#DD8452"/>
-    <rect x="342" y="80" width="40" height="36" rx="5" fill="#E8EEF8" stroke="#4C72B0"/>
-    <rect x="388" y="80" width="40" height="36" rx="5" fill="#FCEFE6" stroke="#DD8452"/>
-    <rect x="434" y="80" width="40" height="36" rx="5" fill="#E8EEF8" stroke="#4C72B0"/>
-    <rect x="480" y="80" width="40" height="36" rx="5" fill="#FCEFE6" stroke="#DD8452"/>
-    <rect x="526" y="80" width="40" height="36" rx="5" fill="#E8EEF8" stroke="#4C72B0"/>
-    <rect x="572" y="80" width="40" height="36" rx="5" fill="#FCEFE6" stroke="#DD8452" stroke-width="2"/>
-  </g>
-  <text x="270" y="102" class="msg" text-anchor="middle">sys</text>
-  <text x="592" y="102" class="msg" text-anchor="middle">new</text>
-  <text x="640" y="94" class="good">+ remembers everything</text>
-  <text x="640" y="112" class="bad">− grows every turn, then too long</text>
-
-  <!-- trimmed -->
-  <text x="20" y="186" class="head">Trimmed</text>
-  <text x="20" y="204" class="small">keep only the last messages</text>
-  <g stroke-width="1.2">
-    <rect x="250" y="170" width="40" height="36" rx="5" fill="#EFEDF7" stroke="#8172B3"/>
-    <rect x="296" y="170" width="40" height="36" rx="5" fill="#ffffff" stroke="#D0D7DE" stroke-dasharray="3 3"/>
-    <rect x="342" y="170" width="40" height="36" rx="5" fill="#ffffff" stroke="#D0D7DE" stroke-dasharray="3 3"/>
-    <rect x="388" y="170" width="40" height="36" rx="5" fill="#ffffff" stroke="#D0D7DE" stroke-dasharray="3 3"/>
-    <rect x="434" y="170" width="40" height="36" rx="5" fill="#ffffff" stroke="#D0D7DE" stroke-dasharray="3 3"/>
-    <rect x="480" y="170" width="40" height="36" rx="5" fill="#FCEFE6" stroke="#DD8452"/>
-    <rect x="526" y="170" width="40" height="36" rx="5" fill="#E8EEF8" stroke="#4C72B0"/>
-    <rect x="572" y="170" width="40" height="36" rx="5" fill="#FCEFE6" stroke="#DD8452" stroke-width="2"/>
-  </g>
-  <text x="270" y="192" class="msg" text-anchor="middle">sys</text>
-  <text x="385" y="223" class="small" text-anchor="middle">dropped</text>
-  <text x="592" y="192" class="msg" text-anchor="middle">new</text>
-  <text x="640" y="184" class="good">+ stays short and cheap</text>
-  <text x="640" y="202" class="bad">− forgets early facts</text>
-
-  <!-- summary -->
-  <text x="20" y="276" class="head">Summary</text>
-  <text x="20" y="294" class="small">summary of old + last messages</text>
-  <g stroke-width="1.2">
-    <rect x="250" y="260" width="40" height="36" rx="5" fill="#EFEDF7" stroke="#8172B3"/>
-    <rect x="296" y="260" width="178" height="36" rx="5" fill="#E9F5EC" stroke="#55A868"/>
-    <rect x="480" y="260" width="40" height="36" rx="5" fill="#FCEFE6" stroke="#DD8452"/>
-    <rect x="526" y="260" width="40" height="36" rx="5" fill="#E8EEF8" stroke="#4C72B0"/>
-    <rect x="572" y="260" width="40" height="36" rx="5" fill="#FCEFE6" stroke="#DD8452" stroke-width="2"/>
-  </g>
-  <text x="270" y="282" class="msg" text-anchor="middle">sys</text>
-  <text x="385" y="282" class="msg" text-anchor="middle">summary of older turns</text>
-  <text x="592" y="282" class="msg" text-anchor="middle">new</text>
-  <text x="640" y="274" class="good">+ short, keeps key facts</text>
-  <text x="640" y="292" class="bad">− one extra model call to summarize</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-label="Three ways to remember a conversation. The model forgets everything between two calls, so the app sends the past again." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Three ways to remember a conversation</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#257DE0"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs>
+  <rect x="1" y="1" width="998" height="518" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Three ways to remember a conversation</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">The model forgets everything between two calls, so the app sends the past again.</text>
+  <rect x="32" y="100" width="936" height="112" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="52" y="150" font-size="18" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Full history</text>
+  <text x="52" y="174" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">send every message</text>
+  <rect x="286" y="134" width="40" height="44" rx="9" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.6"/>
+  <text x="306" y="161" font-size="13" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">sys</text>
+  <rect x="333" y="134" width="40" height="44" rx="9" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.6"/>
+  <rect x="380" y="134" width="40" height="44" rx="9" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.6"/>
+  <rect x="427" y="134" width="40" height="44" rx="9" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.6"/>
+  <rect x="474" y="134" width="40" height="44" rx="9" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.6"/>
+  <rect x="521" y="134" width="40" height="44" rx="9" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.6"/>
+  <rect x="568" y="134" width="40" height="44" rx="9" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.6"/>
+  <rect x="615" y="134" width="48" height="44" rx="9" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.6"/>
+  <text x="639" y="161" font-size="13" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">new</text>
+  <g transform="translate(688 127) scale(0.833333)" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="716" y="143" font-size="14.5" font-weight="700" fill="#0B6B2E" text-anchor="start" xml:space="preserve">remembers everything</text>
+  <g transform="translate(688 163) scale(0.833333)" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.800 20h18.400z"/><path d="M12 10v4.500M12 17.200v.1"/></g>
+  <text x="716" y="179" font-size="14.5" font-weight="700" fill="#A92025" text-anchor="start" xml:space="preserve">grows with every turn</text>
+  <rect x="32" y="228" width="936" height="112" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="52" y="278" font-size="18" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Trimmed</text>
+  <text x="52" y="302" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">send only the last messages</text>
+  <rect x="286" y="262" width="40" height="44" rx="9" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.6"/>
+  <text x="306" y="289" font-size="13" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">sys</text>
+  <rect x="333" y="262" width="40" height="44" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <rect x="380" y="262" width="40" height="44" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <rect x="427" y="262" width="40" height="44" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <rect x="474" y="262" width="40" height="44" rx="9" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <rect x="521" y="262" width="40" height="44" rx="9" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.6"/>
+  <rect x="568" y="262" width="40" height="44" rx="9" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.6"/>
+  <rect x="615" y="262" width="48" height="44" rx="9" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.6"/>
+  <text x="639" y="289" font-size="13" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">new</text>
+  <g transform="translate(688 255) scale(0.833333)" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="716" y="271" font-size="14.5" font-weight="700" fill="#0B6B2E" text-anchor="start" xml:space="preserve">stays short and cheap</text>
+  <g transform="translate(688 291) scale(0.833333)" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.800 20h18.400z"/><path d="M12 10v4.500M12 17.200v.1"/></g>
+  <text x="716" y="307" font-size="14.5" font-weight="700" fill="#A92025" text-anchor="start" xml:space="preserve">forgets early facts</text>
+  <rect x="32" y="356" width="936" height="112" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="52" y="406" font-size="18" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Summary</text>
+  <text x="52" y="430" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">a summary and the last messages</text>
+  <rect x="286" y="390" width="40" height="44" rx="9" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.6"/>
+  <text x="306" y="417" font-size="13" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">sys</text>
+  <rect x="333" y="390" width="181" height="44" rx="9" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.6"/>
+  <text x="423.5" y="417" font-size="13" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">summary of older turns</text>
+  <rect x="521" y="390" width="40" height="44" rx="9" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.6"/>
+  <rect x="568" y="390" width="40" height="44" rx="9" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.6"/>
+  <rect x="615" y="390" width="48" height="44" rx="9" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.6"/>
+  <text x="639" y="417" font-size="13" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">new</text>
+  <g transform="translate(688 383) scale(0.833333)" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="716" y="399" font-size="14.5" font-weight="700" fill="#0B6B2E" text-anchor="start" xml:space="preserve">short, keeps key facts</text>
+  <g transform="translate(688 419) scale(0.833333)" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.800 20h18.400z"/><path d="M12 10v4.500M12 17.200v.1"/></g>
+  <text x="716" y="435" font-size="14.5" font-weight="700" fill="#A92025" text-anchor="start" xml:space="preserve">one more model call</text>
+  <text x="286" y="500" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">purple: system   orange: user   blue: assistant   dashed: dropped</text>
 </svg>

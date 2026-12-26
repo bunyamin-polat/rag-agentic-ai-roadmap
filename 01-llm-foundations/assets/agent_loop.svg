@@ -1,57 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="An agent loop: the model decides, tools run, results go back to the model, until it can answer">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .bold { font-size: 15px; font-weight: 600; }
-    .label { font-size: 13px; }
-    .small { font-size: 12px; fill: #57606a; }
-    .edge { font-size: 12px; font-weight: 600; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#55A868"/>
-    </marker>
-  </defs>
-  <rect width="900" height="330" fill="#ffffff"/>
-  <text x="20" y="32" class="title">An agent is a model in a loop with tools</text>
-
-  <!-- question -->
-  <rect x="20" y="104" width="150" height="60" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="95" y="130" class="bold" text-anchor="middle">Question</text>
-  <text x="95" y="150" class="small" text-anchor="middle">+ memory</text>
-
-  <line x1="174" y1="134" x2="246" y2="134" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- model -->
-  <rect x="250" y="94" width="220" height="80" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="2"/>
-  <text x="360" y="124" class="bold" text-anchor="middle">Model</text>
-  <text x="360" y="144" class="label" text-anchor="middle">thinks and decides:</text>
-  <text x="360" y="161" class="label" text-anchor="middle">use a tool, or answer?</text>
-
-  <!-- act -->
-  <path d="M420,90 L420,62 L700,62 L700,90" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="560" y="54" class="edge" text-anchor="middle">ACT: call a tool</text>
-
-  <!-- tools -->
-  <rect x="610" y="94" width="180" height="80" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="700" y="124" class="bold" text-anchor="middle">Tools</text>
-  <text x="700" y="144" class="label" text-anchor="middle">lookup_order</text>
-  <text x="700" y="161" class="label" text-anchor="middle">calculate · ...</text>
-
-  <!-- observe -->
-  <path d="M700,178 L700,206 L420,206 L420,178" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="560" y="224" class="edge" text-anchor="middle">OBSERVE: read the result</text>
-
-  <!-- answer -->
-  <line x1="300" y1="178" x2="300" y2="236" stroke="#55A868" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <text x="290" y="214" class="edge" style="fill:#2F7A45" text-anchor="end">no tool needed</text>
-  <rect x="230" y="240" width="140" height="52" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="300" y="271" class="bold" text-anchor="middle">Answer</text>
-
-  <text x="420" y="312" class="small">This think → act → observe loop is often called ReAct.</text>
-  <text x="420" y="268" class="small">The loop repeats until the model can answer.</text>
-  <text x="420" y="290" class="small">create_agent() runs the whole loop for you.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-label="An agent is a model in a loop with tools. It thinks, acts, observes the result, and repeats until it can answer." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>An agent is a model in a loop with tools</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#257DE0"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><marker id="a-model" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#6A4CE2" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><marker id="a-code" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#257DE0" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="408" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">An agent is a model in a loop with tools</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">It thinks, acts, observes the result, and repeats until it can answer.</text>
+  <rect x="32" y="122" width="170" height="96" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="99" y="128" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(106.2 135.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+  <text x="117" y="187" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Question</text>
+  <text x="117" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">and the memory</text>
+  <rect x="318" y="110" width="240" height="120" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="420" y="128" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(427.2 135.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="438" y="187" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Model</text>
+  <text x="438" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">Think: use a tool, or answer?</text>
+  <rect x="740" y="110" width="228" height="120" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="836" y="128" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(843.2 135.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.500a4.5 4.5 0 0 1 5.700-3.200l-2.900 2.900.6 2.5 2.5.6 2.900-2.900" transform="translate(-2 1)"/><path d="M13.5 10.500L5 19a1.900 1.900 0 0 0 2.700 2.700l8.5-8.5" transform="translate(0 -1)"/></g>
+  <text x="854" y="187" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Tools</text>
+  <text x="854" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">lookup_order, calculate, ...</text>
+  <rect x="338" y="304" width="200" height="64" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="352" y="318" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(359.2 325.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="398" y="341" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Answer</text>
+  <path d="M207,170 L310,170" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M563,143.6 L732,143.6" fill="none" stroke="#6A4CE2" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-model)"/>
+  <rect x="587.434" y="117.6" width="115.011" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="644.939" y="133.6" font-size="13" font-weight="600" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">ACT: call a tool</text>
+  <path d="M735,200 L566,200" fill="none" stroke="#257DE0" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-code)"/>
+  <rect x="579.243" y="174" width="147.634" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="653.061" y="190" font-size="13" font-weight="600" fill="#1757AC" text-anchor="middle" xml:space="preserve">OBSERVE the result</text>
+  <path d="M438,235 L438,296" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
+  <rect x="443" y="254" width="112.725" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="499.363" y="270" font-size="13" font-weight="600" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">no tool needed</text>
+  <text x="740" y="322" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">This pattern is called ReAct:</text>
+  <text x="740" y="344" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">reason, act, observe.</text>
+  <text x="740" y="366" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">create_agent() runs it for you.</text>
 </svg>

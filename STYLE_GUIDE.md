@@ -69,12 +69,19 @@ title(ax, "Hybrid search is first most often", "share of questions with the righ
 
 ## READMEs
 
-A stage README has these parts, in this order: banner, introduction, stage map, what you will learn,
-contents, before you start, sample data, what the notebooks show, key terms, next.
+Every README starts with the banner of its stage and a line that says where you are. The rest comes
+in this order:
 
-A project README has these parts: introduction, screenshot, how it works, how it does (measured
-results), what made it work (problems and fixes), from the notebooks, run it, project structure,
-tests.
+| Stage README | Project README |
+| --- | --- |
+| introduction and stage map | introduction and screenshot |
+| what you will learn | how it works, with a diagram |
+| contents | how it does: measured results |
+| before you start | what made it work: problems and fixes |
+| sample data | from the notebooks |
+| what the notebooks show | run it, and its limits |
+| key terms | project structure |
+| next | tests |
 
 ## Code
 
