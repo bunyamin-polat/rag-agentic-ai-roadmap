@@ -39,8 +39,10 @@ uv sync                   # run in the repo root
 
 Open a notebook and select the `.venv` Python kernel.
 
-> 💡 This stage uses the official `mcp` package, version 1.30. CrewAI (Stage 8) needs an `mcp`
-> version below 2, and all stages share one environment.
+> 💡 This stage uses the official `mcp` package, version 1.30, and the protocol version
+> `2025-11-25`. CrewAI (Stage 8) needs an `mcp` version below 2, and all stages share one
+> environment. The newer protocol version `2026-07-28` has no `initialize` step and no sessions;
+> Notebook 1 lists the changes. The ideas of this stage stay the same.
 
 ## Sample data
 
@@ -67,8 +69,8 @@ The notebook in brackets is where each term is explained in detail.
 | **Transport** | How the messages travel: **stdio** (a subprocess) or **streamable HTTP** (a URL). (NB 1) |
 | **JSON-RPC** | A format for requests and replies in JSON, with a method, parameters, and an id. MCP uses it. (NB 1) |
 | **Notification** | A JSON-RPC message without an id. It gets no reply. (NB 1) |
-| **Roots** | The folders or URLs that a client tells a server to work in. A hint, not a lock: the server must still check paths. (NB 1) |
-| **Sampling** | A server asks the client's model to write text. The host decides whether to allow it. (NB 1) |
+| **Roots** | The folders or URLs that a client tells a server to work in. A hint, not a lock: the server must still check paths. Marked for removal in MCP `2026-07-28`. (NB 1) |
+| **Sampling** | A server asks the client's model to write text. The host decides whether to allow it. Marked for removal in MCP `2026-07-28`. (NB 1) |
 | **FastMCP** | The part of the `mcp` package that turns Python functions into tools, resources, and prompts. (NB 1) |
 
 ### MCP and agents
@@ -78,7 +80,7 @@ The notebook in brackets is where each term is explained in detail.
 | **Streamable HTTP** | A transport where the server runs on its own at a URL, and many clients can connect. (NB 2) |
 | **langchain-mcp-adapters** | A library that turns MCP tools, resources, and prompts into LangChain objects. (NB 2) |
 | **MultiServerMCPClient** | The adapter's client: it holds the connections to several servers. (NB 2) |
-| **Session (MCP)** | One connection between a client and a server, from `initialize` to the end. Over stdio, a new session starts a new server process. (NB 2) |
+| **Session (MCP)** | One connection between a client and a server, from `initialize` to the end. Over stdio, a new session starts a new server process. MCP `2026-07-28` has no sessions. (NB 2) |
 | **Tool name prefix** | The server's name in front of each tool name, so tools with the same name stay apart. (NB 2) |
 
 ### MCP security
