@@ -1,3 +1,7 @@
+![Stage 5: Multimodal](assets/banner.svg)
+
+<sub>[Roadmap](../README.md) › Stage 5</sub>
+
 # Stage 5 — Multimodal
 
 Stages 1 to 4 worked with text only. This stage adds the other ways people share
@@ -13,7 +17,7 @@ information: speech and images.
 Everything runs on your computer: with Ollama, and image generation with Hugging Face
 `diffusers` (Notebook 3 explains why).
 
-![Stage 5 path](assets/stage_map.svg)
+![The path of Stage 5: four notebooks, then three projects](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -77,14 +81,14 @@ There are no recordings or photos of real people in this stage.
 
 ## What the notebooks show
 
-![The same prompt and seed with 1, 2, 4, and 8 steps](assets/diffusion_steps.jpg)
+![The same apple drawn with 1, 2, 4, and 8 steps: blurry first, sharp from step 2 on](assets/diffusion_steps.jpg)
 
 Notebook 3 draws one prompt with the same seed and 1, 2, 4, and 8 steps. One step gives a
 blurry image, and 4 steps (the setting from the model card) a sharp one. 8 steps change only
 small details, for about twice the time. The same seed repeats an image pixel for pixel, so you
 can change one setting at a time and see its effect.
 
-![Cosine similarity of four kinds of pairs](assets/score_ranges.png)
+![Score ranges of four kinds of pairs: a text with its right product scores as high as two unrelated photos](assets/score_ranges.png)
 
 Notebook 4 searches 30 product photos with 18 text questions: the right product comes first for
 17 of them, although the catalog has no text. The chart shows why one score threshold does not
