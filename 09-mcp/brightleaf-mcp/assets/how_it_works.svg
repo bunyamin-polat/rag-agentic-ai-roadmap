@@ -1,59 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="How the Brightleaf assistant works: at the start, a pin check reads the tool lists of two MCP servers and keeps only the tools whose fingerprint was approved. You ask the agent, which picks the tools. Read-only tools on the Brightleaf server run at once. Tools that change a note on the notes server wait in an approval pause until you approve or reject them.">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="380" fill="#ffffff"/>
-  <text x="20" y="32" class="title">How the Brightleaf assistant works</text>
-
-  <rect x="20" y="158" width="150" height="62" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="95" y="184" class="bold" text-anchor="middle">you</text>
-  <text x="95" y="204" class="small" text-anchor="middle">ask, approve, reject</text>
-
-  <rect x="200" y="50" width="420" height="282" rx="12" fill="none" stroke="#8C959F" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="214" y="70" class="tag" style="fill:#57606a">HOST: APP.PY AND ASSISTANT.PY</text>
-
-  <rect x="230" y="82" width="360" height="56" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="410" y="105" class="bold" text-anchor="middle">pin check (code), at the start</text>
-  <text x="410" y="125" class="small" text-anchor="middle">keeps the tools whose fingerprint you approved</text>
-  <line x1="410" y1="140" x2="410" y2="158" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="230" y="162" width="360" height="56" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="410" y="185" class="bold" text-anchor="middle">agent (model)</text>
-  <text x="410" y="205" class="small" text-anchor="middle">answers and picks the tools</text>
-  <line x1="410" y1="220" x2="410" y2="240" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="230" y="244" width="360" height="62" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="410" y="268" class="bold" text-anchor="middle">approval pause (code)</text>
-  <text x="410" y="288" class="small" text-anchor="middle">write_note and delete_note wait for you</text>
-
-  <line x1="172" y1="189" x2="226" y2="189" stroke="#57606a" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <path d="M95,222 L95,275 L226,275" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
-  <text x="22" y="298" class="small">Approve or Reject</text>
-
-  <rect x="660" y="82" width="220" height="92" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="770" y="106" class="bold" text-anchor="middle">brightleaf server</text>
-  <text x="770" y="126" class="small" text-anchor="middle">handbook, canteen, portions</text>
-  <text x="770" y="144" class="small" text-anchor="middle">every tool only reads</text>
-
-  <rect x="660" y="226" width="220" height="92" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="770" y="250" class="bold" text-anchor="middle">notes server</text>
-  <text x="770" y="270" class="small" text-anchor="middle">read, write, and delete notes</text>
-  <text x="770" y="288" class="small" text-anchor="middle">in one folder</text>
-
-
-  <path d="M594,190 L616,190 L616,160 L658,160" stroke="#57606a" stroke-width="2" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <text x="770" y="196" class="small" text-anchor="middle">reads run at once (stdio)</text>
-  <line x1="594" y1="296" x2="656" y2="296" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="770" y="342" class="small" text-anchor="middle">a write runs after a yes</text>
-
-  <text x="20" y="366" class="small">Refused tools never reach the model. A tool that changes something always waits for a person.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-label="How the Brightleaf assistant works. It uses only tools that you reviewed, and it asks before it changes anything." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>How the Brightleaf assistant works</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A2FB8"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-person" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBB038"/><stop offset="1" stop-color="#E59A00"/></linearGradient><marker id="a-person" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#E59A00" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="498" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">How the Brightleaf assistant works</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">It uses only tools that you reviewed, and it asks before it changes anything.</text>
+  <rect x="258" y="94" width="366" height="338" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="276" y="119" font-size="12" font-weight="700" fill="#334155" text-anchor="start" letter-spacing="0.8" xml:space="preserve">HOST: APP.PY AND ASSISTANT.PY</text>
+  <rect x="32" y="221" width="170" height="100" rx="14" fill="#FFF8E6" stroke="#F5D583" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="235" width="36" height="36" rx="10.44" fill="url(#g-person)"/>
+  <g transform="translate(53.2 242.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+  <text x="92" y="258" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">You</text>
+  <text x="46" y="290.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">ask, approve, or reject</text>
+  <rect x="276" y="130" width="330" height="78" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="290" y="144" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(297.2 151.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L7 20M17 4l-2 16M4 9h16.500M3.5 15H20"/></g>
+  <text x="336" y="166" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Pin check, at the start</text>
+  <text x="290" y="199.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">keeps tools with an approved fingerprint</text>
+  <rect x="276" y="232" width="330" height="78" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="290" y="246" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(297.2 253.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="336" y="269" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Agent</text>
+  <text x="290" y="302" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">answers and picks the tools</text>
+  <rect x="276" y="334" width="330" height="78" rx="14" fill="#FFF8E6" stroke="#F5D583" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="290" y="348" width="36" height="36" rx="10.44" fill="url(#g-person)"/>
+  <g transform="translate(297.2 355.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></g>
+  <text x="336" y="370" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Approval pause</text>
+  <text x="290" y="403.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">write_note and delete_note wait for you</text>
+  <rect x="728" y="160" width="240" height="100" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="742" y="174" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(749.2 181.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M8 7.300v.1M8 16.800v.1M12 7.300h4M12 16.800h4"/></g>
+  <text x="788" y="196" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Brightleaf server</text>
+  <text x="742" y="229.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">handbook, canteen, portions:</text>
+  <text x="742" y="248" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">every tool only reads</text>
+  <rect x="728" y="322" width="240" height="100" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="742" y="336" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(749.2 343.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.5 4l3.5 3.500L8.5 19z"/><path d="M14 6.500l3.5 3.5"/></g>
+  <text x="788" y="358" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Notes server</text>
+  <text x="742" y="391.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">reads, writes, and deletes notes</text>
+  <text x="742" y="410" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">in one folder</text>
+  <path d="M207,271 L268,271" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-start="url(#a-line)" marker-end="url(#a-line)"/>
+  <path d="M441,213 L441,224" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M441,315 L441,326" fill="none" stroke="#E59A00" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-person)"/>
+  <path d="M611,271 C641,271 690,210 720,210" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-start="url(#a-line)" marker-end="url(#a-line)"/>
+  <path d="M611,372.959 L720,372.066" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-result)"/>
+  <rect x="642.423" y="346.406" width="72.106" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="678.476" y="362.406" font-size="13" font-weight="600" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">after yes</text>
+  <path d="M117,326 L117,361 Q117,373 129,373 L268,373" fill="none" stroke="#E59A00" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-person)"/>
+  <text x="32" y="474" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">The server works with every MCP client, not only with this assistant.</text>
 </svg>

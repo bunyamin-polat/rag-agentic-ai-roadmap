@@ -1,3 +1,7 @@
+![Stage 9: MCP](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 9 — MCP](../README.md) › Brightleaf MCP Server and Assistant</sub>
+
 # Brightleaf MCP Server and Assistant
 
 **Stage 9 project.** One MCP server offers Brightleaf's handbook, the canteen sales, and a
@@ -9,7 +13,7 @@ The server works with any MCP client, not only with this assistant.
 
 ## How it works
 
-![How the Brightleaf assistant works](assets/how_it_works.svg)
+![Only approved tools reach the agent, and every change waits for a person](assets/how_it_works.svg)
 
 1. **The Brightleaf server** (`brightleaf_server.py`) reuses the handbook and canteen tools of
    [`../servers/`](../servers/) and adds `expected_portions`: the average portions of a dish
