@@ -134,7 +134,7 @@ allowed-confusables = ["ı"]
 
 [tool.ruff.lint.per-file-ignores]
 # Notebooks import mid-file on purpose so each concept is self-contained.
-"*.ipynb" = ["E402", "D"]
+"*.ipynb" = ["E402", "D100"]
 # The name of a test says what it checks.
 "**/tests/*.py" = ["D102", "D103"]
 "tests/*.py" = ["D102", "D103"]
