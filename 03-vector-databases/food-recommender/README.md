@@ -104,8 +104,12 @@ ollama pull nomic-embed-text
 uv run python 03-vector-databases/food-recommender/app.py
 ```
 
-Open <http://127.0.0.1:7862>. Use `PORT=8000` to change the port. The first start embeds the
-menu (about a second) and saves it in `chroma_db/`. Delete that folder to start fresh; after a
+Open <http://127.0.0.1:7862>. Use `PORT=8000` to change the port.
+
+**Limits.** The search matches the words of the dish texts. It does not know what is in season or sold
+out. The allergen list is made up, so never use it for a real allergy.
+
+The first start embeds the menu (about a second) and saves it in `chroma_db/`. Delete that folder to start fresh; after a
 change to [`data/dishes.json`](data/dishes.json), the menu is embedded again by itself.
 
 ## Project structure

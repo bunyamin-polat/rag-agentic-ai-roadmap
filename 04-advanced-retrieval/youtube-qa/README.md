@@ -1,3 +1,7 @@
+![Stage 4: Advanced Retrieval](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 4 — Advanced Retrieval](../README.md) › YouTube Q&A</sub>
+
 # YouTube Q&A
 
 **Stage 4 project.** Paste a YouTube link (or upload a transcript file) to get a summary of the
@@ -8,7 +12,7 @@ like [03:12], and on YouTube that time is a link that starts the video at that m
 
 ## How it works
 
-![How the YouTube Q&A app works](assets/how_it_works.svg)
+![The transcript becomes chunks and two indexes; the summary is made once; every question is rewritten, searched, and answered with times](assets/how_it_works.svg)
 
 1. **Transcript.** `youtube-transcript-api` downloads the video's captions: no API key, and no
    video or audio download. It prefers captions written by people over automatic ones, and

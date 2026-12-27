@@ -1,3 +1,7 @@
+![Stage 4: Advanced Retrieval](assets/banner.svg)
+
+<sub>[Roadmap](../README.md) › Stage 4</sub>
+
 # Stage 4 — Advanced Retrieval
 
 Stages 2 and 3 searched the same way every time: embed the question, keep the k closest
@@ -11,7 +15,7 @@ chunks. That works often, but not always:
 
 This stage makes the search smarter, and measures whether each change really helps.
 
-![Stage 4 path](assets/stage_map.svg)
+![The path of Stage 4: three notebooks, then the YouTube Q&A project](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -20,6 +24,7 @@ This stage makes the search smarter, and measures whether each change really hel
   around a chain.
 - Keyword search with **BM25**, **hybrid search**, and **reranking**.
 - How to measure retrieval with **hit@k** and **MRR**, and weigh quality against time.
+- What popular ideas such as **HyDE** and **contextual chunks** really change, on the same test.
 - How to summarize a text that is too long for the model, part by part (**map-reduce**, in the
   project).
 
@@ -29,7 +34,7 @@ This stage makes the search smarter, and measures whether each change really hel
 | --- | --- | --- | --- |
 | 1 | Notebook | [Better retrievers](01_better_retrievers.ipynb): MMR, score threshold, multi-query, self-query, parent document | ✅ Ready |
 | 2 | Notebook | [Keyword search, hybrid search, and reranking](02_llamaindex_retrievers.ipynb): BM25, hybrid search, auto-merging, two rerankers | ✅ Ready |
-| 3 | Notebook | [Measuring retrieval](03_retrieval_evaluation.ipynb): a test set, hit@k, MRR, and time for six methods on two datasets | ✅ Ready |
+| 3 | Notebook | [Measuring retrieval](03_retrieval_evaluation.ipynb): a test set, hit@k, MRR, and time for six methods on two datasets, and four more ideas on the same test | ✅ Ready |
 | – | Project | [YouTube Q&A](youtube-qa/): summarize a video and chat about it, with times that link into the video (Gradio) | ✅ Ready |
 
 Start with [Stage 2](../02-rag-fundamentals/) and [Stage 3](../03-vector-databases/) if
@@ -62,9 +67,9 @@ The YouTube Q&A project comes with a made-up talk as a caption file
 
 ## What the notebooks show
 
-![Retrieval quality of six methods](assets/retrieval_quality.png)
+![Two bar charts for six methods: how often the right chunk comes first, and how often it is among the first three](assets/retrieval_quality.png)
 
-![Quality against time](assets/quality_vs_time.png)
+![Quality against time: hybrid search is almost as good as the slow LLM reranker](assets/quality_vs_time.png)
 
 Notebook 3 measures six retrievers on 32 test questions. Hybrid search puts the right chunk
 first for 94% of them, in about the time of a vector search. The LLM reranker scores best (97%
@@ -103,6 +108,15 @@ The notebook in brackets is where each term is explained in detail.
 | **Bi-encoder** | A model that turns the question and each chunk into vectors **separately**, like the embedding models of vector search. Fast, because the chunk vectors are made before anyone asks. (NB 2) |
 | **Cross-encoder** | A small model trained to score how well a passage answers a question. Fast, but can be fooled by shared words. (NB 2) |
 | **LLM reranker** | A chat model scores the candidates. Slower, but it understands other wordings better. (NB 2) |
+
+### Ideas that change what gets embedded
+
+| Term | Meaning |
+| --- | --- |
+| **Task prefix** | A few words in front of a text that tell the embedding model what it is for: `search_document: ` or `search_query: ` for `nomic-embed-text`. (NB 3) |
+| **Contextual chunks** | A model writes one sentence about each chunk before the indexing, and both are embedded together. Also called contextual retrieval. (NB 3) |
+| **HyDE** | Hypothetical document embeddings: the model writes a made-up answer, and the search looks for chunks that are close to it. (NB 3) |
+| **GraphRAG** | A model builds a graph of people, things, and their connections from the documents, and the search follows its links. For questions that connect many documents. (NB 1) |
 
 ### Measuring retrieval
 

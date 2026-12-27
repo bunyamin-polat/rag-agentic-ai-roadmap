@@ -1,91 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="456" viewBox="0 0 900 456" role="img" aria-label="Loading a video reads its transcript, cuts it into timed chunks, and indexes them; the summary is made once, part by part for long videos; each question is rewritten if needed, searched with hybrid search, and answered with times that link into the video">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .phase { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; fill: #57606a; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; fill: #57606a; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#8172B3"/>
-    </marker>
-  </defs>
-  <rect width="900" height="456" fill="#ffffff"/>
-  <text x="20" y="32" class="title">How the YouTube Q&amp;A app works</text>
-
-  <!-- load -->
-  <text x="20" y="64" class="phase">ON LOAD (ONCE PER VIDEO)</text>
-  <rect x="20" y="76" width="180" height="70" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="36" y="98" class="tag">LOAD</text>
-  <text x="36" y="118" class="bold">YouTube link</text>
-  <text x="36" y="136" class="small">or .srt / .vtt / .txt file</text>
-  <line x1="204" y1="111" x2="226" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="230" y="76" width="190" height="70" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="246" y="98" class="tag">TRANSCRIPT</text>
-  <text x="246" y="118" class="small">caption lines, each with</text>
-  <text x="246" y="136" class="small">the second it starts</text>
-  <line x1="424" y1="111" x2="446" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="450" y="76" width="200" height="70" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="466" y="98" class="tag">CHUNKS</text>
-  <text x="466" y="118" class="small">about 500 characters,</text>
-  <text x="466" y="136" class="small">each keeps its first time</text>
-  <line x1="654" y1="111" x2="676" y2="111" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="680" y="76" width="200" height="70" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="2"/>
-  <text x="696" y="98" class="tag">INDEX</text>
-  <text x="696" y="118" class="small">vectors + BM25 words,</text>
-  <text x="696" y="136" class="small">kept in memory per video</text>
-
-  <!-- summary -->
-  <text x="20" y="188" class="phase">SUMMARY (ONCE PER VIDEO)</text>
-  <rect x="20" y="200" width="160" height="70" rx="10" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="36" y="222" class="tag">SPLIT THE CHUNKS</text>
-  <text x="36" y="242" class="small">into parts of up to</text>
-  <text x="36" y="260" class="small">12,000 characters</text>
-  <line x1="184" y1="235" x2="206" y2="235" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="210" y="200" width="230" height="70" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="226" y="222" class="tag">NOTES PER PART</text>
-  <text x="226" y="242" class="small">long videos: one model call</text>
-  <text x="226" y="260" class="small">per part, key points + times</text>
-  <line x1="444" y1="235" x2="466" y2="235" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="470" y="200" width="200" height="70" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="486" y="222" class="tag">COMBINE</text>
-  <text x="486" y="242" class="small">notes → one summary;</text>
-  <text x="486" y="260" class="small">a short video in one call</text>
-  <line x1="674" y1="235" x2="696" y2="235" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="700" y="200" width="180" height="70" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="716" y="222" class="tag">SUMMARY</text>
-  <text x="716" y="242" class="small">overview + key points</text>
-  <text x="716" y="260" class="small">with [03:12] times</text>
-
-  <path d="M790,274 L790,312" fill="none" stroke="#8172B3" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-purple)"/>
-  <text x="780" y="297" class="small" text-anchor="end" style="fill:#5E5194">in every answer prompt</text>
-
-  <!-- ask -->
-  <text x="20" y="304" class="phase">ON EVERY QUESTION</text>
-  <rect x="20" y="316" width="160" height="70" rx="10" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="36" y="338" class="tag">ASK</text>
-  <text x="36" y="360" class="bold">question + chat</text>
-  <line x1="184" y1="351" x2="206" y2="351" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="210" y="316" width="190" height="70" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="226" y="338" class="tag">REWRITE (FOLLOW-UPS)</text>
-  <text x="226" y="358" class="small">"Why is it needed?" →</text>
-  <text x="226" y="376" class="small">"Why is DNS needed?"</text>
-  <line x1="404" y1="351" x2="426" y2="351" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="430" y="316" width="220" height="70" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="446" y="338" class="tag">HYBRID SEARCH</text>
-  <text x="446" y="358" class="small">vector + BM25, merged (RRF)</text>
-  <text x="446" y="376" class="small">top 4, +2 for a follow-up</text>
-  <line x1="654" y1="351" x2="676" y2="351" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="680" y="316" width="200" height="70" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="696" y="338" class="tag">ANSWER</text>
-  <text x="696" y="358" class="small">summary + parts → model</text>
-  <text x="696" y="376" class="small">times become video links</text>
-
-  <text x="20" y="420" class="small">transcript.py reads and cuts the transcript, video_chat.py summarizes and answers, app.py is the Gradio page.</text>
-  <text x="20" y="438" class="small">Every time comes from the transcript: the model is told to copy times, never to make one up.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-label="How the YouTube Q&amp;A app works. Every key point and every answer keeps the time it comes from." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>How the YouTube Q&amp;A app works</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A4CE2"/><stop offset="1" stop-color="#9A7BF0"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="638" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">How the YouTube Q&amp;A app works</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Every key point and every answer keeps the time it comes from.</text>
+  <rect x="24" y="94" width="952" height="154" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#9ADFD1" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="119" font-size="12" font-weight="700" fill="#00705C" text-anchor="start" letter-spacing="0.8" xml:space="preserve">ON LOAD: ONCE PER VIDEO</text>
+  <rect x="44" y="132" width="202.5" height="98" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="58" y="146" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(65.2 153.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.500L21 7.500v9l-5.5-3"/></g>
+  <text x="104" y="169" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Video link</text>
+  <text x="58" y="201.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">or a .srt, .vtt, .txt file</text>
+  <rect x="280.5" y="132" width="202.5" height="98" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="294.5" y="146" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(301.7 153.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6v.1M4.5 12v.1M4.5 18v.1"/></g>
+  <text x="340.5" y="169" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Transcript</text>
+  <text x="294.5" y="201.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">each line with its second</text>
+  <rect x="517" y="132" width="202.5" height="98" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="531" y="146" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(538.2 153.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.200 8.300L20 16M8.200 15.700L20 8"/></g>
+  <text x="577" y="169" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Chunks</text>
+  <text x="531" y="201.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">about 500 characters</text>
+  <rect x="753.5" y="132" width="202.5" height="98" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="767.5" y="146" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(774.7 153.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.800"/><path d="M4.5 5.500v13c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800v-13"/><path d="M4.5 12c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800"/></g>
+  <text x="813.5" y="169" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Two indexes</text>
+  <text x="767.5" y="201.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">vectors and BM25 words</text>
+  <path d="M251.5,181 L272.5,181" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M488,181 L509,181" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M724.5,181 L745.5,181" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="24" y="268" width="952" height="154" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#C9BEF7" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="293" font-size="12" font-weight="700" fill="#4A2FB8" text-anchor="start" letter-spacing="0.8" xml:space="preserve">SUMMARY: ONCE PER VIDEO</text>
+  <rect x="44" y="306" width="202.5" height="98" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="58" y="320" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(65.2 327.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500l8.5 4.5-8.5 4.500L3.5 8z"/><path d="M4 12.300l8 4.200 8-4.200M4 16.300l8 4.200 8-4.200"/></g>
+  <text x="104" y="343" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Parts</text>
+  <text x="58" y="375.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">up to 12,000 characters</text>
+  <rect x="280.5" y="306" width="202.5" height="98" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="294.5" y="320" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(301.7 327.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.5 4l3.5 3.500L8.5 19z"/><path d="M14 6.500l3.5 3.5"/></g>
+  <text x="340.5" y="343" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Notes</text>
+  <text x="294.5" y="375.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">one call per part (map)</text>
+  <rect x="517" y="306" width="202.5" height="98" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="531" y="320" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(538.2 327.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><path d="M15.700 11L8.200 6.700M15.700 13l-7.5 4.300"/></g>
+  <text x="577" y="343" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Combine</text>
+  <text x="531" y="375.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">all notes, one call (reduce)</text>
+  <rect x="753.5" y="306" width="202.5" height="98" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="767.5" y="320" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(774.7 327.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.5 2"/></g>
+  <text x="813.5" y="343" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Summary</text>
+  <text x="767.5" y="375.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">key points with [03:12]</text>
+  <path d="M251.5,355 L272.5,355" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M488,355 L509,355" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M724.5,355 L745.5,355" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="24" y="442" width="952" height="154" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#A3DDB7" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="467" font-size="12" font-weight="700" fill="#0B6B2E" text-anchor="start" letter-spacing="0.8" xml:space="preserve">ON EVERY QUESTION</text>
+  <rect x="44" y="480" width="202.5" height="98" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="58" y="494" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(65.2 501.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+  <text x="104" y="517" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Question</text>
+  <text x="58" y="549.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">and the chat</text>
+  <rect x="280.5" y="480" width="202.5" height="98" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="294.5" y="494" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(301.7 501.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.5 4l3.5 3.500L8.5 19z"/><path d="M14 6.500l3.5 3.5"/></g>
+  <text x="340.5" y="517" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Rewrite</text>
+  <text x="294.5" y="549.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">“it” becomes “DNS”</text>
+  <rect x="517" y="480" width="202.5" height="98" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="531" y="494" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(538.2 501.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></g>
+  <text x="577" y="517" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Hybrid search</text>
+  <text x="531" y="549.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the 4 best chunks</text>
+  <rect x="753.5" y="480" width="202.5" height="98" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="767.5" y="494" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(774.7 501.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="813.5" y="517" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Answer</text>
+  <text x="767.5" y="549.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">times become video links</text>
+  <path d="M251.5,529 L272.5,529" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M488,529 L509,529" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M724.5,529 L745.5,529" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M854.75,409 L854.75,472" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
+  <rect x="795.67" y="429" width="118.159" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="854.75" y="445" font-size="13" font-weight="600" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">in every prompt</text>
+  <text x="32" y="622" font-size="14" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Every time comes from the transcript. The model may only copy it.</text>
 </svg>
