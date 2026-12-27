@@ -1,3 +1,7 @@
+![Stage 9: MCP](assets/banner.svg)
+
+<sub>[Roadmap](../README.md) › Stage 9</sub>
+
 # Stage 9 — MCP
 
 In Stage 6, every tool was a function inside the agent's own program. The **Model Context
@@ -8,7 +12,7 @@ programs.
 
 Everything runs on your computer with Ollama.
 
-![Stage 9 path](assets/stage_map.svg)
+![The path of Stage 9: three notebooks, then the Brightleaf MCP server and assistant](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -50,6 +54,18 @@ The servers use Brightleaf, the made-up company from the earlier stages: the emp
 from [Stage 2](../02-rag-fundamentals/data/handbook.md) and the canteen sales from
 [Stage 6](../06-ai-agents/data/canteen_sales.csv). The servers live in [`servers/`](servers/).
 
+## What the notebooks show
+
+![Bar chart: three calls take about 1 second when each one starts a new stdio server, and about a hundredth of a second in one open session](assets/session_cost.png)
+
+Notebook 2 measures what a connection costs. Over stdio, every new session starts a new program, so
+three calls take about a second. In one open session, the same three calls take about a hundredth
+of a second.
+
+Notebook 3 attacks its own agent. A note with hidden instructions made the agent delete a file, and a
+line in the system prompt did not stop it. Checks in code did: fewer tools, a person's approval, and
+tool descriptions that cannot change without notice.
+
 ## Key terms
 
 The notebook in brackets is where each term is explained in detail.
@@ -71,6 +87,8 @@ The notebook in brackets is where each term is explained in detail.
 | **Notification** | A JSON-RPC message without an id. It gets no reply. (NB 1) |
 | **Roots** | The folders or URLs that a client tells a server to work in. A hint, not a lock: the server must still check paths. Marked for removal in MCP `2026-07-28`. (NB 1) |
 | **Sampling** | A server asks the client's model to write text. The host decides whether to allow it. Marked for removal in MCP `2026-07-28`. (NB 1) |
+| **Elicitation** | A server asks the user for something it needs, such as a missing date. (NB 1) |
+| **A2A (Agent2Agent)** | An open protocol that connects agents with other agents. MCP connects an agent with tools and data. (NB 1) |
 | **FastMCP** | The part of the `mcp` package that turns Python functions into tools, resources, and prompts. (NB 1) |
 
 ### MCP and agents
