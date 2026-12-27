@@ -1,43 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="ReAct as a graph: START leads to the agent node, which calls the model with the tools bound. A conditional edge goes to the tools node when the model asks for tool calls, and to END when it answers in text. The tools node always leads back to the agent. Section 5 adds an approve node between agent and tools.">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="300" fill="#ffffff"/>
-  <text x="20" y="32" class="title">ReAct as a graph</text>
-
-  <rect x="20" y="110" width="70" height="40" rx="20" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="55" y="135" class="bold" text-anchor="middle">START</text>
-  <line x1="92" y1="130" x2="152" y2="130" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="156" y="96" width="180" height="68" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="246" y="122" class="bold" text-anchor="middle">agent</text>
-  <text x="246" y="142" class="small" text-anchor="middle">model with the tools: reason</text>
-
-  <path d="M338,118 L570,118" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
-  <text x="380" y="108" class="small">tool calls: act</text>
-
-  <rect x="574" y="96" width="180" height="68" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="664" y="122" class="bold" text-anchor="middle">tools</text>
-  <text x="664" y="142" class="small" text-anchor="middle">ToolNode: run every call</text>
-
-  <path d="M664,166 L664,196 L246,196 L246,168" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="380" y="214" class="small">tool messages go back: observe</text>
-
-  <path d="M200,166 L200,238 L130,238" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"/>
-  <text x="212" y="234" class="small">text answer</text>
-  <rect x="50" y="218" width="76" height="40" rx="20" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="88" y="243" class="bold" text-anchor="middle">END</text>
-
-  <rect x="400" y="132" width="130" height="34" rx="8" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="465" y="154" class="small" text-anchor="middle">approve (section 5)</text>
-
-  <text x="20" y="288" class="small">create_agent() builds the same graph, with the nodes named model and tools. Your own graph can add steps, such as an approval.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-label="ReAct as a graph. Two nodes and one choice make an agent. Your own graph can add a step in between." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>ReAct as a graph</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D6FB8"/><stop offset="1" stop-color="#00A588"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><marker id="a-model" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#6A4CE2" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><marker id="a-code" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#257DE0" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-person" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBB038"/><stop offset="1" stop-color="#E59A00"/></linearGradient><linearGradient id="g-neutral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8693A5"/><stop offset="1" stop-color="#64748B"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="438" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">ReAct as a graph</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Two nodes and one choice make an agent. Your own graph can add a step in between.</text>
+  <rect x="26.9097" y="141" width="114.181" height="42" rx="21" fill="url(#g-neutral)" filter="url(#shadow)"/>
+  <g transform="translate(40.9097 152) scale(0.833333)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l5.5 3.5-5.5 3.500z"/></g>
+  <text x="96" y="167" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" xml:space="preserve">START</text>
+  <rect x="186" y="116" width="204" height="92" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="200" y="130" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(207.2 137.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="246" y="153" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">agent</text>
+  <text x="200" y="186" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">reason: what is next?</text>
+  <rect x="494" y="116" width="180" height="92" rx="14" fill="#FFF8E6" stroke="#F5D583" stroke-width="1.5" stroke-dasharray="6 5" filter="url(#shadow)"/>
+  <rect x="508" y="130" width="36" height="36" rx="10.44" fill="url(#g-person)"/>
+  <g transform="translate(515.2 137.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+  <text x="554" y="153" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">approve</text>
+  <text x="508" y="185.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">a person says yes or no</text>
+  <rect x="780" y="116" width="188" height="92" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="794" y="130" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(801.2 137.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.500a4.5 4.5 0 0 1 5.700-3.200l-2.900 2.900.6 2.5 2.5.6 2.900-2.900" transform="translate(-2 1)"/><path d="M13.5 10.500L5 19a1.900 1.900 0 0 0 2.700 2.700l8.5-8.5" transform="translate(0 -1)"/></g>
+  <text x="840" y="153" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">tools</text>
+  <text x="794" y="186" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">act: run every call</text>
+  <rect x="240.463" y="283" width="95.0743" height="42" rx="21" fill="url(#g-result)" filter="url(#shadow)"/>
+  <g transform="translate(254.463 294) scale(0.833333)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4.500c4-2 7 2 12 0v9c-5 2-8-2-12 0"/></g>
+  <text x="300" y="309" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" xml:space="preserve">END</text>
+  <path d="M146.09,162 L178,162" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M395,162 L486,162" fill="none" stroke="#6A4CE2" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-model)"/>
+  <rect x="402.953" y="136" width="75.0947" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="440.5" y="152" font-size="13" font-weight="600" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">tool calls</text>
+  <path d="M679,162 L772,162" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
+  <rect x="706.089" y="136" width="38.8228" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="725.5" y="152" font-size="13" font-weight="600" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">yes</text>
+  <path d="M874,213 L874,240 Q874,252 862,252 L361,252 Q349,252 349.055,240 L349.164,216" fill="none" stroke="#257DE0" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-code)"/>
+  <rect x="471.305" y="240.5" width="285.391" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="614" y="256.5" font-size="13" font-weight="600" fill="#1757AC" text-anchor="middle" xml:space="preserve">observe: the results go back to the model</text>
+  <path d="M288,213 L288,275" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
+  <rect x="181" y="232.5" width="90.9892" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="226.495" y="248.5" font-size="13" font-weight="600" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">text answer</text>
+  <text x="494" y="312" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">create_agent() builds the same graph</text>
+  <text x="494" y="335" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">without the approval step.</text>
+  <rect x="32" y="380" width="936" height="40" rx="12" fill="#FFF8E6"/>
+  <g transform="translate(46 389) scale(0.916667)" fill="none" stroke="#E59A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></g>
+  <text x="80" y="405" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Every booking waits for a person. A “no” goes back to the model as the result of the tool.</text>
 </svg>
