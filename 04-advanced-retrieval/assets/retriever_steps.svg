@@ -1,76 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-label="Where each retriever acts: multi-query and self-query change the question before the search; score threshold and MMR filter the results after the search; parent document swaps small pieces for whole sections">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .section { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; fill: #57606a; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="340" fill="#ffffff"/>
-  <text x="20" y="30" class="title">Where each retriever changes the search</text>
-
-  <!-- pipeline row -->
-  <rect x="20" y="52" width="120" height="44" rx="8" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="80" y="79" class="bold" text-anchor="middle">Question</text>
-  <line x1="143" y1="74" x2="168" y2="74" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="172" y="52" width="210" height="44" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="277" y="79" class="small" text-anchor="middle">BEFORE THE SEARCH</text>
-  <line x1="385" y1="74" x2="410" y2="74" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="414" y="52" width="120" height="44" rx="8" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="474" y="79" class="bold" text-anchor="middle">Search</text>
-  <line x1="537" y1="74" x2="562" y2="74" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="566" y="52" width="180" height="44" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="656" y="79" class="small" text-anchor="middle">AFTER THE SEARCH</text>
-  <line x1="749" y1="74" x2="774" y2="74" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="778" y="52" width="102" height="44" rx="8" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="829" y="79" class="bold" text-anchor="middle">Context</text>
-
-  <g stroke="#B6C3DA" stroke-width="1.5" stroke-dasharray="3 3">
-    <line x1="277" y1="96" x2="277" y2="124"/>
-    <line x1="656" y1="96" x2="656" y2="124"/>
-    <line x1="829" y1="96" x2="829" y2="124"/>
-  </g>
-
-  <!-- before the search -->
-  <rect x="20" y="124" width="362" height="88" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="34" y="146" class="bold">Multi-query</text>
-  <text x="34" y="166" class="small">the model writes the question in other words;</text>
-  <text x="34" y="184" class="small">search with each, keep every chunk found</text>
-  <text x="34" y="202" class="small" style="fill:#5E5194">fixes: the question uses other words than the text</text>
-
-  <rect x="20" y="222" width="362" height="88" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="34" y="244" class="bold">Self-query</text>
-  <text x="34" y="264" class="small">the model splits the question into a topic and</text>
-  <text x="34" y="282" class="small">metadata filters ("IT", "2026")</text>
-  <text x="34" y="300" class="small" style="fill:#5E5194">fixes: filters hidden in the question</text>
-
-  <!-- after the search -->
-  <rect x="402" y="124" width="320" height="88" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="416" y="146" class="bold">Score threshold</text>
-  <text x="416" y="166" class="small">drop every chunk whose score is too low,</text>
-  <text x="416" y="184" class="small">so the result can be empty</text>
-  <text x="416" y="202" class="small" style="fill:#3B5E96">fixes: weak matches when nothing fits</text>
-
-  <rect x="402" y="222" width="320" height="88" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="416" y="244" class="bold">MMR</text>
-  <text x="416" y="264" class="small">pick chunks that are relevant and different</text>
-  <text x="416" y="282" class="small">from the ones already picked</text>
-  <text x="416" y="300" class="small" style="fill:#3B5E96">fixes: near-duplicates filling the top k</text>
-
-  <!-- context -->
-  <rect x="742" y="124" width="138" height="200" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="756" y="146" class="bold">Parent</text>
-  <text x="756" y="164" class="bold">document</text>
-  <text x="756" y="188" class="small">search small</text>
-  <text x="756" y="206" class="small">pieces, give the</text>
-  <text x="756" y="224" class="small">model the whole</text>
-  <text x="756" y="242" class="small">section</text>
-  <text x="756" y="270" class="small" style="fill:#2F7A45">fixes: a precise</text>
-  <text x="756" y="288" class="small" style="fill:#2F7A45">match without</text>
-  <text x="756" y="306" class="small" style="fill:#2F7A45">enough context</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-label="Where each retriever changes the search. Five small changes. Each one fixes one problem." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Where each retriever changes the search</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A4CE2"/><stop offset="1" stop-color="#9A7BF0"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="518" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Where each retriever changes the search</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Five small changes. Each one fixes one problem.</text>
+  <rect x="32" y="98" width="140" height="56" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="102" y="132" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Question</text>
+  <rect x="392" y="98" width="190" height="56" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5"/>
+  <text x="487" y="132" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Search</text>
+  <rect x="828" y="98" width="140" height="56" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="898" y="132" font-size="16" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Context</text>
+  <path d="M177,126 L384,126" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-line)"/>
+  <rect x="213.19" y="100" width="129.571" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="277.976" y="116" font-size="13" font-weight="600" fill="#475569" text-anchor="middle" xml:space="preserve">before the search</text>
+  <path d="M587,126 L820,126" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-line)"/>
+  <rect x="644.76" y="100" width="117.48" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="703.5" y="116" font-size="13" font-weight="600" fill="#475569" text-anchor="middle" xml:space="preserve">after the search</text>
+  <rect x="32" y="186" width="292" height="140" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="200" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(53.2 207.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.5 4l3.5 3.500L8.5 19z"/><path d="M14 6.500l3.5 3.5"/></g>
+  <text x="92" y="223" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Multi-query</text>
+  <text x="46" y="256" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">The model writes the question in other</text>
+  <text x="46" y="275" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">words. Every version is searched.</text>
+  <text x="46" y="312" font-size="13.5" font-weight="700" fill="#4A2FB8" text-anchor="start" xml:space="preserve">fixes: other words than the text</text>
+  <rect x="32" y="342" width="292" height="140" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="356" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(53.2 363.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h17l-6.5 8v5.500l-4 2V13z"/></g>
+  <text x="92" y="379" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Self-query</text>
+  <text x="46" y="412" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">The model turns part of the question into</text>
+  <text x="46" y="431" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">filters: team IT, year 2026.</text>
+  <text x="46" y="468" font-size="13.5" font-weight="700" fill="#4A2FB8" text-anchor="start" xml:space="preserve">fixes: filters inside the question</text>
+  <rect x="354" y="186" width="292" height="140" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="368" y="200" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(375.2 207.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.500l12-12 5 5-12 12z"/><path d="M7.5 11.500l2 2M10.5 8.500l2 2M13.5 5.500l2 2"/></g>
+  <text x="414" y="223" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Score threshold</text>
+  <text x="368" y="256" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Drop every chunk with a low score. The</text>
+  <text x="368" y="275" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">result can be empty.</text>
+  <text x="368" y="312" font-size="13.5" font-weight="700" fill="#1757AC" text-anchor="start" xml:space="preserve">fixes: weak matches</text>
+  <rect x="354" y="342" width="292" height="140" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="368" y="356" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(375.2 363.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500l8.5 4.5-8.5 4.500L3.5 8z"/><path d="M4 12.300l8 4.200 8-4.200M4 16.300l8 4.200 8-4.200"/></g>
+  <text x="414" y="379" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">MMR</text>
+  <text x="368" y="412" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Pick chunks that are close to the</text>
+  <text x="368" y="431" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">question and different from each other.</text>
+  <text x="368" y="468" font-size="13.5" font-weight="700" fill="#1757AC" text-anchor="start" xml:space="preserve">fixes: copies in the top k</text>
+  <rect x="676" y="186" width="292" height="160" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="690" y="200" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(697.2 207.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h7l4 4v11H8z"/><path d="M15 3v4h4"/><path d="M5 7v14h11"/></g>
+  <text x="736" y="223" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Parent document</text>
+  <text x="690" y="256" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Search small pieces. Give the model the</text>
+  <text x="690" y="275" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">whole section that each piece comes</text>
+  <text x="690" y="294" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">from.</text>
+  <text x="690" y="332" font-size="13.5" font-weight="700" fill="#00705C" text-anchor="start" xml:space="preserve">fixes: a good match with too little text</text>
+  <text x="676" y="388" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">You can combine them.</text>
+  <text x="676" y="412" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Start with the simple search, look at</text>
+  <text x="676" y="433" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">what it gets wrong, and add only the</text>
+  <text x="676" y="454" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">fix for that.</text>
 </svg>

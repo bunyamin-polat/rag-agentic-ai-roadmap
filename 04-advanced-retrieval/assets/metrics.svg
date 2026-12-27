@@ -1,74 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Three questions: the right chunk is first, third, or missing. hit@1 is 1 of 3, hit@3 is 2 of 3, and MRR is the average of 1, one third, and 0, which is 0.44">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .head { font-size: 13px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-    .cell { font-size: 13px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
-  </style>
-  <rect width="900" height="330" fill="#ffffff"/>
-  <text x="20" y="30" class="title">How hit@k and MRR are counted</text>
-
-  <!-- question 1: right chunk first -->
-  <text x="20" y="64" class="head">Question 1</text>
-  <g>
-    <rect x="20" y="74" width="130" height="28" rx="6" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-    <text x="30" y="93" class="cell">#1 right chunk ✓</text>
-    <rect x="20" y="108" width="130" height="28" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="30" y="127" class="small">#2 other chunk</text>
-    <rect x="20" y="142" width="130" height="28" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="30" y="161" class="small">#3 other chunk</text>
-  </g>
-
-  <!-- question 2: right chunk third -->
-  <text x="180" y="64" class="head">Question 2</text>
-  <g>
-    <rect x="180" y="74" width="130" height="28" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="190" y="93" class="small">#1 other chunk</text>
-    <rect x="180" y="108" width="130" height="28" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="190" y="127" class="small">#2 other chunk</text>
-    <rect x="180" y="142" width="130" height="28" rx="6" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-    <text x="190" y="161" class="cell">#3 right chunk ✓</text>
-  </g>
-
-  <!-- question 3: missing -->
-  <text x="340" y="64" class="head">Question 3</text>
-  <g>
-    <rect x="340" y="74" width="130" height="28" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="350" y="93" class="small">#1 other chunk</text>
-    <rect x="340" y="108" width="130" height="28" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="350" y="127" class="small">#2 other chunk</text>
-    <rect x="340" y="142" width="130" height="28" rx="6" fill="#F6F8FA" stroke="#D0D7DE"/>
-    <text x="350" y="161" class="small">#3 other chunk</text>
-  </g>
-  <text x="340" y="192" class="small">right chunk not found</text>
-
-  <!-- table -->
-  <g text-anchor="middle">
-    <text x="645" y="64" class="head">hit@1</text>
-    <text x="725" y="64" class="head">hit@3</text>
-    <text x="820" y="64" class="head">1 / rank</text>
-  </g>
-  <line x1="520" y1="72" x2="880" y2="72" stroke="#D0D7DE"/>
-  <text x="520" y="93" class="cell">Question 1</text>
-  <text x="520" y="127" class="cell">Question 2</text>
-  <text x="520" y="161" class="cell">Question 3</text>
-  <g text-anchor="middle" class="mono">
-    <text x="645" y="93" class="mono">1</text><text x="725" y="93" class="mono">1</text><text x="820" y="93" class="mono">1</text>
-    <text x="645" y="127" class="mono">0</text><text x="725" y="127" class="mono">1</text><text x="820" y="127" class="mono">1/3</text>
-    <text x="645" y="161" class="mono">0</text><text x="725" y="161" class="mono">0</text><text x="820" y="161" class="mono">0</text>
-  </g>
-  <line x1="520" y1="176" x2="880" y2="176" stroke="#8C959F"/>
-  <text x="520" y="200" class="head">Average</text>
-  <g text-anchor="middle">
-    <text x="645" y="200" class="mono" style="font-weight:600">0.33</text>
-    <text x="725" y="200" class="mono" style="font-weight:600">0.67</text>
-    <text x="820" y="200" class="mono" style="font-weight:600">0.44</text>
-  </g>
-  <text x="820" y="218" class="small" text-anchor="middle">= MRR</text>
-
-  <text x="20" y="246" class="small"><tspan style="fill:#1f2328;font-weight:600">hit@k</tspan>: the share of questions whose right chunk is somewhere in the top k. It asks "is it there?"</text>
-  <text x="20" y="270" class="small"><tspan style="fill:#1f2328;font-weight:600">MRR</tspan> (mean reciprocal rank): the average of 1 / rank, with 0 when the right chunk is missing. It also rewards a high place.</text>
-  <text x="20" y="294" class="small">Both need a test set: questions where you know which chunk holds the answer.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-label="How hit@k and MRR are counted. Three test questions, and where the right chunk came in the list." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>How hit@k and MRR are counted</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A4CE2"/><stop offset="1" stop-color="#9A7BF0"/></linearGradient></defs>
+  <rect x="1" y="1" width="998" height="478" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">How hit@k and MRR are counted</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Three test questions, and where the right chunk came in the list.</text>
+  <text x="102" y="118" font-size="15" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Question 1</text>
+  <rect x="32" y="136" width="140" height="38" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="46" y="160" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">1</text>
+  <text x="66" y="160" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="start" xml:space="preserve">right chunk</text>
+  <rect x="32" y="182" width="140" height="38" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="46" y="206" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">2</text>
+  <text x="66" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">other chunk</text>
+  <rect x="32" y="228" width="140" height="38" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="46" y="252" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">3</text>
+  <text x="66" y="252" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">other chunk</text>
+  <text x="260" y="118" font-size="15" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Question 2</text>
+  <rect x="190" y="136" width="140" height="38" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="204" y="160" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">1</text>
+  <text x="224" y="160" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">other chunk</text>
+  <rect x="190" y="182" width="140" height="38" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="204" y="206" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">2</text>
+  <text x="224" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">other chunk</text>
+  <rect x="190" y="228" width="140" height="38" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5"/>
+  <text x="204" y="252" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">3</text>
+  <text x="224" y="252" font-size="14" font-weight="700" fill="#0B6B2E" text-anchor="start" xml:space="preserve">right chunk</text>
+  <text x="418" y="118" font-size="15" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">Question 3</text>
+  <rect x="348" y="136" width="140" height="38" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="362" y="160" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">1</text>
+  <text x="382" y="160" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">other chunk</text>
+  <rect x="348" y="182" width="140" height="38" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="362" y="206" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">2</text>
+  <text x="382" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">other chunk</text>
+  <rect x="348" y="228" width="140" height="38" rx="14" fill="#F5F7FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="362" y="252" font-size="14" font-weight="700" fill="#64748B" text-anchor="start" xml:space="preserve">3</text>
+  <text x="382" y="252" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">other chunk</text>
+  <text x="418" y="298" font-size="14" font-weight="700" fill="#A92025" text-anchor="middle" xml:space="preserve">not found</text>
+  <rect x="536" y="96" width="432" height="226" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="700" y="126" font-size="14.5" font-weight="700" fill="#1757AC" text-anchor="middle" xml:space="preserve">hit@1</text>
+  <text x="792" y="126" font-size="14.5" font-weight="700" fill="#1757AC" text-anchor="middle" xml:space="preserve">hit@3</text>
+  <text x="894" y="126" font-size="14.5" font-weight="700" fill="#1757AC" text-anchor="middle" xml:space="preserve">1 / rank</text>
+  <text x="554" y="162" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Question 1</text>
+  <text x="700" y="162" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">1</text>
+  <text x="792" y="162" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">1</text>
+  <text x="894" y="162" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">1.00</text>
+  <text x="554" y="198" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Question 2</text>
+  <text x="700" y="198" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">0</text>
+  <text x="792" y="198" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">1</text>
+  <text x="894" y="198" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">0.33</text>
+  <text x="554" y="234" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Question 3</text>
+  <text x="700" y="234" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">0</text>
+  <text x="792" y="234" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">0</text>
+  <text x="894" y="234" font-size="15.5" font-weight="400" fill="#475569" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">0.00</text>
+  <path d="M552 254H952" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="554" y="286" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Average</text>
+  <text x="700" y="287" font-size="17" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">0.33</text>
+  <text x="792" y="287" font-size="17" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">0.67</text>
+  <text x="894" y="287" font-size="17" font-weight="700" fill="#152238" text-anchor="middle" xml:space="preserve">0.44</text>
+  <text x="894" y="308" font-size="13.5" font-weight="700" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">= MRR</text>
+  <text x="32" y="362" font-size="15.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">hit@k</text>
+  <text x="98" y="362" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">asks: is the right chunk somewhere in the top k?</text>
+  <text x="32" y="390" font-size="15.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">MRR</text>
+  <text x="98" y="390" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">asks: how high is it? Place 1 counts 1, place 2 counts 0.5, place 3 counts 0.33.</text>
+  <rect x="32" y="420" width="936" height="40" rx="12" fill="#F5F7FA"/>
+  <g transform="translate(46 429) scale(0.916667)" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.500a6 6 0 1 1 7 0c-.8.6-1 1.200-1 2h-5c0-.8-.2-1.400-1-2z"/><path d="M10 20.500h4"/></g>
+  <text x="80" y="445" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Both need a test set: questions for which you know the right chunk.</text>
 </svg>
