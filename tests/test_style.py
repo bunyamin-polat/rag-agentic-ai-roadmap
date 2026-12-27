@@ -33,8 +33,16 @@ def test_the_series_colors_are_the_default_color_cycle():
 
 def test_only_installed_fonts_are_used():
     """A missing font makes Matplotlib print a warning for every text."""
-    assert matplotlib.rcParams["font.sans-serif"]
+    assert matplotlib.rcParams["font.family"] == style._installed_fonts()
     assert "DejaVu Sans" in style._installed_fonts()  # comes with Matplotlib
+
+
+def test_a_sign_that_the_first_font_lacks_comes_from_the_next_font(recwarn):
+    """Helvetica Neue has no arrow: without a second font, the chart shows an empty box."""
+    fig, ax = plt.subplots()
+    ax.set_xlabel("text → photo")
+    fig.canvas.draw()
+    assert not [str(w.message) for w in recwarn if "missing from font" in str(w.message)]
 
 
 def test_title_adds_a_subtitle_only_when_there_is_one():
