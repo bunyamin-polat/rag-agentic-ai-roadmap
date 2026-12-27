@@ -28,6 +28,8 @@ stage-01 = [
     "matplotlib>=3.10",
     "numpy>=2.1",
     "tokenizers>=0.22",
+    "torch>=2.15.0",
+    "transformers>=5.24",
 ]
 stage-02 = [
     "beautifulsoup4>=4.15.0",
