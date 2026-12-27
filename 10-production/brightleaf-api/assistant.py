@@ -12,7 +12,13 @@ from pathlib import Path
 from uuid import uuid4
 
 from cache import AnswerCache
-from guards import answer_problems, make_gate, remove_private_data
+from guards import (
+    answer_problems,
+    make_gate,
+    make_support_check,
+    new_numbers,
+    remove_private_data,
+)
 from langchain_core.documents import Document
 from traces import TraceFile
 
@@ -65,12 +71,14 @@ class Assistant:
         search: Callable[[str], list[Document]],
         model,
         gate: Callable[[str], bool],
+        supported: Callable[[str, str, str], bool],
         cache: AnswerCache,
         traces: TraceFile,
         pause: Callable[[float], None] = time.sleep,
     ):
         """Keep the parts. `pause` waits between two tries."""
-        self.search, self.model, self.gate = search, model, gate
+        self.search, self.model = search, model
+        self.gate, self.supported = gate, supported
         self.cache, self.traces, self.pause = cache, traces, pause
 
     def ask(self, question: str) -> Reply:
@@ -117,7 +125,11 @@ class Assistant:
 
         answer = "".join(pieces).strip()
         sources = list(dict.fromkeys(section(doc) for doc in docs))
-        problems = answer_problems(question, answer, context) or ([] if answer else ["empty"])
+        problems = answer_problems(answer)
+        unknown = new_numbers(question, answer, context)
+        # The cheap check finds every new number. Only then the model has to look at the answer.
+        if unknown and not problems and not self.supported(question, answer, context):
+            problems = [f"numbers without a source: {', '.join(unknown)}"]
         if problems:
             # The trace keeps the blocked answer, so a person can see what went wrong.
             yield finish(NOT_SURE, "output checks", [], problems=problems, blocked=answer)
@@ -162,6 +174,7 @@ def build_assistant(traces: str | Path = TRACES) -> Assistant:
         search=lambda question: store.similarity_search(question, k=3),
         model=model,
         gate=make_gate(model),
+        supported=make_support_check(model),
         cache=AnswerCache(version),
         traces=TraceFile(traces),
     )

@@ -43,12 +43,15 @@ class BreaksInTheMiddle:
         raise ConnectionError("gone")
 
 
-def make_assistant(tmp_path, model, gate=lambda text: True) -> Assistant:
+def make_assistant(
+    tmp_path, model, gate=lambda text: True, supported=lambda question, answer, context: False
+) -> Assistant:
     """An assistant with the fake parts and its own trace file."""
     return Assistant(
         search=lambda question: [VACATION],
         model=model,
         gate=gate,
+        supported=supported,
         cache=AnswerCache("test"),
         traces=TraceFile(tmp_path / "traces.jsonl"),
         pause=lambda seconds: None,

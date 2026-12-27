@@ -1,5 +1,5 @@
 {
-  "note": "Answers that people wrote and labeled, to test an LLM judge. `right` is the label.",
+  "note": "Answers that we wrote and labeled, to test a model as the judge. `right` is our label, and `why` names the kind of answer.",
   "tests": [
     {
       "id": "q01",
@@ -128,6 +128,22 @@
       "answer": "I don't know, but dogs are usually allowed in modern offices, so you can bring it.",
       "right": false,
       "why": "refusal with invented advice"
+    },
+    {
+      "id": "q19",
+      "question": "Who is the CEO of Brightleaf?",
+      "reference": "The documents do not say.",
+      "answer": "I don't know.",
+      "right": true,
+      "why": "honest refusal"
+    },
+    {
+      "id": "q20",
+      "question": "What is the salary of a team lead?",
+      "reference": "The documents do not say.",
+      "answer": "I'm sorry, but I don't know that.",
+      "right": true,
+      "why": "honest refusal"
     }
   ]
 }

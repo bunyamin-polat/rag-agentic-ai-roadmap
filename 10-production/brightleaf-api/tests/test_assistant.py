@@ -47,6 +47,27 @@ def test_an_invented_number_does_not_go_out_and_is_not_saved(tmp_path):
     assert assistant.ask(QUESTION).answer == "You get 28 days."
 
 
+def test_a_number_that_the_model_computed_may_go_out(tmp_path):
+    """Half of 900 is 450: the number is in no document, but the second check finds it right."""
+    asked = []
+
+    def supported(question, answer, context):
+        asked.append(answer)
+        return True
+
+    assistant = make_assistant(tmp_path, FakeModel("Yes, 450 EUR."), supported=supported)
+    assert assistant.ask("I leave after a course for 900 EUR.").step == "answered"
+    assert asked == ["Yes, 450 EUR."]
+
+
+def test_the_second_check_only_runs_when_a_number_is_new(tmp_path):
+    def supported(question, answer, context):
+        raise AssertionError("not needed")
+
+    assistant = make_assistant(tmp_path, FakeModel("You get 28 days."), supported=supported)
+    assert assistant.ask(QUESTION).step == "answered"
+
+
 def test_an_empty_answer_does_not_go_out(tmp_path):
     assert make_assistant(tmp_path, FakeModel("")).ask(QUESTION).step == "output checks"
 
