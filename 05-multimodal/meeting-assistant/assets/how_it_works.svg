@@ -1,74 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="How the meeting assistant works: a WAV recording goes to gemma4, which writes down the words, with the names in its instructions and long recordings in pieces of a minute. You check the transcript. gpt-oss fills a fixed form with the summary, decisions, open questions, and tasks. You download minutes.md and tasks.csv.">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
-    .bold { font-size: 15px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="300" fill="#ffffff"/>
-  <text x="20" y="32" class="title">How the meeting assistant works</text>
-
-  <!-- 1 recording -->
-  <rect x="20" y="62" width="152" height="168" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="34" y="86" class="tag" style="fill:#57606a">1 · RECORDING</text>
-  <text x="34" y="110" class="bold">A WAV file</text>
-  <text x="34" y="134" class="small">Upload it, or record</text>
-  <text x="34" y="152" class="small">in the browser.</text>
-  <text x="34" y="176" class="small">Add the names of</text>
-  <text x="34" y="194" class="small">people and products.</text>
-
-  <line x1="175" y1="146" x2="195" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 2 listen -->
-  <rect x="200" y="62" width="152" height="168" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="214" y="86" class="tag" style="fill:#655A96">2 · LISTEN</text>
-  <text x="214" y="110" class="bold">gemma4:e4b</text>
-  <text x="214" y="134" class="small">Writes down the words.</text>
-  <text x="214" y="152" class="small">The names go into its</text>
-  <text x="214" y="170" class="small">instructions, and the</text>
-  <text x="214" y="188" class="small">recording goes in</text>
-  <text x="214" y="206" class="small">pieces of a minute.</text>
-
-  <line x1="355" y1="146" x2="375" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 3 check -->
-  <rect x="380" y="62" width="152" height="168" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="394" y="86" class="tag" style="fill:#3D7F4C">3 · TRANSCRIPT</text>
-  <text x="394" y="110" class="bold">You check it</text>
-  <text x="394" y="134" class="small">Fix a misheard name</text>
-  <text x="394" y="152" class="small">before the minutes.</text>
-  <text x="394" y="176" class="small">You can also paste</text>
-  <text x="394" y="194" class="small">a transcript here.</text>
-
-  <line x1="535" y1="146" x2="555" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 4 minutes -->
-  <rect x="560" y="62" width="152" height="168" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="574" y="86" class="tag" style="fill:#655A96">4 · MINUTES</text>
-  <text x="574" y="110" class="bold">gpt-oss:20b</text>
-  <text x="574" y="134" class="small">Fills a fixed form:</text>
-  <text x="574" y="152" class="small">summary, decisions,</text>
-  <text x="574" y="170" class="small">open questions, and</text>
-  <text x="574" y="188" class="small">tasks (who, what,</text>
-  <text x="574" y="206" class="small">and by when).</text>
-
-  <line x1="715" y1="146" x2="735" y2="146" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <!-- 5 files -->
-  <rect x="740" y="62" width="140" height="168" rx="12" fill="#FCEFE6" stroke="#DD8452" stroke-width="1.5"/>
-  <text x="754" y="86" class="tag" style="fill:#B0643A">5 · DOWNLOAD</text>
-  <text x="754" y="110" class="bold">Two files</text>
-  <text x="754" y="134" class="small">minutes.md</text>
-  <text x="754" y="152" class="small">tasks.csv, for a</text>
-  <text x="754" y="170" class="small">spreadsheet or a</text>
-  <text x="754" y="188" class="small">task tracker</text>
-
-  <text x="20" y="268" class="small">The rules in the minutes prompt say who speaks after a question, what counts as a promise, and to write each</text>
-  <text x="20" y="286" class="small">deadline exactly as said. Everything runs on your computer with Ollama.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-label="How the Meeting Assistant works. Two steps with a check by a person in between." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>How the Meeting Assistant works</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6458A"/><stop offset="1" stop-color="#F07FB0"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="g-person" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBB038"/><stop offset="1" stop-color="#E59A00"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="388" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">How the Meeting Assistant works</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Two steps with a check by a person in between.</text>
+  <rect x="32" y="104" width="166.4" height="196" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="118" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(53.2 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></g>
+  <text x="92" y="128" font-size="11.5" font-weight="700" fill="#B4430C" text-anchor="start" letter-spacing="0.6" xml:space="preserve">1</text>
+  <text x="92" y="146" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Recording</text>
+  <text x="46" y="173.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Upload a WAV file or</text>
+  <text x="46" y="192" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">record in the browser.</text>
+  <text x="46" y="210.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Add the names of</text>
+  <text x="46" y="229" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">people and products.</text>
+  <rect x="224.4" y="104" width="166.4" height="196" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="238.4" y="118" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(245.6 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="284.4" y="128" font-size="11.5" font-weight="700" fill="#4A2FB8" text-anchor="start" letter-spacing="0.6" xml:space="preserve">2</text>
+  <text x="284.4" y="146" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Listen</text>
+  <text x="238.4" y="173.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">gemma4 writes down</text>
+  <text x="238.4" y="192" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the words, in pieces</text>
+  <text x="238.4" y="210.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">of up to a minute.</text>
+  <rect x="416.8" y="104" width="166.4" height="196" rx="14" fill="#FFF8E6" stroke="#F5D583" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="430.8" y="118" width="36" height="36" rx="10.44" fill="url(#g-person)"/>
+  <g transform="translate(438 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+  <text x="476.8" y="128" font-size="11.5" font-weight="700" fill="#8A5A00" text-anchor="start" letter-spacing="0.6" xml:space="preserve">3</text>
+  <text x="476.8" y="146" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">You check</text>
+  <text x="430.8" y="173.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Fix a misheard name</text>
+  <text x="430.8" y="192" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">before the minutes</text>
+  <text x="430.8" y="210.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">are written.</text>
+  <rect x="609.2" y="104" width="166.4" height="196" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="623.2" y="118" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(630.4 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.5 4l3.5 3.500L8.5 19z"/><path d="M14 6.500l3.5 3.5"/></g>
+  <text x="669.2" y="128" font-size="11.5" font-weight="700" fill="#4A2FB8" text-anchor="start" letter-spacing="0.6" xml:space="preserve">4</text>
+  <text x="669.2" y="146" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Minutes</text>
+  <text x="623.2" y="173.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">gpt-oss fills a form:</text>
+  <text x="623.2" y="192" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">summary, decisions,</text>
+  <text x="623.2" y="210.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">open questions,</text>
+  <text x="623.2" y="229" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">tasks.</text>
+  <rect x="801.6" y="104" width="166.4" height="196" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="815.6" y="118" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(822.8 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3.5 3.500V20H5z"/><path d="M8.5 4v5h6V4M8 20v-6h8.500v6"/></g>
+  <text x="861.6" y="128" font-size="11.5" font-weight="700" fill="#0B6B2E" text-anchor="start" letter-spacing="0.6" xml:space="preserve">5</text>
+  <text x="861.6" y="146" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Files</text>
+  <text x="815.6" y="173.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">minutes.md and</text>
+  <text x="815.6" y="192" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">tasks.csv</text>
+  <path d="M203.4,202 L216.4,202" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M395.8,202 L408.8,202" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M588.2,202 L601.2,202" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M780.6,202 L793.6,202" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="32" y="330" width="936" height="40" rx="12" fill="#F5F7FA"/>
+  <g transform="translate(46 339) scale(0.916667)" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.500a6 6 0 1 1 7 0c-.8.6-1 1.200-1 2h-5c0-.8-.2-1.400-1-2z"/><path d="M10 20.500h4"/></g>
+  <text x="80" y="355" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">The prompt has rules for who is speaking, what counts as a promise, and how to write a deadline.</text>
 </svg>

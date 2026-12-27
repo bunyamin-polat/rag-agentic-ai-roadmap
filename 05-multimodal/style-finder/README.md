@@ -1,3 +1,7 @@
+![Stage 5: Multimodal](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 5 — Multimodal](../README.md) › Style Finder</sub>
+
 # Style Finder
 
 **Stage 5 project.** Find clothes in a shop's catalog by photo, by words, or both: "this dress",
@@ -9,7 +13,7 @@ search. A vision model then recommends the best matches, with their prices. This
 
 ## How it works
 
-![How the style finder works](assets/how_it_works.svg)
+![A photo and words are scored against the catalog, filtered, and explained by the vision model](assets/how_it_works.svg)
 
 1. **Catalog.** The made-up catalog from Notebook 4: 30 products, each with a photo drawn by
    FLUX.2 klein. `embeddinggemma-2` turns every photo into a vector once. The vectors are saved
