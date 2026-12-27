@@ -1,3 +1,7 @@
+![Stage 7: LangGraph](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 7 — LangGraph](../README.md) › DocChat</sub>
+
 # DocChat
 
 **Stage 7 project.** Ask questions about your own documents. A LangGraph workflow first checks
@@ -9,7 +13,7 @@ one fixed sentence instead of a made-up answer.
 
 ## How it works
 
-![How DocChat works](assets/how_it_works.svg)
+![Retrieve, check the relevance, answer with citations, and verify, with one revision if needed](assets/how_it_works.svg)
 
 1. **Documents.** Upload PDF, Markdown, text, or HTML files, or use the Brightleaf handbook and
    IT FAQ from Stage 2. They are cut into chunks of about 800 characters, and each chunk keeps
