@@ -98,17 +98,22 @@ def create_app(build: Callable[[], Assistant] = build_assistant) -> FastAPI:
         """The start page is the documentation."""
         return RedirectResponse("/docs")
 
-    @api.get("/health")
+    @api.get("/health", tags=["service"])
     def health() -> dict[str, str]:
         """Is the service alive? It does not call the model."""
         return {"status": "ok"}
 
-    @api.post("/ask", dependencies=[Depends(place)])
+    @api.post("/ask", tags=["questions"], dependencies=[Depends(place)])
     def ask(question: Question, request: Request) -> Answer:
         """Answer one question."""
         return Answer(**asdict(request.app.state.assistant.ask(question.text)))
 
-    @api.post("/ask/stream", response_class=EventSourceResponse, dependencies=[Depends(place)])
+    @api.post(
+        "/ask/stream",
+        tags=["questions"],
+        response_class=EventSourceResponse,
+        dependencies=[Depends(place)],
+    )
     def ask_stream(question: Question, request: Request) -> Iterator[ServerSentEvent]:
         """Answer piece by piece.
 
@@ -125,7 +130,7 @@ def create_app(build: Callable[[], Assistant] = build_assistant) -> FastAPI:
             # The answer has already started, so the status code cannot change any more.
             yield ServerSentEvent(data=explain(error)[1], event="error")
 
-    @api.post("/feedback", status_code=204)
+    @api.post("/feedback", tags=["questions"], status_code=204)
     def feedback(feedback: Feedback, request: Request) -> None:
         """Save what a user thinks of an answer. Bad answers are the best new test questions."""
         request.app.state.assistant.traces.write(step="feedback", **feedback.model_dump())

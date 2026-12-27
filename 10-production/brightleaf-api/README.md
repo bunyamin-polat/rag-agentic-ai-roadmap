@@ -49,14 +49,14 @@ We measured the service on a laptop, with one request at a time:
 | A new question | 2 to 3 s |
 | The same question again | about 0.01 s |
 | A request that the gate stops | 1 to 2 s |
-| The first word of a stream | about 2 s: the gate has to decide first |
+| The first word of a stream | 2 to 3 s: the gate has to decide first |
 
 **The gate for requests** got 56 of 57 requests right: 30 requests from Notebook 3, 12 newer ones, and 15
 questions with an answer in the documents. It stopped no good question. One request for a Python script
 passed.
 
-**The test before a release** asks 20 questions. It helped us at once: it found two mistakes that no other
-test had shown (see below). One of its complaints is wrong. It wants to read "water" in the answer about
+**The test before a release** asks 20 questions, and 19 come out right. It helped us at once: it found two
+mistakes that no other test had shown (see below). The one that is left is not a real mistake. The test wants to read "water" in the answer about
 coffee in the company car, and "No, coffee is not allowed" is right too.
 
 ## What made it work
