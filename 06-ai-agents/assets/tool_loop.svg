@@ -1,56 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-label="The tool-calling loop: your code sends the question and the tool schemas to the model. The model answers in text, or asks for tool calls with a name and arguments. Your code runs the tool and sends the result back as a tool message. This repeats until the model asks for no more tools, or until a maximum number of steps.">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
-    .bold { font-size: 15px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="320" fill="#ffffff"/>
-  <text x="20" y="32" class="title">The tool-calling loop</text>
-
-  <!-- answer path above -->
-  <path d="M355,96 L355,70 L810,70 L810,92" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="470" y="62" class="small">no tool calls: the reply is the final answer</text>
-
-  <rect x="20" y="96" width="190" height="124" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="36" y="120" class="tag" style="fill:#57606a">1 · YOUR CODE</text>
-  <text x="36" y="144" class="bold">Question + tools</text>
-  <text x="36" y="168" class="small">For each tool: a name, a</text>
-  <text x="36" y="186" class="small">description, and the</text>
-  <text x="36" y="204" class="small">parameters (JSON schema).</text>
-
-  <line x1="213" y1="158" x2="255" y2="158" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="260" y="96" width="190" height="124" rx="12" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="276" y="120" class="tag" style="fill:#655A96">2 · MODEL</text>
-  <text x="276" y="144" class="bold">Text or tool calls</text>
-  <text x="276" y="168" class="small">A tool call is only a</text>
-  <text x="276" y="186" class="small">request: a tool name and</text>
-  <text x="276" y="204" class="small">its arguments.</text>
-
-  <line x1="453" y1="158" x2="495" y2="158" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="474" y="148" class="small" text-anchor="middle">calls</text>
-
-  <rect x="500" y="96" width="190" height="124" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="516" y="120" class="tag" style="fill:#3B5E96">3 · YOUR CODE</text>
-  <text x="516" y="144" class="bold">Runs the tools</text>
-  <text x="516" y="168" class="small">Calls the Python function,</text>
-  <text x="516" y="186" class="small">then sends the result back</text>
-  <text x="516" y="204" class="small">as a "tool" message.</text>
-
-  <!-- loop back -->
-  <path d="M595,224 L595,262 L355,262 L355,228" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="376" y="284" class="small">repeat: the model sees the results and decides again (stop after a maximum of steps)</text>
-
-  <rect x="740" y="96" width="140" height="124" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="756" y="120" class="tag" style="fill:#3D7F4C">4 · ANSWER</text>
-  <text x="756" y="144" class="bold">Final text</text>
-  <text x="756" y="168" class="small">Built from the</text>
-  <text x="756" y="186" class="small">tool results.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-label="The tool-calling loop. The model only writes a request. Your code decides what runs." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>The tool-calling loop</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16A34A"/><stop offset="1" stop-color="#4CC777"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><marker id="a-model" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#6A4CE2" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><marker id="a-code" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#257DE0" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="428" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">The tool-calling loop</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">The model only writes a request. Your code decides what runs.</text>
+  <rect x="32" y="130" width="204" height="116" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="144" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(53.2 151.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.5 2.5 0 1 1 3.600 2.300c-.8.4-1.100.9-1.100 1.700"/><path d="M12 16.800v.1"/></g>
+  <text x="92" y="166" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Question + tools</text>
+  <text x="46" y="200" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">each tool: name,</text>
+  <text x="46" y="219" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">description, parameters</text>
+  <rect x="300" y="130" width="196" height="116" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="314" y="144" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(321.2 151.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="360" y="167" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Model</text>
+  <text x="314" y="200" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">answers in text, or asks</text>
+  <text x="314" y="219" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">for a tool</text>
+  <rect x="620" y="130" width="348" height="116" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="634" y="144" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(641.2 151.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></g>
+  <text x="680" y="167" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Your code runs the tool</text>
+  <text x="634" y="206" font-size="14" font-weight="400" fill="#1757AC" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">multiply(a=48193, b=7261)</text>
+  <text x="634" y="228" font-size="14" font-weight="400" fill="#1757AC" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">= 349929373</text>
+  <rect x="300" y="304" width="196" height="62" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="314" y="318" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(321.2 325.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="360" y="341" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Final text</text>
+  <path d="M241,188 L292,188" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M501,164.8 L612,164.8" fill="none" stroke="#6A4CE2" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-model)"/>
+  <rect x="522.756" y="138.8" width="67.4871" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="556.5" y="154.8" font-size="13" font-weight="600" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">tool call</text>
+  <path d="M615,213.52 L504,213.52" fill="none" stroke="#257DE0" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-code)"/>
+  <rect x="518.624" y="187.52" width="81.7514" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="559.5" y="203.52" font-size="13" font-weight="600" fill="#1757AC" text-anchor="middle" xml:space="preserve">tool result</text>
+  <path d="M398,251 L398,296" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
+  <rect x="403" y="259.5" width="87.8646" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="446.932" y="275.5" font-size="13" font-weight="600" fill="#0B6B2E" text-anchor="middle" xml:space="preserve">no tool call</text>
+  <text x="620" y="312" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">The loop needs a limit.</text>
+  <text x="620" y="335" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Without one, a confused model could ask for</text>
+  <text x="620" y="356" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">tools forever.</text>
+  <text x="32" y="404" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">The result goes back as a message with the role “tool”, so the model sees it in the next round.</text>
 </svg>

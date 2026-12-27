@@ -1,3 +1,7 @@
+![Stage 6: AI Agents](assets/banner.svg)
+
+<sub>[Roadmap](../README.md) › Stage 6</sub>
+
 # Stage 6 — AI Agents
 
 In the earlier stages, a model only wrote text. In this stage it uses **tools**: Python
@@ -7,7 +11,7 @@ and draw charts.
 
 Everything runs on your computer with Ollama.
 
-![Stage 6 path](assets/stage_map.svg)
+![The path of Stage 6: three notebooks, then two projects](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -48,12 +52,24 @@ a few employees and their vacation days in a small Python table.
 [`data/canteen_sales.csv`](data/canteen_sales.csv) holds the sales of Brightleaf's canteen: every
 weekday from January to June 2026, eight dishes, their price, and the portions sold (1,032
 rows). The numbers come from a random generator with a fixed seed. It has a few built-in
-patterns: the soup sells best in winter, vegan dishes grow month by month, and salmon sells
-best on Fridays.
+patterns. The soup sells best in winter, and the salmon on Fridays. The curry and the falafel bowl
+sell a little more almost every month.
 
 [`data/brightleaf.sql`](data/brightleaf.sql) creates the database of the SQL agent project: five
 teams, 15 employees, 7 projects, who works on which project, and the vacations of 2026. All
 names and numbers are made up.
+
+## What the notebooks show
+
+![Two bar charts: with the tool, the small model goes from 0 of 5 to 5 of 5 right answers, and both models need less time](assets/tools_help.png)
+
+Notebook 1 asks two models for five large multiplications. Without a tool, the small model gets
+none of them right. With a `multiply` tool, it gets all five, in a fraction of the time. The
+large model is right either way, but the tool saves it the long thinking.
+
+Notebook 3 asks two data agents the same six questions. Neither gets all six right. The fixed
+tools compute correctly but cannot answer everything. The code tool can answer almost anything,
+but its code sometimes answers another question, without an error.
 
 ## Key terms
 

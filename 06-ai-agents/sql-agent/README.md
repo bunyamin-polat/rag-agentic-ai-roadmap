@@ -1,3 +1,7 @@
+![Stage 6: AI Agents](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 6 — AI Agents](../README.md) › SQL Agent</sub>
+
 # SQL Agent
 
 **Stage 6 project.** Ask questions in plain English about Brightleaf, a made-up company: its
@@ -9,7 +13,7 @@ used.
 
 ## How it works
 
-![How the SQL agent works](assets/how_it_works.svg)
+![The agent calls three tools on a read-only database and answers with the SQL it used](assets/how_it_works.svg)
 
 1. **The database.** [`../data/brightleaf.sql`](../data/brightleaf.sql) creates five small
    tables: `teams`, `employees`, `projects`, `assignments` (who works how many hours on which

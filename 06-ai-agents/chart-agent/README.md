@@ -1,3 +1,7 @@
+![Stage 6: AI Agents](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 6 — AI Agents](../README.md) › Chart Agent</sub>
+
 # Chart Agent
 
 **Stage 6 project.** Load a CSV file and ask for a chart in plain English: "How did the soup
@@ -9,7 +13,7 @@ sentences about it. The model never writes code.
 
 ## How it works
 
-![How the chart agent works](assets/how_it_works.svg)
+![The agent picks the values for a fixed chart tool, and code draws the chart](assets/how_it_works.svg)
 
 1. **The table.** Any CSV file, or the made-up canteen sales from Notebook 3. A date column also
    gives `month` and `weekday` columns, so the agent can group by them, in calendar order.

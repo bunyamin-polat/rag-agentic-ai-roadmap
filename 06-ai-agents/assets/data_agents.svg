@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Two ways to ask a table. The table stays in Python. The model never adds up numbers in its head." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Two ways to ask a table</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16A34A"/><stop offset="1" stop-color="#4CC777"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="458" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Two ways to ask a table</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">The table stays in Python. The model never adds up numbers in its head.</text>
+  <rect x="32" y="180" width="210" height="104" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="194" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(53.2 201.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.5 2.5 0 1 1 3.600 2.300c-.8.4-1.100.9-1.100 1.700"/><path d="M12 16.800v.1"/></g>
+  <text x="92" y="217" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Question</text>
+  <text x="46" y="250" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Which dish sold the most</text>
+  <text x="46" y="269" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">portions in March?</text>
+  <rect x="306" y="102" width="400" height="136" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="320" y="116" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(327.2 123.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6v.1M4.5 12v.1M4.5 18v.1"/></g>
+  <text x="366" y="138" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Fixed tools: the model fills in values</text>
+  <text x="320" y="172" font-size="13" font-weight="400" fill="#1757AC" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">summarize(metric="portions",</text>
+  <text x="320" y="190" font-size="13" font-weight="400" fill="#1757AC" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">  by="dish", month="March")</text>
+  <path d="M247,232 C277,232 268,170 298,170" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <g transform="translate(738 132) scale(0.916667)" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="768" y="148" font-size="14.5" font-weight="700" fill="#0B6B2E" text-anchor="start" xml:space="preserve">only your code runs</text>
+  <g transform="translate(738 174) scale(0.916667)" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.800 20h18.400z"/><path d="M12 10v4.500M12 17.200v.1"/></g>
+  <text x="768" y="190" font-size="14.5" font-weight="700" fill="#A92025" text-anchor="start" xml:space="preserve">can leave out a filter</text>
+  <rect x="306" y="276" width="400" height="136" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="320" y="290" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(327.2 297.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></g>
+  <text x="366" y="312" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Code tool: the model writes Python</text>
+  <text x="320" y="346" font-size="13" font-weight="400" fill="#4A2FB8" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">df[df["month"] == "March"]</text>
+  <text x="320" y="364" font-size="13" font-weight="400" fill="#4A2FB8" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" xml:space="preserve">  .groupby("dish")["portions"].sum()</text>
+  <path d="M247,232 C277,232 268,344 298,344" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <g transform="translate(738 306) scale(0.916667)" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="768" y="322" font-size="14.5" font-weight="700" fill="#0B6B2E" text-anchor="start" xml:space="preserve">can answer almost anything</text>
+  <g transform="translate(738 348) scale(0.916667)" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.800 20h18.400z"/><path d="M12 10v4.500M12 17.200v.1"/></g>
+  <text x="768" y="364" font-size="14.5" font-weight="700" fill="#A92025" text-anchor="start" xml:space="preserve">can answer another question</text>
+  <text x="32" y="440" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Start with fixed tools. Run model-written code only in a real sandbox, such as a container.</text>
+</svg>
