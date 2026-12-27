@@ -1,52 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-label="MCP overview: a host app holds the model and one MCP client per server. Client 1 talks to the handbook server over stdio, with JSON-RPC messages. Client 2 talks to a canteen server over streamable HTTP. A server offers tools, resources, and prompts. The model never talks to a server; the host passes the tool calls on.">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
-    .bold { font-size: 14px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="340" fill="#ffffff"/>
-  <text x="20" y="32" class="title">MCP: one host, one client per server</text>
-
-  <rect x="20" y="56" width="320" height="236" rx="12" fill="#F6F8FA" stroke="#8C959F" stroke-width="1.5"/>
-  <text x="36" y="80" class="tag" style="fill:#57606a">HOST: YOUR APP OR AGENT</text>
-
-  <rect x="40" y="94" width="280" height="56" rx="10" fill="#EFEDF7" stroke="#8172B3" stroke-width="1.5"/>
-  <text x="180" y="117" class="bold" text-anchor="middle">model</text>
-  <text x="180" y="137" class="small" text-anchor="middle">picks tools and writes the answer</text>
-
-  <rect x="40" y="168" width="280" height="48" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="180" y="197" class="bold" text-anchor="middle">MCP client 1</text>
-
-  <rect x="40" y="228" width="280" height="48" rx="10" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="180" y="257" class="bold" text-anchor="middle">MCP client 2</text>
-
-  <line x1="322" y1="192" x2="556" y2="192" stroke="#57606a" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <text x="439" y="182" class="small" text-anchor="middle">stdio: a subprocess</text>
-  <text x="439" y="208" class="small" text-anchor="middle">JSON-RPC messages</text>
-
-  <line x1="322" y1="252" x2="556" y2="252" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <text x="439" y="242" class="small" text-anchor="middle">streamable HTTP: a URL</text>
-  <text x="439" y="268" class="small" text-anchor="middle">(Notebook 2)</text>
-
-  <rect x="560" y="166" width="320" height="52" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="720" y="187" class="bold" text-anchor="middle">handbook server</text>
-  <text x="720" y="206" class="small" text-anchor="middle">tools, resources, a prompt</text>
-
-  <rect x="560" y="226" width="320" height="52" rx="10" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="720" y="247" class="bold" text-anchor="middle">canteen server</text>
-  <text x="720" y="266" class="small" text-anchor="middle">tools and a resource</text>
-
-  <text x="560" y="80" class="tag" style="fill:#2F7A45">SERVERS: SEPARATE PROGRAMS</text>
-  <text x="560" y="104" class="small">A server offers tools (the model calls them),</text>
-  <text x="560" y="122" class="small">resources (the app reads them), and prompts</text>
-  <text x="560" y="140" class="small">(the user picks them).</text>
-
-  <text x="20" y="324" class="small">Each client talks to one server. The model never talks to a server: the host passes each tool call on.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-label="MCP: one app, one client per server. The model never talks to a server. The app passes every call on." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>MCP: one app, one client per server</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A2FB8"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="478" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">MCP: one app, one client per server</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">The model never talks to a server. The app passes every call on.</text>
+  <rect x="24" y="96" width="420" height="296" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="42" y="121" font-size="12" font-weight="700" fill="#334155" text-anchor="start" letter-spacing="0.8" xml:space="preserve">HOST: YOUR APP OR AGENT</text>
+  <rect x="48" y="138" width="372" height="76" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="62" y="152" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(69.2 159.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="108" y="175" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Model</text>
+  <text x="62" y="208" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">picks a tool and writes the answer</text>
+  <rect x="48" y="238" width="372" height="58" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="62" y="252" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(69.2 259.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.500a5.5 5.5 0 0 1-11 0zM12 17v4"/></g>
+  <text x="108" y="274" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">MCP client 1</text>
+  <rect x="48" y="314" width="372" height="58" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="62" y="328" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(69.2 335.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.500a5.5 5.5 0 0 1-11 0zM12 17v4"/></g>
+  <text x="108" y="350" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">MCP client 2</text>
+  <rect x="676" y="214" width="292" height="82" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="690" y="228" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(697.2 235.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></g>
+  <text x="736" y="251" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Handbook server</text>
+  <text x="690" y="284" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">tools, resources, a prompt</text>
+  <rect x="676" y="314" width="292" height="82" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="690" y="328" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(697.2 335.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7M4.5 3v4.500a2.5 2.5 0 0 0 5 0V3M7 10v11M17 21v-7M17 14c-2.200 0-3-1.800-3-5s1.200-6 3-6z"/></g>
+  <text x="736" y="351" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Canteen server</text>
+  <text x="690" y="384" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">tools and a resource</text>
+  <path d="M425,267 L668,267" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-start="url(#a-line)" marker-end="url(#a-line)"/>
+  <rect x="474.175" y="241" width="144.65" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="546.5" y="257" font-size="13" font-weight="600" fill="#475569" text-anchor="middle" xml:space="preserve">stdio: a subprocess</text>
+  <path d="M425,343 L668,343" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-start="url(#a-line)" marker-end="url(#a-line)"/>
+  <rect x="496.998" y="317" width="99.0044" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="546.5" y="333" font-size="13" font-weight="600" fill="#475569" text-anchor="middle" xml:space="preserve">HTTP: a URL</text>
+  <text x="560" y="124" font-size="15.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">A server can offer three things</text>
+  <rect x="560" y="137" width="145.065" height="26" rx="13" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.2"/>
+  <text x="632.533" y="154.68" font-size="13" font-weight="700" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">Tool: for the model</text>
+  <rect x="715.065" y="137" width="162.605" height="26" rx="13" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.2"/>
+  <text x="796.368" y="154.68" font-size="13" font-weight="700" fill="#1757AC" text-anchor="middle" xml:space="preserve">Resource: for the app</text>
+  <rect x="560" y="169" width="152.688" height="26" rx="13" fill="#FFF8E6" stroke="#F5D583" stroke-width="1.2"/>
+  <text x="636.344" y="186.68" font-size="13" font-weight="700" fill="#8A5A00" text-anchor="middle" xml:space="preserve">Prompt: for the user</text>
+  <rect x="32" y="420" width="936" height="40" rx="12" fill="#F5F7FA"/>
+  <g transform="translate(46 429) scale(0.916667)" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.500a6 6 0 1 1 7 0c-.8.6-1 1.200-1 2h-5c0-.8-.2-1.400-1-2z"/><path d="M10 20.500h4"/></g>
+  <text x="80" y="445" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">The messages are JSON. Any client that speaks MCP can use any server, in any programming language.</text>
 </svg>
