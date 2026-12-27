@@ -1,3 +1,7 @@
+![Stage 8: Multi-Agent Systems](assets/banner.svg)
+
+<sub>[Roadmap](../README.md) › Stage 8</sub>
+
 # Stage 8 — Multi-Agent Systems
 
 One agent with good tools is often enough. Before you build a team of agents, check whether a
@@ -8,7 +12,7 @@ tools; and **LangGraph**, with a supervisor that calls other agents.
 
 Everything runs on your computer with Ollama.
 
-![Stage 8 path](assets/stage_map.svg)
+![The path of Stage 8: four notebooks, then the Canteen Menu Planner](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -47,6 +51,15 @@ The examples use Brightleaf, the made-up company from the earlier stages. Notebo
 service desk requests, an event announcement, and the employee handbook from
 [Stage 2](../02-rag-fundamentals/data/handbook.md). Notebook 2 uses the canteen sales table
 from [Stage 6](../06-ai-agents/data/canteen_sales.csv), and Notebooks 3 and 4 use both.
+
+## What the notebooks show
+
+![Two bar charts: the supervisor needs 7 model calls and the graph 6, and both take about the same time](assets/team_cost.png)
+
+Notebook 4 asks two teams the same question with two parts: one about a rule and one about the
+canteen. Both teams answered it right in 3 of 3 runs, at about the same cost. Every agent in a team
+adds model calls, so a team must earn its cost. It does when the experts need their own rules or tools,
+or when you want to check each step.
 
 ## Key terms
 

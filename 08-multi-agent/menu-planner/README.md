@@ -1,3 +1,7 @@
+![Stage 8: Multi-Agent Systems](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 8 — Multi-Agent Systems](../README.md) › Canteen Menu Planner</sub>
+
 # Canteen Menu Planner
 
 **Stage 8 project.** A CrewAI crew plans a week of lunch menus for Brightleaf's canteen from
@@ -9,7 +13,7 @@ expected portions and the shopping list, and a writer agent makes the menu card.
 
 ## How it works
 
-![How the menu planner works](assets/how_it_works.svg)
+![An analyst, a planner, and a writer work in order; code checks the plan and makes the shopping list](assets/how_it_works.svg)
 
 1. **Rules.** Two rules always hold: a main dish and a vegan dish every day, and no main dish
    twice in the week. You can add "Meat-free Monday" and "Fish on Friday".
