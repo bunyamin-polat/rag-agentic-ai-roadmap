@@ -1,3 +1,7 @@
+![Stage 5: Multimodal](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 5 — Multimodal](../README.md) › Meeting Assistant</sub>
+
 # Meeting Assistant
 
 **Stage 5 project.** Upload or record a meeting. The app writes down what was said, and then
@@ -9,7 +13,7 @@ computer with Ollama.
 
 ## How it works
 
-![How the meeting assistant works](assets/how_it_works.svg)
+![A recording is transcribed, checked by you, turned into minutes, and saved as two files](assets/how_it_works.svg)
 
 1. **Recording.** Upload a WAV file, or record in the browser. Add the names that the model
    cannot know: people, products, places.
@@ -36,8 +40,8 @@ keeps the recording. On our machine:
 | Transcribe 75 s of speech, in 2 pieces | about 10 s |
 | Write the minutes | about 25 to 32 s |
 
-With the final prompt, all seven tasks came out with the right owner in 10 of 10 runs on two
-transcripts of the meeting. The same happened in all three runs of the app. The deadlines appear as said
+With the final prompt, all seven tasks came out with the right owner in 10 of 10 runs. The runs used
+four versions of the transcript, one of them with a misheard name. The deadlines appear as said
 ("Wednesday", "4th of March"), and a task without one says "not said".
 
 ## What made it work
@@ -45,7 +49,7 @@ transcripts of the meeting. The same happened in all three runs of the app. The 
 | Problem | Fix |
 | --- | --- |
 | The transcript has no speaker names, so an early prompt gave the release notes to Mia, who had only asked about them (Notebook 1). | A rule: after a question to a person, the next sentences are that person's answer; "Jonas here" means Jonas speaks. |
-| "Every promise is a task" missed "I'll ask the store team" or "Yes, if ..." in 2 of 5 runs. | List what a promise looks like: "I will", "I'll", "I can", and a yes to a request. Then 10 of 10 runs found all seven tasks. |
+| "Every promise is a task" missed "I'll ask the store team" or "Yes, if ..." in 2 of 5 runs. | List what a promise looks like: "I will", "I'll", "I can", and a yes to a request. Later, one run still missed the "Yes, if ...", so the rule now names a yes with a condition too. |
 | A promise right after an open question ("... on the same day? I'll ask the store team") went into the open question, not into the tasks. | "When someone promises to find the answer to an open question, list that promise as a task too." |
 | The summary repeated the rules of the prompt, and once called the open question decided. | The rule goes into the prompt, not only into the field description: "two short sentences ... An open question is not a decision." |
 | Misheard names, such as "Project Go" for "Brightleaf Go", end up in the minutes (Notebook 1). | Names go into the transcription instructions, and you can fix the transcript before the minutes. |
