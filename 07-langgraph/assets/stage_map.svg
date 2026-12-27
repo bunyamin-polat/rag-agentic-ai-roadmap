@@ -1,53 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Stage 7 path: three notebooks on LangGraph basics, reflection, and a ReAct agent as a graph, and one project: DocChat">
-  <style>
-    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-    .title { font-size: 18px; font-weight: 600; }
-    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
-    .bold { font-size: 15px; font-weight: 600; }
-    .small { font-size: 12px; fill: #57606a; }
-  </style>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
-    </marker>
-  </defs>
-  <rect width="900" height="360" fill="#ffffff"/>
-  <text x="20" y="32" class="title">Stage 7 path</text>
-
-  <!-- notebooks -->
-  <rect x="20" y="62" width="262" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="36" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 1</text>
-  <text x="36" y="110" class="bold">LangGraph basics</text>
-  <text x="36" y="134" class="small">state, nodes, edges, a checkpointer,</text>
-  <text x="36" y="152" class="small">and a pause for a person</text>
-
-  <line x1="285" y1="118" x2="310" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="315" y="62" width="262" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="331" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 2</text>
-  <text x="331" y="110" class="bold">Reflection</text>
-  <text x="331" y="134" class="small">draft, critique, revise; and with</text>
-  <text x="331" y="152" class="small">missing facts from a search</text>
-
-  <line x1="580" y1="118" x2="605" y2="118" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
-
-  <rect x="610" y="62" width="270" height="112" rx="12" fill="#E8EEF8" stroke="#4C72B0" stroke-width="1.5"/>
-  <text x="626" y="86" class="tag" style="fill:#3B5E96">NOTEBOOK 3</text>
-  <text x="626" y="110" class="bold">ReAct as a graph</text>
-  <text x="626" y="134" class="small">the agent loop built by hand from</text>
-  <text x="626" y="152" class="small">nodes and a conditional edge</text>
-
-  <!-- project -->
-  <g stroke="#57606a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)">
-    <line x1="745" y1="178" x2="745" y2="208"/>
-    <path d="M446,178 L446,192 L700,192 L700,208"/>
-  </g>
-
-  <rect x="610" y="212" width="270" height="96" rx="12" fill="#E9F5EC" stroke="#55A868" stroke-width="1.5"/>
-  <text x="626" y="236" class="tag" style="fill:#2F7A45">PROJECT</text>
-  <text x="626" y="260" class="bold">DocChat</text>
-  <text x="626" y="284" class="small">questions about your documents:</text>
-  <text x="626" y="300" class="small">check, research, verify, answer</text>
-
-  <text x="20" y="344" class="small">Stage 6 ran one fixed loop. LangGraph gives a workflow any shape: branches, loops, pauses, and memory.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="414" viewBox="0 0 1000 414" role="img" aria-label="The path of Stage 7. Stage 6 ran one fixed loop. A graph gives a workflow any shape." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>The path of Stage 7</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D6FB8"/><stop offset="1" stop-color="#00A588"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="412" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">The path of Stage 7</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Stage 6 ran one fixed loop. A graph gives a workflow any shape.</text>
+  <rect x="32" y="98" width="211.5" height="124" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="112" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(53.2 119.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.300"/><circle cx="19" cy="7" r="2.300"/><circle cx="12" cy="13" r="2.300"/><circle cx="6" cy="19" r="2.300"/><circle cx="18.5" cy="18.5" r="2.300"/><path d="M7 7.300l3.300 4M17.300 8.500l-3.600 3M10.5 14.800l-3 2.700M13.900 14.300l3 2.800M7.300 6.200l9.400.6"/></g>
+  <text x="92" y="122" font-size="11.5" font-weight="700" fill="#1757AC" text-anchor="start" letter-spacing="0.6" xml:space="preserve">NOTEBOOK 1</text>
+  <text x="92" y="139.5" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">LangGraph basics</text>
+  <text x="46" y="167.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">state, nodes, edges, a</text>
+  <text x="46" y="186" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">checkpointer, a pause</text>
+  <rect x="273.5" y="98" width="211.5" height="124" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="287.5" y="112" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(294.7 119.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a7 7 0 0 1 12.300-3.500L19.5 10M19.5 5v5h-5"/><path d="M19 13a7 7 0 0 1-12.300 3.500L4.5 14M4.5 19v-5h5"/></g>
+  <text x="333.5" y="122" font-size="11.5" font-weight="700" fill="#1757AC" text-anchor="start" letter-spacing="0.6" xml:space="preserve">NOTEBOOK 2</text>
+  <text x="333.5" y="139.5" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Reflection</text>
+  <text x="287.5" y="167.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">draft, critique, revise, and</text>
+  <text x="287.5" y="186" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">search for missing facts</text>
+  <rect x="515" y="98" width="211.5" height="124" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="529" y="112" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(536.2 119.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M8 18.500h6.500a3.5 3.5 0 0 0 0-7h-5a3 3 0 0 1 0-6H16"/></g>
+  <text x="575" y="122" font-size="11.5" font-weight="700" fill="#1757AC" text-anchor="start" letter-spacing="0.6" xml:space="preserve">NOTEBOOK 3</text>
+  <text x="575" y="139.5" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">ReAct as a graph</text>
+  <text x="529" y="167.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the agent loop by hand, with</text>
+  <text x="529" y="186" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">an approval step</text>
+  <rect x="756.5" y="98" width="211.5" height="124" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="770.5" y="112" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(777.7 119.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.800"/><path d="M4.5 5.500v13c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800v-13"/><path d="M4.5 12c0 1.600 3.400 2.800 7.5 2.800s7.5-1.200 7.5-2.800"/></g>
+  <text x="816.5" y="122" font-size="11.5" font-weight="700" fill="#1757AC" text-anchor="start" letter-spacing="0.6" xml:space="preserve">NOTEBOOK 4</text>
+  <text x="816.5" y="139.5" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Memory and</text>
+  <text x="816.5" y="158" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">context</text>
+  <text x="770.5" y="181.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">a long-term memory, and a</text>
+  <text x="770.5" y="200" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">prompt that stays short</text>
+  <path d="M248.5,160 L265.5,160" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M490,160 L507,160" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M731.5,160 L748.5,160" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="24" y="262" width="952" height="134" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#A3DDB7" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="42" y="287" font-size="12" font-weight="700" fill="#0B6B2E" text-anchor="start" letter-spacing="0.8" xml:space="preserve">PROJECT: A SMALL APP THAT USES WHAT YOU LEARNED</text>
+  <rect x="271" y="298" width="454" height="84" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="285" y="312" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(292.2 319.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h7l4 4v11H8z"/><path d="M15 3v4h4"/><path d="M5 7v14h11"/></g>
+  <text x="331" y="335" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">DocChat</text>
+  <text x="285" y="367.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">answers with citations, checked against your documents</text>
+  <path d="M862.25,227 L862.25,254" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#a-result)"/>
 </svg>
