@@ -53,9 +53,10 @@ MINUTES_PROMPT = (
     "from what is said: after a question to a person ('Anna, what about the budget?'), the next "
     "sentences are that person's answer; 'Ben here' means Ben speaks; the person who runs the "
     "meeting asks the questions. Every promise is a task: 'I will ...', 'I'll ...', 'I can ...', "
-    "and also a yes to a request ('Can you take the report?' 'Yes.'). When someone promises to "
-    "find the answer to an open question, list that promise as a task too. Write each deadline "
-    f"exactly as said, without explanations, and '{NOT_SAID}' if there is none."
+    "and also a yes to a request ('Can you take the report?' 'Yes.'), even with a condition "
+    "('Yes, if ...'). When someone promises to find the answer to an open question, list that "
+    "promise as a task too. Write each deadline exactly as said, without explanations, and "
+    f"'{NOT_SAID}' if there is none."
     "{people}\n\nTranscript:\n{transcript}"
 )
 

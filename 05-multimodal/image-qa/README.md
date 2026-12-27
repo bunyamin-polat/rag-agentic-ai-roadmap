@@ -1,3 +1,7 @@
+![Stage 5: Multimodal](../assets/banner.svg)
+
+<sub>[Roadmap](../../README.md) › [Stage 5 — Multimodal](../README.md) › Image Q&A</sub>
+
 # Image Q&A
 
 **Stage 5 project.** Add an image and chat about it: a meal, a sign, a document, a chart, a
@@ -9,7 +13,7 @@ with Ollama.
 
 ## How it works
 
-![How the image Q&A app works](assets/how_it_works.svg)
+![An image is made smaller, sent with the rules and the chat, and answered by the vision model](assets/how_it_works.svg)
 
 1. **Image and question.** Drag an image into the box, or pick an example, and ask a question.
 2. **Prepare.** The app turns phone photos upright (they store their orientation separately),

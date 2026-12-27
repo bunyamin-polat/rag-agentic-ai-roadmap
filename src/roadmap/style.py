@@ -61,8 +61,7 @@ def use_style() -> None:
             "savefig.dpi": FILE_DPI,
             "figure.facecolor": "white",
             "axes.facecolor": "white",
-            "font.family": "sans-serif",
-            "font.sans-serif": _installed_fonts(),
+            "font.family": _installed_fonts(),  # the next font fills in a sign, such as an arrow
             "font.size": 10.5,
             "text.color": INK,
             "axes.labelcolor": MUTED,
