@@ -1,0 +1,10 @@
+# Send only what the Dockerfile copies. Secrets such as .env must never get into an image.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!02-rag-fundamentals/data
+!10-production/data
+!10-production/brightleaf-api/*.py
+**/__pycache__
