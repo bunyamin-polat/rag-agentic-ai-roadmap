@@ -52,8 +52,8 @@ a few employees and their vacation days in a small Python table.
 [`data/canteen_sales.csv`](data/canteen_sales.csv) holds the sales of Brightleaf's canteen: every
 weekday from January to June 2026, eight dishes, their price, and the portions sold (1,032
 rows). The numbers come from a random generator with a fixed seed. It has a few built-in
-patterns: the soup sells best in winter, the curry and the falafel bowl sell a little more almost
-every month, and salmon sells best on Fridays.
+patterns. The soup sells best in winter, and the salmon on Fridays. The curry and the falafel bowl
+sell a little more almost every month.
 
 [`data/brightleaf.sql`](data/brightleaf.sql) creates the database of the SQL agent project: five
 teams, 15 employees, 7 projects, who works on which project, and the vacations of 2026. All
