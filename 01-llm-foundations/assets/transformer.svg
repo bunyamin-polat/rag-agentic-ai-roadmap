@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-label="From text to the next word. Every token becomes a vector. The layers mix the vectors, and the last one becomes a score for every token." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>From text to the next word</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#257DE0"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><marker id="a-result" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#16A34A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="478" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">From text to the next word</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Every token becomes a vector. The layers mix the vectors, and the last one becomes a score for every token.</text>
+  <rect x="32" y="112" width="96" height="40" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="80" y="138" font-size="14.5" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">The</text>
+  <rect x="176" y="120" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.25"/>
+  <rect x="191" y="120" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.7"/>
+  <rect x="206" y="120" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.45"/>
+  <rect x="221" y="120" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.9"/>
+  <rect x="236" y="120" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.35"/>
+  <rect x="251" y="120" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.6"/>
+  <path d="M133,132 L166,132" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M271,132 L314,132" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="32" y="162" width="96" height="40" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="80" y="188" font-size="14.5" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">capital</text>
+  <rect x="176" y="170" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.45"/>
+  <rect x="191" y="170" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.9"/>
+  <rect x="206" y="170" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.35"/>
+  <rect x="221" y="170" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.6"/>
+  <rect x="236" y="170" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.25"/>
+  <rect x="251" y="170" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.7"/>
+  <path d="M133,182 L166,182" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M271,182 L314,182" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="32" y="212" width="96" height="40" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="80" y="238" font-size="14.5" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">of</text>
+  <rect x="176" y="220" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.35"/>
+  <rect x="191" y="220" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.6"/>
+  <rect x="206" y="220" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.25"/>
+  <rect x="221" y="220" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.7"/>
+  <rect x="236" y="220" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.45"/>
+  <rect x="251" y="220" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.9"/>
+  <path d="M133,232 L166,232" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M271,232 L314,232" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="32" y="262" width="96" height="40" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="80" y="288" font-size="14.5" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">France</text>
+  <rect x="176" y="270" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.25"/>
+  <rect x="191" y="270" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.7"/>
+  <rect x="206" y="270" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.45"/>
+  <rect x="221" y="270" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.9"/>
+  <rect x="236" y="270" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.35"/>
+  <rect x="251" y="270" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.6"/>
+  <path d="M133,282 L166,282" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M271,282 L314,282" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="32" y="312" width="96" height="40" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5"/>
+  <text x="80" y="338" font-size="14.5" font-weight="700" fill="#B4430C" text-anchor="middle" xml:space="preserve">is</text>
+  <rect x="176" y="320" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.45"/>
+  <rect x="191" y="320" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.9"/>
+  <rect x="206" y="320" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.35"/>
+  <rect x="221" y="320" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.6"/>
+  <rect x="236" y="320" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.25"/>
+  <rect x="251" y="320" width="12" height="24" rx="3" fill="#00A588" fill-opacity="0.7"/>
+  <path d="M133,332 L166,332" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M271,332 L314,332" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <text x="80" y="384" font-size="14" font-weight="700" fill="#64748B" text-anchor="middle" xml:space="preserve">tokens</text>
+  <text x="220" y="384" font-size="14" font-weight="700" fill="#64748B" text-anchor="middle" xml:space="preserve">vectors</text>
+  <rect x="322" y="100" width="300" height="262" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#C9BEF7" stroke-width="1.6"/>
+  <text x="340" y="125" font-size="12" font-weight="700" fill="#4A2FB8" text-anchor="start" letter-spacing="0.8" xml:space="preserve">30 EQUAL LAYERS</text>
+  <rect x="342" y="140" width="260" height="88" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="356" y="154" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(363.2 161.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g>
+  <text x="402" y="177" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Attention</text>
+  <text x="356" y="209.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">each token looks at the earlier ones</text>
+  <rect x="342" y="256" width="260" height="88" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="356" y="270" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(363.2 277.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.300"/><circle cx="19" cy="7" r="2.300"/><circle cx="12" cy="13" r="2.300"/><circle cx="6" cy="19" r="2.300"/><circle cx="18.5" cy="18.5" r="2.300"/><path d="M7 7.300l3.300 4M17.300 8.500l-3.600 3M10.5 14.800l-3 2.700M13.900 14.300l3 2.800M7.300 6.200l9.400.6"/></g>
+  <text x="402" y="293" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Small network</text>
+  <text x="356" y="325.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">works on each token alone</text>
+  <path d="M472,233 L472,248" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="690" y="100" width="278" height="262" rx="18" fill="#FFFFFF" fill-opacity=".75" stroke="#A3DDB7" stroke-width="1.6"/>
+  <text x="708" y="125" font-size="12" font-weight="700" fill="#0B6B2E" text-anchor="start" letter-spacing="0.8" xml:space="preserve">A SCORE FOR ALL 49,152 TOKENS</text>
+  <text x="710" y="161" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">the</text>
+  <rect x="782" y="146" width="130" height="20" rx="5" fill="#16A34A" fill-opacity="0.95"/>
+  <text x="920" y="161" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">26%</text>
+  <text x="710" y="203" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Paris</text>
+  <rect x="782" y="188" width="45" height="20" rx="5" fill="#16A34A" fill-opacity="0.6"/>
+  <text x="835" y="203" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">9%</text>
+  <text x="710" y="245" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">located</text>
+  <rect x="782" y="230" width="35" height="20" rx="5" fill="#16A34A" fill-opacity="0.6"/>
+  <text x="825" y="245" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">7%</text>
+  <text x="710" y="287" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">called</text>
+  <rect x="782" y="272" width="20" height="20" rx="5" fill="#16A34A" fill-opacity="0.6"/>
+  <text x="810" y="287" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">4%</text>
+  <text x="710" y="329" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">a</text>
+  <rect x="782" y="314" width="20" height="20" rx="5" fill="#16A34A" fill-opacity="0.6"/>
+  <text x="810" y="329" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">4%</text>
+  <path d="M627,332 L682,332" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-result)"/>
+  <rect x="32" y="420" width="936" height="40" rx="12" fill="#F5F7FA"/>
+  <g transform="translate(46 429) scale(0.916667)" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.500a6 6 0 1 1 7 0c-.8.6-1 1.200-1 2h-5c0-.8-.2-1.400-1-2z"/><path d="M10 20.500h4"/></g>
+  <text x="80" y="445" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">The scores come from the vector of the last token. One token is picked, and everything runs again.</text>
+</svg>
