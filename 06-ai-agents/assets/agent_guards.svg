@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-label="What you still design yourself. create_agent() runs the loop. Four guards around it make the agent safe to use." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>What you still design yourself</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16A34A"/><stop offset="1" stop-color="#4CC777"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><marker id="a-model" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#6A4CE2" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><marker id="a-code" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#257DE0" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-person" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBB038"/><stop offset="1" stop-color="#E59A00"/></linearGradient><linearGradient id="g-danger" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EB7074"/><stop offset="1" stop-color="#E5484D"/></linearGradient></defs>
+  <rect x="1" y="1" width="998" height="468" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">What you still design yourself</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">create_agent() runs the loop. Four guards around it make the agent safe to use.</text>
+  <rect x="60" y="222" width="200" height="96" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="74" y="236" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(81.2 243.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="120" y="259" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Model</text>
+  <text x="74" y="292" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">picks a tool</text>
+  <rect x="740" y="222" width="200" height="96" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="754" y="236" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(761.2 243.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.500a4.5 4.5 0 0 1 5.700-3.200l-2.900 2.900.6 2.5 2.5.6 2.900-2.900" transform="translate(-2 1)"/><path d="M13.5 10.500L5 19a1.900 1.900 0 0 0 2.700 2.700l8.5-8.5" transform="translate(0 -1)"/></g>
+  <text x="800" y="259" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Tool</text>
+  <text x="754" y="292" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">does the work</text>
+  <path d="M265,255.6 L732,255.6" fill="none" stroke="#6A4CE2" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-model)"/>
+  <path d="M735,289.2 L268,289.2" fill="none" stroke="#257DE0" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-code)"/>
+  <rect x="320" y="104" width="200" height="116" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="334" y="118" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(341.2 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h17l-6.5 8v5.500l-4 2V13z"/></g>
+  <text x="380" y="132.5" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Typed</text>
+  <text x="380" y="151" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">arguments</text>
+  <text x="334" y="174.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">“Sales” is not one of the</text>
+  <text x="334" y="193" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">four teams, so the tool</text>
+  <text x="334" y="211.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">never runs.</text>
+  <rect x="536" y="104" width="200" height="116" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="550" y="118" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(557.2 125.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.800v5.700c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.500V5.800z"/><path d="M9 12l2.200 2.200L15.200 10"/></g>
+  <text x="596" y="132.5" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Checks in the</text>
+  <text x="596" y="151" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">tool</text>
+  <text x="550" y="174.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Jonas has 4 days left. A</text>
+  <text x="550" y="193" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">booking of 5 is refused.</text>
+  <rect x="320" y="334" width="200" height="116" rx="14" fill="#FFF0F0" stroke="#F6B8BA" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="334" y="348" width="36" height="36" rx="10.44" fill="url(#g-danger)"/>
+  <g transform="translate(341.2 355.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.800 20h18.400z"/><path d="M12 10v4.500M12 17.200v.1"/></g>
+  <text x="380" y="369.5" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Errors as text</text>
+  <text x="334" y="403.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">A crash becomes a</text>
+  <text x="334" y="422" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">message that the model</text>
+  <text x="334" y="440.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">can read.</text>
+  <rect x="536" y="334" width="200" height="116" rx="14" fill="#FFF8E6" stroke="#F5D583" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="550" y="348" width="36" height="36" rx="10.44" fill="url(#g-person)"/>
+  <g transform="translate(557.2 355.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></g>
+  <text x="596" y="369.5" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Limits</text>
+  <text x="550" y="403.5" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">The run stops after a fixed</text>
+  <text x="550" y="422" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">number of model calls.</text>
+  <text x="32" y="128" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Before the tool runs</text>
+  <text x="32" y="358" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">When something goes wrong</text>
+  <text x="760" y="128" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">A prompt asks the model</text>
+  <text x="760" y="149" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">to follow a rule.</text>
+  <text x="760" y="178" font-size="14.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Code makes sure of it.</text>
+</svg>
