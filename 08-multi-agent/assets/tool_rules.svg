@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-label="Instructions ask, requirements make sure. “Order a pizza for Friday.” The canteen does not sell pizza." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Instructions ask, requirements make sure</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E5484D"/><stop offset="1" stop-color="#F47230"/></linearGradient><linearGradient id="g-model" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73E8"/><stop offset="1" stop-color="#6A4CE2"/></linearGradient><linearGradient id="g-code" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#559AE7"/><stop offset="1" stop-color="#257DE0"/></linearGradient><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="g-danger" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EB7074"/><stop offset="1" stop-color="#E5484D"/></linearGradient><marker id="a-line" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#64748B" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect x="1" y="1" width="998" height="438" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Instructions ask, requirements make sure</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">“Order a pizza for Friday.” The canteen does not sell pizza.</text>
+  <text x="32" y="122" font-size="15.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Without a rule</text>
+  <rect x="32" y="136" width="180" height="80" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="150" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(53.2 157.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="92" y="173" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Agent</text>
+  <text x="46" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">picks a tool</text>
+  <rect x="300" y="136" width="210" height="80" rx="14" fill="#EDF5FE" stroke="#AFD0F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="314" y="150" width="36" height="36" rx="10.44" fill="url(#g-code)"/>
+  <g transform="translate(321.2 157.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.500l2.300 11h10.200l2-8H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></g>
+  <text x="360" y="172" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">order_lunch</text>
+  <text x="314" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">takes any dish name</text>
+  <rect x="600" y="136" width="368" height="80" rx="14" fill="#FFF0F0" stroke="#F6B8BA" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="614" y="150" width="36" height="36" rx="10.44" fill="url(#g-danger)"/>
+  <g transform="translate(621.2 157.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></g>
+  <text x="660" y="173" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Pizza ordered</text>
+  <text x="614" y="206" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the agent did what it was asked</text>
+  <path d="M217,176 L292,176" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M515,176 L592,176" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <text x="32" y="258" font-size="15.5" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">With a rule: order_lunch only after dish_sales</text>
+  <rect x="32" y="272" width="180" height="80" rx="14" fill="#F3F0FF" stroke="#C9BEF7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="46" y="286" width="36" height="36" rx="10.44" fill="url(#g-model)"/>
+  <g transform="translate(53.2 293.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.500a3 3 0 0 0-5.600 1.200A3.200 3.200 0 0 0 4.5 12a3.200 3.200 0 0 0 2 5.300A3 3 0 0 0 12 18.500z"/><path d="M12 5.500a3 3 0 0 1 5.600 1.200 3.200 3.200 0 0 1 1.900 5.300 3.200 3.200 0 0 1-2 5.300 3 3 0 0 1-5.5 1.200"/><path d="M8.5 10.500c1 0 1.800.6 2 1.500M15.5 10.500c-1 0-1.800.6-2 1.5"/></g>
+  <text x="92" y="309" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Agent</text>
+  <text x="46" y="342" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">picks a tool</text>
+  <rect x="300" y="272" width="210" height="80" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="314" y="286" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(321.2 293.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.500h17M9.5 10v9"/></g>
+  <text x="360" y="308" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">dish_sales</text>
+  <text x="314" y="342" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the real dishes</text>
+  <rect x="600" y="272" width="368" height="80" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="614" y="286" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(621.2 293.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.5"/></g>
+  <text x="660" y="308" font-size="15" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">“The canteen does not sell pizza.”</text>
+  <text x="614" y="342" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">it saw the list first</text>
+  <path d="M217,312 L292,312" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <path d="M515,312 L592,312" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" marker-end="url(#a-line)"/>
+  <rect x="32" y="380" width="936" height="40" rx="12" fill="#EDF5FE"/>
+  <g transform="translate(46 389) scale(0.916667)" fill="none" stroke="#257DE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 2.800v5.700c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.500V5.800z"/><path d="M9 12l2.200 2.200L15.200 10"/></g>
+  <text x="80" y="405" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Use both: the instruction says what to do, and the rule makes sure that the check happens.</text>
+</svg>
