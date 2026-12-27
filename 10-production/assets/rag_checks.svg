@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Three checks for one RAG answer. Each connection can break. Each one has its own check, and its own place to repair." font-family="Inter,'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+  <title>Three checks for one RAG answer</title>
+  <defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E293B" flood-opacity=".13"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F7FC"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#16A34A"/></linearGradient><linearGradient id="g-input" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6915E"/><stop offset="1" stop-color="#F47230"/></linearGradient><marker id="a-input" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#F47230" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="a-model" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#6A4CE2" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-data" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38B9A2"/><stop offset="1" stop-color="#00A588"/></linearGradient><marker id="a-data" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1.5,1.5 L8,5 L1.5,8.5" fill="none" stroke="#00A588" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></marker><linearGradient id="g-result" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49B772"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs>
+  <rect x="1" y="1" width="998" height="458" rx="18" fill="url(#bg)" stroke="#DDE4EE" stroke-width="1.5"/>
+  <rect x="32" y="1" width="110" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="32" y="46" font-size="23" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Three checks for one RAG answer</text>
+  <text x="32" y="72" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start" xml:space="preserve">Each connection can break. Each one has its own check, and its own place to repair.</text>
+  <rect x="60" y="270" width="220" height="84" rx="14" fill="#FFF3EC" stroke="#FBC4A4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="74" y="284" width="36" height="36" rx="10.44" fill="url(#g-input)"/>
+  <g transform="translate(81.2 291.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.5 2.5 0 1 1 3.600 2.300c-.8.4-1.100.9-1.100 1.700"/><path d="M12 16.800v.1"/></g>
+  <text x="120" y="307" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Question</text>
+  <text x="74" y="340" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">what the user asks</text>
+  <rect x="390" y="108" width="220" height="84" rx="14" fill="#E8F9F5" stroke="#9ADFD1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="404" y="122" width="36" height="36" rx="10.44" fill="url(#g-data)"/>
+  <g transform="translate(411.2 129.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h7l4 4v11H8z"/><path d="M15 3v4h4"/><path d="M5 7v14h11"/></g>
+  <text x="450" y="145" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Context</text>
+  <text x="404" y="178" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">what the search found</text>
+  <rect x="720" y="270" width="220" height="84" rx="14" fill="#EBF9F0" stroke="#A3DDB7" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="734" y="284" width="36" height="36" rx="10.44" fill="url(#g-result)"/>
+  <g transform="translate(741.2 291.2) scale(0.9)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></g>
+  <text x="780" y="307" font-size="16" font-weight="700" fill="#152238" text-anchor="start" xml:space="preserve">Answer</text>
+  <text x="734" y="340" font-size="14" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">what the model wrote</text>
+  <path d="M170,265 L170,162 Q170,150 182,150 L382,150" fill="none" stroke="#00A588" stroke-width="2.2" stroke-linecap="round" marker-start="url(#a-data)" marker-end="url(#a-data)"/>
+  <rect x="181.515" y="116.5" width="148.59" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="255.81" y="132.5" font-size="13" font-weight="600" fill="#00705C" text-anchor="middle" xml:space="preserve">1  Context relevance</text>
+  <path d="M615,150 L818,150 Q830,150 830,162 L830,262" fill="none" stroke="#6A4CE2" stroke-width="2.2" stroke-linecap="round" marker-start="url(#a-model)" marker-end="url(#a-model)"/>
+  <rect x="679.317" y="116.5" width="111.367" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="735" y="132.5" font-size="13" font-weight="600" fill="#4A2FB8" text-anchor="middle" xml:space="preserve">2  Faithfulness</text>
+  <path d="M285,312 L712,312" fill="none" stroke="#F47230" stroke-width="2.2" stroke-linecap="round" marker-start="url(#a-input)" marker-end="url(#a-input)"/>
+  <rect x="422.377" y="286" width="147.223" height="23" rx="9" fill="#FFFFFF" fill-opacity=".96"/>
+  <text x="495.988" y="302" font-size="13" font-weight="600" fill="#B4430C" text-anchor="middle" xml:space="preserve">3  Answer relevance</text>
+  <text x="500" y="338" font-size="13.5" font-weight="400" fill="#475569" text-anchor="middle" xml:space="preserve">Did it answer what was asked?</text>
+  <text x="180" y="218" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">Did the search find</text>
+  <text x="180" y="236" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve">the right text?</text>
+  <text x="820" y="218" font-size="13.5" font-weight="400" fill="#475569" text-anchor="end" xml:space="preserve">Is every statement</text>
+  <text x="820" y="236" font-size="13.5" font-weight="400" fill="#475569" text-anchor="end" xml:space="preserve">in the context?</text>
+  <rect x="32" y="400" width="936" height="40" rx="12" fill="#F5F7FA"/>
+  <g transform="translate(46 409) scale(0.916667)" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.500a6 6 0 1 1 7 0c-.8.6-1 1.200-1 2h-5c0-.8-.2-1.400-1-2z"/><path d="M10 20.500h4"/></g>
+  <text x="80" y="425" font-size="14.5" font-weight="400" fill="#152238" text-anchor="start" xml:space="preserve">Correctness needs one more thing: a right answer to compare with. These three checks do not.</text>
+</svg>

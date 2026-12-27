@@ -1,0 +1,278 @@
+team,topic,text
+IT,a laptop or screen that is broken or slow,Could you please check my laptop—it's been freezing all day.
+IT,a laptop or screen that is broken or slow,My monitor keeps flickering; can someone look into it?
+IT,a laptop or screen that is broken or slow,Is it possible to get a new screen? Ours is too dim and slow.
+IT,a laptop or screen that is broken or slow,Why does my notebook take so long to boot? Need help ASAP.
+IT,a laptop or screen that is broken or slow,Could you replace the broken trackpad on my laptop?
+IT,"passwords, logins, and locked accounts",Could you reset my password for the internal portal?
+IT,"passwords, logins, and locked accounts",I forgot my login and keep getting a ‘user not found' error. What should I do?
+IT,"passwords, logins, and locked accounts",My account is locked after too many attempts—can you unlock it?
+IT,"passwords, logins, and locked accounts","I received a notification that my password will expire soon, but I don't see how to change it. Can you guide me?"
+IT,"passwords, logins, and locked accounts",Is it possible to change my default login to use my new company email address?
+IT,"passwords, logins, and locked accounts",I'm still stuck on the login page; it says ‘invalid credentials' even though I'm sure it's right. Please help.
+IT,"passwords, logins, and locked accounts",Could you send me a link to reset my password via the secure portal?
+IT,"passwords, logins, and locked accounts",I noticed my account was locked automatically last night; can you explain why?
+IT,"passwords, logins, and locked accounts",I need a new password for my work laptop but the reset link isn't working. Any alternatives?
+IT,"passwords, logins, and locked accounts",Can you unlock my account so I can access the shared drive again?
+IT,"passwords, logins, and locked accounts",I'm having trouble logging in from my new phone—do I need to update my credentials?
+IT,"passwords, logins, and locked accounts",Could you provide instructions on how to set a stronger password for the internal system?
+IT,new software or a license,Can I get access to the new design tool that just rolled out?
+IT,new software or a license,I'm missing a license for the spreadsheet software—could you add me?
+IT,new software or a license,Please install the updated video editing suite on my workstation.
+IT,new software or a license,I keep getting an error when I try to open the new project management app.
+IT,new software or a license,Could you help me activate the trial version of the analytics tool?
+IT,new software or a license,"I need a second seat for the collaboration platform, but my current license is full."
+IT,new software or a license,When will the new reporting software be available for all departments?
+IT,new software or a license,I'm having trouble logging into the new client portal—any assistance?
+IT,new software or a license,Could you provide a license key for the development environment?
+IT,new software or a license,The latest update to the presentation software isn't installing—please look into it.
+IT,new software or a license,I'd like to request an additional license for the accounting program.
+IT,new software or a license,Is there a way to upgrade my current account to the premium version of the CRM?
+IT,"Wi-Fi, VPN, or a slow network",Is anyone able to boost the Wi-Fi signal in the conference room? It keeps dropping during meetings.
+IT,"Wi-Fi, VPN, or a slow network",Could you reset my VPN credentials? I'm still getting timeout errors when I try to connect from home.
+IT,"Wi-Fi, VPN, or a slow network",Why is the network so slow on the 5th floor? My downloads take forever compared to other floors.
+IT,"Wi-Fi, VPN, or a slow network",Would it help if I switched to a different Wi-Fi channel? The current one feels congested.
+IT,"Wi-Fi, VPN, or a slow network",Please check the VPN logs for any recent errors – I can't access the internal file share.
+IT,"Wi-Fi, VPN, or a slow network",Can someone troubleshoot the sluggish internet in the break area? It's impacting email sync.
+IT,"Wi-Fi, VPN, or a slow network",Is there a bandwidth cap that might be affecting my VPN session? I'm experiencing intermittent lag.
+IT,"Wi-Fi, VPN, or a slow network",Could you provide a temporary hotspot for the meeting tomorrow? The Wi-Fi keeps cutting out.
+IT,"Wi-Fi, VPN, or a slow network",Why does my VPN disconnect after 15 minutes of inactivity? It's hindering my workflow.
+IT,"Wi-Fi, VPN, or a slow network",Please look into the slow network during peak hours – it's affecting the entire department.
+IT,"Wi-Fi, VPN, or a slow network",I'm still having trouble connecting to the VPN from the office. Is there a new configuration I should use?
+IT,"Wi-Fi, VPN, or a slow network",Can you increase the Wi-Fi range in the server room? The signal is barely detectable.
+IT,the printer or video calls that do not work,Can someone check why the printer keeps jamming on page 5?
+IT,the printer or video calls that do not work,The video call keeps dropping after a few minutes—any idea what's wrong?
+IT,the printer or video calls that do not work,Could you reset the printer's settings? It's not printing color correctly.
+IT,the printer or video calls that do not work,I'm unable to join the meeting; the call window stays blank.
+IT,the printer or video calls that do not work,Is the printer offline? I've tried restarting it but it still won't print.
+IT,the printer or video calls that do not work,The screen stays frozen during our video conference—can you look into it?
+IT,the printer or video calls that do not work,Please help me get the printer online again; it's showing an error code.
+IT,the printer or video calls that do not work,Why does my video call keep freezing? I need it for tomorrow's presentation.
+IT,the printer or video calls that do not work,Could you troubleshoot the printer? It's printing double lines on all pages.
+IT,the printer or video calls that do not work,The video link keeps timing out; I'm not sure if it's a network issue.
+IT,the printer or video calls that do not work,Can you fix the printer's ink levels? It's stuck on a low-ink warning.
+IT,the printer or video calls that do not work,Help needed: the video call keeps disconnecting every time I speak.
+IT,a lost phone or a suspicious email,Can you help me locate the phone I left in the break room? It's my company device and I need it back.
+IT,a lost phone or a suspicious email,I'm not sure if this email is legitimate—can you check if it's a phishing attempt?
+IT,a lost phone or a suspicious email,Could you reset the lock on my phone? I left it on the office desk and can't remember the PIN.
+IT,a lost phone or a suspicious email,I received an odd attachment in my inbox; is it safe to open it?
+IT,a lost phone or a suspicious email,Please advise if I should report this suspicious email to security.
+IT,a lost phone or a suspicious email,My phone went missing during lunch; can you track its last known location?
+IT,a lost phone or a suspicious email,Is there a way to remotely wipe my device? I think it was stolen from the office.
+IT,a lost phone or a suspicious email,I'm getting a strange pop-up every time I open my email; could you investigate?
+IT,a lost phone or a suspicious email,Could you activate the company's mobile security app on my new phone?
+IT,a lost phone or a suspicious email,The email I just opened asks for my login details—should I ignore it?
+IT,a lost phone or a suspicious email,Can you help me change the password on my work phone? I suspect someone else knows it.
+IT,a lost phone or a suspicious email,Please let me know how to report a lost phone to the IT department.
+HR,vacation days and leave,Could you confirm my remaining vacation days for this year?
+HR,vacation days and leave,I noticed my leave request for next month was not approved—can you check the status?
+HR,vacation days and leave,Do I need to fill out a new form to take a short sick leave tomorrow?
+HR,vacation days and leave,I'm planning a trip in July; can you block those dates in the calendar?
+HR,vacation days and leave,Why did my last vacation request get denied? I think I met the criteria.
+HR,vacation days and leave,Could you let me know when I can submit my time-off request online?
+HR,vacation days and leave,I'm double-booking a week of leave accidentally—can you help reschedule?
+HR,vacation days and leave,Can you remind me of the company policy on taking a personal day during the holiday season?
+HR,vacation days and leave,I need to take a day off for a dentist appointment—how should I submit it?
+HR,vacation days and leave,Is it possible to convert my unused vacation days into a cash payout this year?
+HR,vacation days and leave,I'd like to request a short break next week; will it affect my project deadline?
+HR,vacation days and leave,Could you help me understand why my leave balance shows a negative number?
+HR,sickness and a doctor's note,I'm feeling unwell and won't be able to come in today—can you log me off sick?
+HR,sickness and a doctor's note,Could you please update my status to ‘sick' and let HR know?
+HR,sickness and a doctor's note,I just saw my doctor and need a note for the office—how do I submit it?
+HR,sickness and a doctor's note,I'm still recovering; can I get an extension on my sick leave?
+HR,sickness and a doctor's note,I received a doctor's note but didn't find the upload link—help?
+HR,sickness and a doctor's note,Do I need to fill out a form for the doctor's note or is an email enough?
+HR,sickness and a doctor's note,I'm on the phone with my doctor—can you set my work hours to zero?
+HR,sickness and a doctor's note,I'm not sure if my sick leave counts as paid—could you clarify?
+HR,sickness and a doctor's note,I've been sick for two days; should I notify the payroll team?
+HR,sickness and a doctor's note,I'm returning tomorrow but still weak—can I start work from home?
+HR,sickness and a doctor's note,Will my doctor's note be accepted if I submit it by email?
+HR,sickness and a doctor's note,I'm worried about catching anyone—can you confirm my sick status is recorded?
+HR,a pay slip or a question about the contract,"Could I get a copy of my last pay slip, please?"
+HR,a pay slip or a question about the contract,I noticed a discrepancy in my contract terms—can someone clarify?
+HR,a pay slip or a question about the contract,May I receive the updated pay statement for this month?
+HR,a pay slip or a question about the contract,"I'm missing a line item on my recent pay slip, could you look into it?"
+HR,a pay slip or a question about the contract,Is there a way to view my contract details online?
+HR,a pay slip or a question about the contract,Could you explain why my overtime was not paid this period?
+HR,a pay slip or a question about the contract,Would it be possible to have my pay slip emailed to me?
+HR,a pay slip or a question about the contract,I'm unsure about the clause regarding vacation accrual—help needed.
+HR,a pay slip or a question about the contract,Can someone send me the latest version of my employment contract?
+HR,a pay slip or a question about the contract,Why was my tax deduction higher this month? Need clarification.
+HR,a pay slip or a question about the contract,I'd appreciate it if you could resend my pay slip that I didn't receive.
+HR,a pay slip or a question about the contract,Could you confirm the start date listed in my contract? It seems off.
+HR,parental leave,Can you let me know the exact dates I need to submit for my parental leave?
+HR,parental leave,I'm still waiting on the confirmation email about my leave approval—any updates?
+HR,parental leave,Could you clarify if I can switch to remote work during the first month of my leave?
+HR,parental leave,I didn't receive the policy PDF; could you resend it?
+HR,parental leave,I need to adjust my leave schedule—can you help me edit the dates in the system?
+HR,parental leave,Is it possible to apply for parental leave online instead of filling out a paper form?
+HR,parental leave,I've noticed a discrepancy in my leave balance—could you double-check it?
+HR,parental leave,Could you explain how the leave will affect my current project assignments?
+HR,parental leave,I'd like to request a short extension of my leave; is that possible?
+HR,parental leave,I'm not sure if my leave will be paid—could you confirm the terms?
+HR,parental leave,Can you confirm that my health benefits remain active during my leave?
+HR,parental leave,I'm having trouble logging into the leave portal—can someone assist?
+HR,training and learning budget,Could we get an update on the training budget for next quarter?
+HR,training and learning budget,Do we have a policy for allocating learning funds to remote employees?
+HR,training and learning budget,I'm not sure how to claim my recent workshop expenses—any guidance?
+HR,training and learning budget,Is there a limit on how much we can spend per person for courses?
+HR,training and learning budget,I'd like to request additional funds to attend a certification program.
+HR,training and learning budget,Why was my learning request denied? I thought it met the criteria.
+HR,training and learning budget,Can we get a spreadsheet that tracks our department's training spend?
+HR,training and learning budget,Could you confirm if the new e-learning platform is covered by the budget?
+HR,training and learning budget,I'm concerned the training budget hasn't been approved yet—any news?
+HR,training and learning budget,Is there a deadline for submitting learning expense reports?
+HR,training and learning budget,Please let me know what documentation is needed to request more budget for a conference.
+HR,"a new team member who starts soon, or a reference letter",Could you set up the new member's workstation and email access?
+HR,"a new team member who starts soon, or a reference letter",I'm wondering when the reference letter for the recent applicant will be ready.
+HR,"a new team member who starts soon, or a reference letter",Please add the incoming employee to the shared drive folders.
+HR,"a new team member who starts soon, or a reference letter",Could you provide the standard HR onboarding checklist?
+HR,"a new team member who starts soon, or a reference letter",I need the reference letter template sent to my inbox.
+HR,"a new team member who starts soon, or a reference letter",Is the new hire's badge ready for pickup?
+HR,"a new team member who starts soon, or a reference letter",Can you confirm the start date for the new team member?
+HR,"a new team member who starts soon, or a reference letter",I'm having trouble with the printer access—any help?
+HR,"a new team member who starts soon, or a reference letter",Could you print the reference letter for me?
+HR,"a new team member who starts soon, or a reference letter",I'd appreciate a quick update on the new employee's login credentials.
+Facilities,"heating, air conditioning, or light in the office",Can someone check why the office heater keeps cycling on and off?
+Facilities,"heating, air conditioning, or light in the office",The AC feels too weak in the north wing—could you look into it?
+Facilities,"heating, air conditioning, or light in the office",Is there a way to set a cooler temperature during our lunch break?
+Facilities,"heating, air conditioning, or light in the office",The lights in conference room 3 flicker every time someone switches the projector on.
+Facilities,"heating, air conditioning, or light in the office",I noticed a draft coming from the windows—could we seal them better?
+Facilities,"heating, air conditioning, or light in the office",Could you reset the thermostat? It still shows 80°F after we lowered it.
+Facilities,"heating, air conditioning, or light in the office",The air conditioning unit is making a loud noise; is maintenance scheduled?
+Facilities,"heating, air conditioning, or light in the office",I'm having trouble keeping the lights on during the afternoon; they dim automatically.
+Facilities,"heating, air conditioning, or light in the office",Could you install a new lamp in the break area? The current one is too dim.
+Facilities,"heating, air conditioning, or light in the office","The heating system isn't warming the storage room, and it's getting cold."
+Facilities,"heating, air conditioning, or light in the office",Do you know when the AC will be repaired? It's been running at a low fan speed for days.
+Facilities,"a broken chair, desk, or door",Could you fix the chair that keeps wobbling on my desk?
+Facilities,"a broken chair, desk, or door",The desk I'm using is cracked; can it be replaced soon?
+Facilities,"a broken chair, desk, or door",Is there a spare chair available while mine is out of order?
+Facilities,"a broken chair, desk, or door",My chair's backrest is broken—can you send a repair crew?
+Facilities,"a broken chair, desk, or door",I'm stuck with a broken door latch; any chance of a quick fix?
+Facilities,"a broken chair, desk, or door",Would you mind looking into the loose screws on my office chair?
+Facilities,"a broken chair, desk, or door",The desk I have is too small for my monitor; could we get a larger one?
+Facilities,"a broken chair, desk, or door",My chair's armrest is torn—could you send a new one?
+Facilities,"a broken chair, desk, or door",The door in my cubicle keeps sticking; please send someone to check it.
+Facilities,"a broken chair, desk, or door",Can you replace the chair that keeps sinking in the carpet?
+Facilities,"a broken chair, desk, or door",Could someone sort out the cracked surface on my desk?
+Facilities,"a broken chair, desk, or door",I'm having trouble with a door that won't open; please help.
+Facilities,a meeting room or a desk for a visitor,Could you reserve a meeting room for a client visit tomorrow?
+Facilities,a meeting room or a desk for a visitor,I need a desk for a visitor next week—any availability?
+Facilities,a meeting room or a desk for a visitor,The meeting room we booked is still occupied; can you find an alternative?
+Facilities,a meeting room or a desk for a visitor,Is there a spare conference room we can use for a quick presentation?
+Facilities,a meeting room or a desk for a visitor,I'd appreciate a desk for a guest tomorrow afternoon. Thank you!
+Facilities,a meeting room or a desk for a visitor,Can you confirm that the meeting room is cleared for our call at 3 p.m.?
+Facilities,a meeting room or a desk for a visitor,The visitor's desk is missing a chair—can someone bring one?
+Facilities,a meeting room or a desk for a visitor,We're running out of space; can we add an extra desk for a visitor?
+Facilities,a meeting room or a desk for a visitor,Is there a meeting room that's still free this afternoon?
+Facilities,a meeting room or a desk for a visitor,The visitor's desk setup isn't ready; please send a technician.
+Facilities,a meeting room or a desk for a visitor,Could you set up a meeting room for a video conference?
+Facilities,a meeting room or a desk for a visitor,Please let me know when a desk will be ready for our visitor.
+Facilities,parking or bikes,Can someone let me know if there's a vacant parking spot near the office building today?
+Facilities,parking or bikes,I'm having trouble finding a spot in the parking lot—any idea if someone's free?
+Facilities,parking or bikes,Could you please reserve a parking space for me next week? I'll be traveling out of town.
+Facilities,parking or bikes,I just noticed the bike rack is full again; is there any alternative place to leave my bike?
+Facilities,parking or bikes,Do you know when the maintenance crew will clear the blocked parking spaces?
+Facilities,parking or bikes,I'm worried about my bike getting stolen—can we set up a lockable cage for the next month?
+Facilities,parking or bikes,Could you arrange a temporary parking permit for me until my permanent spot is ready?
+Facilities,parking or bikes,The parking fee has increased suddenly; could you explain the new rate?
+Facilities,parking or bikes,Is it possible to transfer my parking spot to a coworker for this quarter?
+Facilities,parking or bikes,I'm having trouble with my bike's lock—can the IT team help me replace it?
+Facilities,parking or bikes,Could you check if the parking lot is open for the next half-day? I need to leave early.
+Facilities,parking or bikes,Any chance you can free up a bike rack for me during the upcoming conference?
+Facilities,"the kitchen, the coffee machine, or cleaning",Could you check why the coffee pot keeps clogging?
+Facilities,"the kitchen, the coffee machine, or cleaning",Please replace the broken mug set in the kitchen.
+Facilities,"the kitchen, the coffee machine, or cleaning",The fridge door seems loose; can someone tighten it?
+Facilities,"the kitchen, the coffee machine, or cleaning",Is the new cleaning schedule posted in the break room?
+Facilities,"the kitchen, the coffee machine, or cleaning",The coffee machine is making a strange noise—any idea why?
+Facilities,"the kitchen, the coffee machine, or cleaning",Would you mind refilling the sugar in the kitchen?
+Facilities,"the kitchen, the coffee machine, or cleaning",The dishwasher is jammed; could it be cleaned?
+Facilities,"the kitchen, the coffee machine, or cleaning",I noticed the kitchen tiles are cracked—can we repair them?
+Facilities,"the kitchen, the coffee machine, or cleaning",Could you ensure the coffee pods are stocked before Friday?
+Facilities,"the kitchen, the coffee machine, or cleaning",The air freshener dispenser is empty—please refill.
+Facilities,"the kitchen, the coffee machine, or cleaning",The floor in the kitchen is uneven; can it be leveled?
+Facilities,"the kitchen, the coffee machine, or cleaning",The coffee filter basket is cracked—please replace it.
+Facilities,"keys, access cards, or a delivery",Can someone help me get a new key for the server room? I lost mine.
+Facilities,"keys, access cards, or a delivery",I'm still waiting for my access card to be activated—any update?
+Facilities,"keys, access cards, or a delivery",My delivery was delayed; can you check the tracking status for me?
+Facilities,"keys, access cards, or a delivery",Could you please issue a duplicate key for the conference room? The original is missing.
+Facilities,"keys, access cards, or a delivery",I'm unable to swipe my card at the main entrance—does it need reprogramming?
+Facilities,"keys, access cards, or a delivery",Is there a way to speed up the key replacement process? I need it for tomorrow.
+Facilities,"keys, access cards, or a delivery",Could you confirm if the delivery of the new office chairs has arrived? I haven't seen it yet.
+Facilities,"keys, access cards, or a delivery",The access card I received is not working in the lab; can you troubleshoot?
+Facilities,"keys, access cards, or a delivery","I'd appreciate it if you could send me a spare key for the break room, please."
+Facilities,"keys, access cards, or a delivery",Can you let me know when my new entry card will be ready? I need it for the weekend shift.
+Facilities,"keys, access cards, or a delivery",I'm having trouble with my office key—can someone replace it today?
+Facilities,"keys, access cards, or a delivery",Could you check the status of my delivery and let me know the expected arrival time?
+Finance,an expense report that was not paid yet,Can you tell me when my expense report will be paid?
+Finance,an expense report that was not paid yet,I noticed my reimbursement hasn't come through yet—could you look into it?
+Finance,an expense report that was not paid yet,Could you update me on the status of my pending expense claim?
+Finance,an expense report that was not paid yet,I'm still waiting for my reimbursement; is there an issue I should know about?
+Finance,an expense report that was not paid yet,Is there a problem with the expense report I submitted last week?
+Finance,an expense report that was not paid yet,I'm following up—has my expense claim been processed?
+Finance,an expense report that was not paid yet,Could you confirm when the payment for my expenses will be released?
+Finance,an expense report that was not paid yet,I've checked my account and the reimbursement is still missing—what's happening?
+Finance,an expense report that was not paid yet,Please let me know why my expense report hasn't been paid yet.
+Finance,an expense report that was not paid yet,I'd appreciate an update on the payment for my recent expense claim.
+Finance,an expense report that was not paid yet,Has there been a delay with my expense reimbursement?
+Finance,an expense report that was not paid yet,Can you help me track the status of my unpaid expense report?
+Finance,an invoice from a supplier,Could you please pull up the latest invoice from that supplier?
+Finance,an invoice from a supplier,Do you have the payment details for the last bill?
+Finance,an invoice from a supplier,I'm missing the receipt for the recent purchase—any help?
+Finance,an invoice from a supplier,Could you double-check the invoice amount for me?
+Finance,an invoice from a supplier,"The supplier's invoice shows a wrong date, can you fix it?"
+Finance,an invoice from a supplier,"I need the PDF of the last bill, could you send it?"
+Finance,an invoice from a supplier,Is the payment for the recent invoice still pending?
+Finance,an invoice from a supplier,Could you clarify the line items on the supplier's invoice?
+Finance,an invoice from a supplier,I'm not seeing the tax breakdown—can you provide it?
+Finance,an invoice from a supplier,Could you confirm whether the invoice was approved for payment?
+Finance,an invoice from a supplier,"The supplier says the invoice was sent, but I don't have it—help?"
+Finance,an invoice from a supplier,"Please resend the invoice, the file I received is corrupted."
+Finance,the company credit card,Could you please check the recent charge on my company card? I think it's a mistake.
+Finance,the company credit card,Why hasn't my company credit card been activated yet? I need it for travel.
+Finance,the company credit card,Is there a way to add a secondary user to my company card account?
+Finance,the company credit card,I'm having trouble logging into the card portal—can you help me reset the password?
+Finance,the company credit card,Can you update the billing address on my company card? We just moved offices.
+Finance,the company credit card,Why was my last expense report rejected? The card was used for a legitimate business purchase.
+Finance,the company credit card,Could you issue a new card with a higher limit? My current limit is too low for upcoming conferences.
+Finance,the company credit card,I think I've lost my company card; please block it immediately and issue a replacement.
+Finance,the company credit card,Could you explain the difference between the corporate card and the personal card I have?
+Finance,the company credit card,My company card shows a pending payment that I didn't make—can you investigate?
+Finance,the company credit card,Please add a travel authorization code to my card for the upcoming trip to Europe.
+Finance,the company credit card,I'd like to set up automatic monthly statements for my company card; how do I do that?
+Finance,the budget of a project,Could you let me know the current budget for the new marketing campaign?
+Finance,the budget of a project,I'm missing the latest budget breakdown—could someone forward it?
+Finance,the budget of a project,Is the project still within the allocated budget or do we need an adjustment?
+Finance,the budget of a project,Can you confirm if the budget approval has been finalized?
+Finance,the budget of a project,Would you mind sending me the updated budget spreadsheet?
+Finance,the budget of a project,I'm concerned the budget might be underestimated—any updates?
+Finance,the budget of a project,Could you provide a summary of the budget status by Friday?
+Finance,the budget of a project,I noticed a discrepancy in the budget figures—could you clarify?
+Finance,the budget of a project,Is there a plan to reallocate funds if we exceed the budget?
+Finance,the budget of a project,Could you forward the budget approval email for my records?
+Finance,the budget of a project,May I get the latest budget forecast before the next meeting?
+Finance,the budget of a project,I'm not seeing the budget approval in the system—any idea why?
+Finance,a customer who has not paid or needs an invoice,Could you please check if the invoice for the recent order has been sent?
+Finance,a customer who has not paid or needs an invoice,I noticed a customer hasn't paid yet—can you verify their status?
+Finance,a customer who has not paid or needs an invoice,Could you resend the invoice to that client? They said it never arrived.
+Finance,a customer who has not paid or needs an invoice,The customer is asking for a copy of their bill—please provide one.
+Finance,a customer who has not paid or needs an invoice,Please let me know if there's a pending payment from the last month's sale.
+Finance,a customer who has not paid or needs an invoice,Can you confirm whether the payment was received or not?
+Finance,a customer who has not paid or needs an invoice,The client requested a revised invoice; can you update the amount?
+Finance,a customer who has not paid or needs an invoice,I'm following up on a payment that's still overdue—any updates?
+Finance,a customer who has not paid or needs an invoice,Could you send a reminder to the customer about their unpaid invoice?
+Finance,a customer who has not paid or needs an invoice,The client said they didn't receive the invoice—please check the delivery.
+Finance,a customer who has not paid or needs an invoice,Could you flag this account for a payment follow-up?
+Finance,a customer who has not paid or needs an invoice,Please confirm the invoice was issued and the payment status is clear.
+Finance,"currency, taxes, or receipts of a business trip",Could you please confirm the current exchange rate for the upcoming trip?
+Finance,"currency, taxes, or receipts of a business trip",I'm still missing the receipt for the hotel stay—can you send it to me?
+Finance,"currency, taxes, or receipts of a business trip",Is it possible to get a duplicate of the tax form I submitted last week?
+Finance,"currency, taxes, or receipts of a business trip",I think I overpaid in local currency; can you check the conversion?
+Finance,"currency, taxes, or receipts of a business trip",The receipt I received doesn't match the invoice—any help?
+Finance,"currency, taxes, or receipts of a business trip",Could you let me know when the expense report will be processed?
+Finance,"currency, taxes, or receipts of a business trip",I'm not sure if the tax deduction is correct; could you verify it?
+Finance,"currency, taxes, or receipts of a business trip",Please resend the travel expense receipt that I lost.
+Finance,"currency, taxes, or receipts of a business trip",I've noticed a discrepancy in the currency conversion—can you explain it?
+Finance,"currency, taxes, or receipts of a business trip",Could you send me the updated travel tax guidelines?
+Finance,"currency, taxes, or receipts of a business trip",I'm concerned the receipt was issued in the wrong currency—can we correct it?
+Finance,"currency, taxes, or receipts of a business trip",Is there a way to get a copy of the tax deduction confirmation for my records?

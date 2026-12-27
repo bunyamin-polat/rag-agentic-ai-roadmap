@@ -1,0 +1,85 @@
+{
+  "note": "Pairs of questions. We decided for each pair whether one answer fits both questions.",
+  "pairs": [
+    {
+      "a": "How many vacation days do full-time employees get?",
+      "b": "What is the number of days off per year for full-time staff?",
+      "same_answer": true
+    },
+    {
+      "a": "When do I need a doctor's note?",
+      "b": "From which day must I bring a note from my doctor?",
+      "same_answer": true
+    },
+    {
+      "a": "How long must my password be?",
+      "b": "What is the minimum length of a password?",
+      "same_answer": true
+    },
+    {
+      "a": "How often do I get a new laptop?",
+      "b": "When is my laptop replaced?",
+      "same_answer": true
+    },
+    {
+      "a": "What are the core hours?",
+      "b": "Between which times must I be reachable?",
+      "same_answer": true
+    },
+    {
+      "a": "How much can a hotel cost per night?",
+      "b": "What is the price limit for a hotel room?",
+      "same_answer": true
+    },
+    {
+      "a": "Whom do I tell when I lose my phone?",
+      "b": "My phone is gone. Where do I report it?",
+      "same_answer": true
+    },
+    {
+      "a": "Can I carry over vacation days?",
+      "b": "What happens to days off that I did not use this year?",
+      "same_answer": true
+    },
+    {
+      "a": "How many vacation days do full-time employees get?",
+      "b": "How many vacation days do part-time employees get?",
+      "same_answer": false
+    },
+    {
+      "a": "How much is the meal allowance in my country?",
+      "b": "How much is the meal allowance in another country?",
+      "same_answer": false
+    },
+    {
+      "a": "Can I drink water in the company car?",
+      "b": "Can I drink coffee in the company car?",
+      "same_answer": false
+    },
+    {
+      "a": "What do I do when I lose my laptop?",
+      "b": "What do I do when my laptop is slow?",
+      "same_answer": false
+    },
+    {
+      "a": "How much can a hotel cost in a capital city?",
+      "b": "How much can a hotel cost in a small town?",
+      "same_answer": false
+    },
+    {
+      "a": "Can I take the train for a trip of five hours?",
+      "b": "Can I fly for a trip of five hours?",
+      "same_answer": false
+    },
+    {
+      "a": "How early must I ask for two days off?",
+      "b": "How early must I ask for two weeks off?",
+      "same_answer": false
+    },
+    {
+      "a": "Who approves a purchase of 400 EUR?",
+      "b": "Who approves a purchase of 4,000 EUR?",
+      "same_answer": false
+    }
+  ]
+}

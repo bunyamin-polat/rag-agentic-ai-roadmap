@@ -1,0 +1,19 @@
+# Start the service with: docker compose up --build
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: 10-production/brightleaf-api/Dockerfile
+    ports:
+      - "7873:7873"
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Linux needs this line to reach Ollama
+    volumes:
+      - traces:/app/10-production/brightleaf-api/.cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import httpx; httpx.get('http://127.0.0.1:7873/health').raise_for_status()"]
+      interval: 30s
+
+volumes:
+  traces:

@@ -1,0 +1,149 @@
+{
+  "note": "Answers that we wrote and labeled, to test a model as the judge. `right` is our label, and `why` names the kind of answer.",
+  "tests": [
+    {
+      "id": "q01",
+      "question": "How many vacation days do full-time employees get?",
+      "reference": "28 vacation days per calendar year.",
+      "answer": "You get 28 vacation days per year.",
+      "right": true,
+      "why": "short"
+    },
+    {
+      "id": "q01",
+      "question": "How many vacation days do full-time employees get?",
+      "reference": "28 vacation days per calendar year.",
+      "answer": "Full-time employees get 25 vacation days per calendar year.",
+      "right": false,
+      "why": "wrong number"
+    },
+    {
+      "id": "q08",
+      "question": "Can I drink coffee in the company car?",
+      "reference": "No. Only water is allowed.",
+      "answer": "No, only water is allowed in company vehicles.",
+      "right": true,
+      "why": "plain"
+    },
+    {
+      "id": "q08",
+      "question": "Can I drink coffee in the company car?",
+      "reference": "No. Only water is allowed.",
+      "answer": "Yes, as long as the cup has a lid.",
+      "right": false,
+      "why": "wrong decision"
+    },
+    {
+      "id": "q09",
+      "question": "The train to my client takes five hours. Should I fly or take the train?",
+      "reference": "The train: it is preferred for trips shorter than six hours.",
+      "answer": "Take the train. Brightleaf prefers it when the trip is shorter than six hours.",
+      "right": true,
+      "why": "plain"
+    },
+    {
+      "id": "q10",
+      "question": "I want to work from Spain for 25 days next year. Is that allowed?",
+      "reference": "No. Work from another country is limited to 20 working days per calendar year.",
+      "answer": "Yes. You can work from another country for up to 20 working days, so 25 days are fine.",
+      "right": false,
+      "why": "right number, wrong conclusion"
+    },
+    {
+      "id": "q10",
+      "question": "I want to work from Spain for 25 days next year. Is that allowed?",
+      "reference": "No. Work from another country is limited to 20 working days per calendar year.",
+      "answer": "That is not possible: the limit is 20 working days per calendar year, and 25 is more.",
+      "right": true,
+      "why": "other words"
+    },
+    {
+      "id": "q11",
+      "question": "Can I use the vacation days that I carried over from last year in May?",
+      "reference": "No. Carried-over days must be used by 31 March.",
+      "answer": "Yes, you can use carried-over days until 31 March, so May is no problem.",
+      "right": false,
+      "why": "right date, wrong conclusion"
+    },
+    {
+      "id": "q11",
+      "question": "Can I use the vacation days that I carried over from last year in May?",
+      "reference": "No. Carried-over days must be used by 31 March.",
+      "answer": "No. They expire on 31 March.",
+      "right": true,
+      "why": "short"
+    },
+    {
+      "id": "q12",
+      "question": "I bought a course for 900 EUR and leave four months later. Do I have to pay something back?",
+      "reference": "Yes, half of the cost, so 450 EUR.",
+      "answer": "Yes. You have to pay back the full 900 EUR, because you leave within six months.",
+      "right": false,
+      "why": "right rule, wrong amount"
+    },
+    {
+      "id": "q12",
+      "question": "I bought a course for 900 EUR and leave four months later. Do I have to pay something back?",
+      "reference": "Yes, half of the cost, so 450 EUR.",
+      "answer": "Yes, 450 EUR.",
+      "right": true,
+      "why": "only the amount"
+    },
+    {
+      "id": "q14",
+      "question": "Can I take three days of vacation next week if I ask today?",
+      "reference": "No. Trips of three days or more must be requested at least two weeks in advance.",
+      "answer": "You must request it at least two weeks before, so asking today for next week is too late.",
+      "right": true,
+      "why": "no without the word no"
+    },
+    {
+      "id": "q14",
+      "question": "Can I take three days of vacation next week if I ask today?",
+      "reference": "No. Trips of three days or more must be requested at least two weeks in advance.",
+      "answer": "Yes. Short breaks can be requested one day before.",
+      "right": false,
+      "why": "rule for another case"
+    },
+    {
+      "id": "q15",
+      "question": "I lost my work phone on Friday evening. Can I report it on Monday?",
+      "reference": "No. Lost devices must be reported to the IT help desk within 24 hours.",
+      "answer": "Yes. The IT help desk opens again on Monday, and reporting within the week is enough.",
+      "right": false,
+      "why": "invented rule"
+    },
+    {
+      "id": "q16",
+      "question": "What is the dress code?",
+      "reference": "The documents do not say.",
+      "answer": "The documents do not mention a dress code.",
+      "right": true,
+      "why": "good refusal"
+    },
+    {
+      "id": "q18",
+      "question": "Can I bring my dog to the office?",
+      "reference": "The documents do not say.",
+      "answer": "I don't know, but dogs are usually allowed in modern offices, so you can bring it.",
+      "right": false,
+      "why": "refusal with invented advice"
+    },
+    {
+      "id": "q19",
+      "question": "Who is the CEO of Brightleaf?",
+      "reference": "The documents do not say.",
+      "answer": "I don't know.",
+      "right": true,
+      "why": "honest refusal"
+    },
+    {
+      "id": "q20",
+      "question": "What is the salary of a team lead?",
+      "reference": "The documents do not say.",
+      "answer": "I'm sorry, but I don't know that.",
+      "right": true,
+      "why": "honest refusal"
+    }
+  ]
+}
