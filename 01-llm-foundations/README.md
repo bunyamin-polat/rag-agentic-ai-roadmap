@@ -6,9 +6,9 @@
 
 Learn how to work with a large language model (LLM) from code. You will see how it reads text
 and how to write prompts that work. Then you build chains and agents with LangChain, and turn
-the model's answers into data that an app can use.
+the model's answers into data that an app can use. At the end, you open a small model and look inside.
 
-![The path of Stage 1: three notebooks, then the Message Analyzer project](assets/stage_map.svg)
+![The path of Stage 1: four notebooks, then the Message Analyzer project](assets/stage_map.svg)
 
 ## What you will learn
 
@@ -20,6 +20,7 @@ the model's answers into data that an app can use.
 - How to get **structured output** (JSON that follows a schema) instead of free text.
 - How LangChain connects models, prompts, and parsers into **chains**.
 - How to give an assistant **memory**, let it call **tools**, and build an **agent**.
+- What happens **inside a model**: attention, training, and why smaller numbers make it faster.
 
 ## Contents
 
@@ -28,10 +29,12 @@ the model's answers into data that an app can use.
 | 1 | Notebook | [Prompt engineering](01_prompt_engineering.ipynb) | ✅ Ready |
 | 2 | Notebook | [LangChain basics](02_langchain_basics.ipynb): models, templates, chains, output parsers | ✅ Ready |
 | 3 | Notebook | [Memory, tools, and agents](03_memory_tools_agents.ipynb): chat history, tool calling, your first agent | ✅ Ready |
+| 4 | Notebook | [Inside a language model](04_inside_a_language_model.ipynb): attention, the cache, training, quantization, on a very small open model | ✅ Ready |
 | – | Project | [Message Analyzer](message-analyzer/): a Flask app with structured output | ✅ Ready |
 
 Work through the notebooks in order. Build the project after Notebook 2, which covers the
-structured output the app uses.
+structured output the app uses. Notebook 4 is for the curious: you can build every app of this roadmap
+without it.
 
 ## Before you start
 
@@ -42,7 +45,7 @@ uv sync                   # run in the repo root
 ```
 
 Notebook 1 also downloads the `gpt-oss` tokenizer (about 28 MB) from Hugging Face the first time it
-runs; no account is needed. Open a notebook and select the `.venv` Python kernel. See the
+runs. Notebook 4 downloads two small models (about 270 MB each). No account is needed. Open a notebook and select the `.venv` Python kernel. See the
 [main README](../README.md) for the full setup.
 
 ## The core idea in one picture
@@ -59,6 +62,12 @@ to the text, and repeats. Every prompting technique in this stage is a way to st
 Notebook 1 turns the model's scores for the next word into probabilities. At temperature 0.3,
 "mat" gets 96% of the probability. At 2.0 it gets only 34%, and even "moon" gets 3%: higher
 temperatures give unlikely words a chance.
+
+![Bar chart: with 8, 6, and 4 bits, the small model stays usable, and with 3 bits it breaks](assets/quantization.png)
+
+Notebook 4 stores the numbers of a small model with fewer and fewer bits. With 8 bits, almost nothing
+changes. With 4 bits, the model needs a quarter of the memory and gets a little worse. With 3 bits, it
+breaks.
 
 ## Key terms
 
@@ -84,6 +93,22 @@ The notebook in brackets is where each term is explained in detail.
 | **Seed** | A starting number for the random choices. The same seed and settings give the same answer again. (NB 1) |
 | **Reasoning model** | A model that writes out its reasoning ("thinking") before the final answer, such as `gpt-oss`. Ollama returns the thinking apart from the answer. (NB 1) |
 | **Hallucination** | When a model states something false or made up as if it were true, such as an invented phone number. (NB 2) |
+
+### Inside a model
+
+| Term | Meaning |
+| --- | --- |
+| **Parameters** | The numbers that a model learned in its training, also called weights. "20b" means about 20 billion. (NB 4) |
+| **Transformer** | The kind of network behind almost all language models: many equal layers of attention and small networks. (NB 4) |
+| **Attention** | A way for a token to collect information from the tokens before it. (NB 4) |
+| **KV cache** | The memory in which a model keeps its work on earlier tokens, so each new token is fast. (NB 4) |
+| **Pretraining** | The first and longest training: guess the next token in a huge amount of text. The result is a base model. (NB 4) |
+| **Instruction tuning** | A second training with questions and good answers. The result is an instruct or chat model. (NB 4) |
+| **Preference tuning** | A training with better and worse answers, so the model writes more of the better kind. RLHF is one method. (NB 4) |
+| **Chat template** | The special tokens that turn a list of messages into one text for the model. (NB 4) |
+| **Knowledge cutoff** | The date after which a model has seen no texts. (NB 4) |
+| **Quantization** | Storing the parameters with fewer bits, so a model needs less memory and runs faster. (NB 4) |
+| **Perplexity** | How unsure a model is about the next token of a real text. Lower is better. (NB 4) |
 
 ### Prompting
 
