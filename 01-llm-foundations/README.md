@@ -63,9 +63,14 @@ Notebook 1 turns the model's scores for the next word into probabilities. At tem
 "mat" gets 96% of the probability. At 2.0 it gets only 34%, and even "moon" gets 3%: higher
 temperatures give unlikely words a chance.
 
+![Bar chart: in one attention head, the word "it" gives 75 percent of its attention to the word "animal"](assets/attention.png)
+
+Notebook 4 opens a very small model. In "The animal did not cross the street because it was too tired", one of
+its 270 attention heads connects "it" with "animal". Nobody wrote a rule for that.
+
 ![Bar chart: with 8, 6, and 4 bits, the small model stays usable, and with 3 bits it breaks](assets/quantization.png)
 
-Notebook 4 stores the numbers of a small model with fewer and fewer bits. With 8 bits, almost nothing
+The same notebook stores the numbers of this model with fewer and fewer bits. With 8 bits, almost nothing
 changes. With 4 bits, the model needs a quarter of the memory and gets a little worse. With 3 bits, it
 breaks.
 

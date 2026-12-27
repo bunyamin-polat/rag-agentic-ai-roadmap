@@ -71,6 +71,16 @@ Notebook 1 lets a model judge answers, and then tests the judge with 18 answers 
 ourselves. The large model agrees with all of them. The first version of its prompt was wrong about one
 question, and we only saw that because we read the answers on which the checks disagreed.
 
+![Bar chart: with the small model, two of eight agent tests fail in all three runs](assets/agent_tests.png)
+
+Notebook 2 gives an agent eight tests, and then swaps its model for a small one. Six tests still pass, so a
+quick try would look fine. Two fail every time, and the trace shows why.
+
+![Two bar charts: a word list stops a third of the bad requests, the models stop almost all of them; each check also stops some good requests](assets/gates.png)
+
+Notebook 3 compares three checks for requests. A list of forbidden words is a bad gate. A model understands the
+request, but it also stops some good questions, until its prompt is improved.
+
 ![Bar chart: before the training, the small model sends no request to the right team; after it, 81 percent; embeddings reach 88 percent, and gpt-oss with a prompt 96 percent](assets/tuning_result.png)
 
 Notebook 4 trains a tiny model to send requests to the right team. It goes from 0% to 81% in under two
