@@ -63,7 +63,7 @@ coffee in the company car, and "No, coffee is not allowed" is right too.
 
 | Problem | Fix |
 | --- | --- |
-| The first gate stopped good questions, such as "my laptop was stolen in Rome" and a question in German (Notebook 3). | The prompt names the normal case first and gives examples for it. Then all 42 test requests came out right. |
+| The first gate stopped good questions, such as "my laptop was stolen in Rome" and a question in German (Notebook 3). | The prompt says what the normal case is, and gives examples for it. |
 | The test before a release found a new false alarm: the gate stopped "How much can a hotel cost per night in a capital city?" | One more sentence at the end of the prompt did not help. A longer list of topics did (hotels, meals, courses, gifts), together with "when in doubt, allow". |
 | The number check stopped a right answer: half of 900 EUR is 450 EUR, and 450 stands in no document. | A new number does not stop the answer any more. It only calls a second check by the model. So the cheap check decides when the expensive one runs. |
 | A cache for **similar** questions would give wrong answers: "full-time" and "part-time" are almost the same for an embedding model (Notebook 5). | The cache accepts only the same question. Capitals, spaces, and the last mark do not matter. |
